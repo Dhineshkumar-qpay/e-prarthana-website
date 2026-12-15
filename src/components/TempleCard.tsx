@@ -1,10 +1,8 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import Link from 'next/link';
 import {
   ArrowRight,
-  Building2,
   Clock,
   Heart,
   MapPin,
@@ -69,72 +67,82 @@ export default function TempleCard({
   };
 
   if (variant === 'detailed') {
+    const activeDot = cardIndex % 3;
     return (
       <>
-        <article className="ep-temple-split-card">
-          <div className="ep-temple-split-media">
+        <article className="ep-temple-card">
+          <button
+            type="button"
+            className={`ep-temple-card-wish ${
+              isWishlisted ? 'ep-temple-card-wish-active' : ''
+            }`}
+            onClick={() => toggleWishlist(temple.id)}
+            aria-label={`Save ${temple.name}`}
+          >
+            <Heart size={15} fill={isWishlisted ? 'currentColor' : 'none'} />
+          </button>
+
+          <div className="ep-temple-feature-visual">
             <img
               src={temple.imageSrc}
               alt={temple.name}
-              className="ep-temple-split-img"
+              className="ep-temple-feature-img"
             />
+          </div>
+
+          <h2 className="ep-temple-name">{temple.name}</h2>
+          <div className="ep-temple-feature-kicker">
+            {temple.state} • {temple.tradition}
+          </div>
+
+          <p className="ep-temple-feature-desc">{temple.description}</p>
+
+          <div className="ep-temple-feature-specs">
+            <span className="ep-temple-feature-spec-pill">
+              <Sparkles size={12} /> {temple.deity}
+            </span>
+            <span className="ep-temple-feature-spec-pill">
+              <Clock size={12} /> {temple.leadTime}
+            </span>
+            <span className="ep-temple-feature-spec-pill">
+              <Navigation size={12} /> {temple.nearestTown}, {temple.district}
+            </span>
+          </div>
+
+          <div className="ep-temple-feature-meta">
+            <MapPin size={13} />
+            <span>{temple.location}</span>
+            <span>•</span>
+            <span>₹{temple.price.toLocaleString('en-IN')}</span>
+          </div>
+
+          <div className="ep-temple-feature-actions">
             <button
               type="button"
-              className={`ep-temple-split-heart ${isWishlisted ? 'ep-temple-split-heart-active' : ''
-                }`}
-              onClick={() => toggleWishlist(temple.id)}
-              aria-label={`Save ${temple.name}`}
+              className="ep-btn ep-btn-outline ep-btn-sm"
+              onClick={() => setShowDetailsModal(true)}
             >
-              <Heart size={16} fill={isWishlisted ? 'currentColor' : 'none'} />
+              <span>View Details</span>
+              <ArrowRight size={14} />
+            </button>
+            <button
+              type="button"
+              className="ep-btn ep-btn-primary ep-btn-sm"
+              onClick={handleBookSeva}
+            >
+              Add To Cart
             </button>
           </div>
 
-          <div className="ep-temple-split-body">
-            <div>
-              <h2 className="ep-temple-split-title">{temple.name}</h2>
-              <p className="ep-temple-split-desc">{temple.description}</p>
-            </div>
-
-            <ul className="ep-temple-split-info-list">
-              <li className="ep-temple-split-info-row">
-                <MapPin size={14} className="ep-temple-split-icon" />
-                <span>
-                  {temple.location}, {temple.state}
-                </span>
-              </li>
-              <li className="ep-temple-split-info-row">
-                <Sparkles size={14} className="ep-temple-split-icon" />
-                <span>Main Deity: {temple.deity}</span>
-              </li>
-              <li className="ep-temple-split-info-row">
-                <Clock size={14} className="ep-temple-split-icon" />
-                <span>Lead Time: {temple.leadTime}</span>
-              </li>
-              <li className="ep-temple-split-info-row">
-                <Navigation size={14} className="ep-temple-split-icon" />
-                <span>Nearest Town: {temple.nearestTown}</span>
-              </li>
-              <li className="ep-temple-split-info-row">
-                <Building2 size={14} className="ep-temple-split-icon" />
-                <span>
-                  District: {temple.district}, {temple.state}
-                </span>
-              </li>
-            </ul>
-
-            <div className="ep-temple-split-footer">
-              <span className="ep-temple-split-price-pill">
-                ₹ {temple.price.toLocaleString('en-IN')}
-              </span>
-              <button
-                type="button"
-                className="ep-temple-split-cta"
-                onClick={() => setShowDetailsModal(true)}
-              >
-                <span>View Details</span>
-                <ArrowRight size={14} />
-              </button>
-            </div>
+          <div className="ep-temple-feature-dots" aria-hidden="true">
+            {[0, 1, 2].map((dot) => (
+              <span
+                key={dot}
+                className={`ep-temple-feature-dot ${
+                  dot === activeDot ? 'ep-temple-feature-dot-active' : ''
+                }`}
+              />
+            ))}
           </div>
         </article>
 

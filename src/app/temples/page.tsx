@@ -39,9 +39,9 @@ export default function TemplesPage() {
         </div>
       </section>
 
-      <section className="ep-section">
+      <section className="ep-section ep-featured-temples-section">
         <div className="ep-container">
-          <div className="ep-filter-toolbar">
+          <div className="ep-temples-filter-card">
             <div className="ep-filter-group">
               <label htmlFor="temple-state-select" className="ep-label">
                 State:
@@ -77,6 +77,10 @@ export default function TemplesPage() {
             </div>
 
             <div className="ep-filter-group">
+              <span className="ep-temples-count-badge">
+                {filteredTemples.length}{' '}
+                {filteredTemples.length === 1 ? 'Temple' : 'Temples'}
+              </span>
               <input
                 type="search"
                 className="ep-input"
@@ -89,7 +93,7 @@ export default function TemplesPage() {
           </div>
 
           {filteredTemples.length === 0 ? (
-            <div className="ep-panchang-controls">
+            <div className="ep-temples-empty-card">
               <p>No temples matched your filter criteria.</p>
               <button
                 type="button"
@@ -104,9 +108,14 @@ export default function TemplesPage() {
               </button>
             </div>
           ) : (
-            <div className="ep-temple-detail-list">
-              {filteredTemples.map((temple) => (
-                <TempleCard key={temple.id} temple={temple} variant="detailed" />
+            <div className="ep-grid-3">
+              {filteredTemples.map((temple, idx) => (
+                <TempleCard
+                  key={temple.id}
+                  temple={temple}
+                  variant="detailed"
+                  cardIndex={idx}
+                />
               ))}
             </div>
           )}

@@ -10,7 +10,11 @@ import {
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
+  ArrowRight,
   ChevronDown,
+  Clock,
+  Flame,
+  Landmark,
   MapPin,
   Menu,
   Phone,
@@ -29,47 +33,132 @@ import type { Temple } from '@/types';
 interface NavItem {
   href: string;
   label: string;
+  subtitle: string;
 }
 
 const POOJAS_SUBMENUS: NavItem[] = [
-  { href: '/pooja-packages', label: 'Pooja Packages' },
-  { href: '/poojas?category=Specific%20Pooja', label: 'Specific Pooja' },
-  { href: '/poojas?category=Monthly%20Pooja', label: 'Monthly Pooja' },
-  { href: '/daily-pooja', label: 'Daily Pooja' },
-  { href: '/freebies/festivals', label: 'Fasting Days' },
-  { href: '/poojas?deity=Amman', label: 'Amman' },
-  { href: '/poojas?deity=Ayyappan', label: 'Ayyappan' },
-  { href: '/poojas?deity=Balaji', label: 'Balaji' },
-  { href: '/poojas?deity=Ganesh', label: 'Ganesh' },
-  { href: '/poojas?deity=Hanuman', label: 'Hanuman' },
-  { href: '/poojas?deity=Lakshmi', label: 'Lakshmi' },
-  { href: '/poojas?deity=Murugan', label: 'Murugan' },
-  { href: '/poojas?deity=Sai%20Baba', label: 'Sai Baba' },
-  { href: '/poojas?deity=Shiva', label: 'Shiva' },
+  { href: '/pooja-packages', label: 'Pooja Packages', subtitle: 'Multi-temple archana bundles' },
+  { href: '/poojas?category=Specific%20Pooja', label: 'Specific Pooja', subtitle: 'Wealth, health & dosham relief' },
+  { href: '/poojas?category=Monthly%20Pooja', label: 'Monthly Pooja', subtitle: 'Recurring sankalpam sevas' },
+  { href: '/daily-pooja', label: 'Daily Pooja', subtitle: 'Calendar-based nitya archanas' },
+  { href: '/freebies/festivals', label: 'Fasting Days', subtitle: 'Ekadashi, Pradosham & Sashti' },
+  { href: '/poojas?deity=Amman', label: 'Amman', subtitle: 'Devi & Shakti peetha sevas' },
+  { href: '/poojas?deity=Ayyappan', label: 'Ayyappan', subtitle: 'Sabarimala & Dharma Sastha' },
+  { href: '/poojas?deity=Balaji', label: 'Balaji', subtitle: 'Venkateswara Perumal archanas' },
+  { href: '/poojas?deity=Ganesh', label: 'Ganesh', subtitle: 'Vigneshwara obstacle removal' },
+  { href: '/poojas?deity=Hanuman', label: 'Hanuman', subtitle: 'Strength & sankat mochanam' },
+  { href: '/poojas?deity=Lakshmi', label: 'Lakshmi', subtitle: 'Kubera & prosperity blessings' },
+  { href: '/poojas?deity=Murugan', label: 'Murugan', subtitle: 'Arupadai Veedu & Kavadi sevas' },
+  { href: '/poojas?deity=Sai%20Baba', label: 'Sai Baba', subtitle: 'Shirdi Thursday archana' },
+  { href: '/poojas?deity=Shiva', label: 'Shiva', subtitle: 'Abhishekam & Rudra homams' },
 ];
 
 const SHOPPING_SUBMENUS: NavItem[] = [
-  { href: '/shopping/solar-lamps', label: 'Solar Lamps' },
-  { href: '/temples', label: 'Famous Temples' },
-  { href: '/shopping/how-to-order-poojas', label: 'How to Order Poojas' },
-  { href: '/shopping/site-map-services', label: 'Site Map & Services' },
+  { href: '/shopping/solar-lamps', label: 'Solar Lamps', subtitle: 'Eco-friendly temple deepams' },
+  { href: '/temples', label: 'Famous Temples', subtitle: 'Ancient shrines & booking directory' },
+  { href: '/shopping/how-to-order-poojas', label: 'How to Order Poojas', subtitle: 'Step-by-step sankalpam guide' },
+  { href: '/shopping/site-map-services', label: 'Site Map & Services', subtitle: 'Complete portal service index' },
 ];
 
 const FREEBIES_SUBMENUS: NavItem[] = [
-  { href: '/freebies/downloads', label: 'Downloads' },
-  { href: '/freebies/egreeting', label: 'eGreeting' },
-  { href: '/freebies/festivals', label: 'Festivals' },
-  { href: '/freebies/image-gallery', label: 'Image Gallery' },
-  { href: '/panjangam', label: 'Panchangam' },
-  { href: '/freebies/virtual-pooja', label: 'Virtual Pooja' },
-  { href: '/freebies/quotes', label: 'Quotes' },
+  { href: '/freebies/downloads', label: 'Downloads', subtitle: 'Slokas, wallpapers & PDFs' },
+  { href: '/freebies/egreeting', label: 'eGreeting', subtitle: 'Send festive devotional wishes' },
+  { href: '/freebies/festivals', label: 'Festivals', subtitle: 'Auspicious vratam & festival dates' },
+  { href: '/freebies/image-gallery', label: 'Image Gallery', subtitle: 'Sacred deity photos & cards' },
+  { href: '/panjangam', label: 'Panchangam', subtitle: 'Live Tithi, Nakshatra & Muhurat' },
+  { href: '/freebies/virtual-pooja', label: 'Virtual Pooja', subtitle: 'Interactive online aarti offering' },
+  { href: '/freebies/quotes', label: 'Quotes', subtitle: 'Daily spiritual wisdom & verses' },
 ];
 
 const ABOUT_YOU_SUBMENUS: NavItem[] = [
-  { href: '/my-account', label: 'My Account' },
-  { href: '/order-status', label: 'Order Status' },
-  { href: '/disclaimer', label: 'Disclaimer' },
+  { href: '/my-account', label: 'My Account', subtitle: 'Devotee profile & saved orders' },
+  { href: '/order-status', label: 'Order Status', subtitle: 'Track archana & prasadam dispatch' },
+  { href: '/disclaimer', label: 'Disclaimer', subtitle: 'Service terms & disclosures' },
 ];
+
+interface NavDialogueCardProps {
+  ariaLabel: string;
+  eyebrow: string;
+  title: string;
+  countLabel: string;
+  items: NavItem[];
+  pathname: string;
+  wide?: boolean;
+  showArrowPrefix?: boolean;
+  footerHref: string;
+  footerLabel: string;
+  headerIcon: React.ReactNode;
+  onSelect: () => void;
+}
+
+function NavDialogueCard({
+  ariaLabel,
+  eyebrow,
+  title,
+  countLabel,
+  items,
+  pathname,
+  wide = false,
+  showArrowPrefix = false,
+  footerHref,
+  footerLabel,
+  headerIcon,
+  onSelect,
+}: NavDialogueCardProps) {
+  return (
+    <div
+      className={`ep-nav-submenu ${wide ? 'ep-nav-submenu-wide' : ''}`}
+      role="region"
+      aria-label={ariaLabel}
+    >
+      <div className="ep-nav-card-head">
+        <div className="ep-nav-card-title-row">
+          <span className="ep-nav-card-badge" aria-hidden="true">
+            {headerIcon}
+          </span>
+          <div>
+            <div className="ep-nav-card-eyebrow">{eyebrow}</div>
+            <div className="ep-nav-card-title">{title}</div>
+          </div>
+        </div>
+        <span className="ep-nav-card-count">{countLabel}</span>
+      </div>
+
+      <ul className={`ep-nav-card-list ${wide ? 'ep-nav-card-grid-wide' : ''}`}>
+        {items.map((sub) => {
+          const isActive = pathname === sub.href;
+          return (
+            <li key={sub.label}>
+              <Link
+                href={sub.href}
+                className={`ep-nav-submenu-link ${
+                  isActive ? 'ep-nav-submenu-link-active' : ''
+                }`}
+                onClick={onSelect}
+              >
+                <span className="ep-nav-item-dot" aria-hidden="true">
+                  {showArrowPrefix ? '»' : '•'}
+                </span>
+                <span className="ep-nav-item-copy">
+                  <span className="ep-nav-item-title">{sub.label}</span>
+                  <span className="ep-nav-item-sub">{sub.subtitle}</span>
+                </span>
+                <ArrowRight size={13} className="ep-nav-item-arrow" aria-hidden="true" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="ep-nav-card-foot">
+        <Link href={footerHref} className="ep-nav-card-foot-link" onClick={onSelect}>
+          <span>{footerLabel}</span>
+          <ArrowRight size={13} />
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 type DropdownKey = 'poojas' | 'shopping' | 'freebies' | 'about' | null;
 
@@ -90,6 +179,7 @@ export default function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const [isSearchDialogOpen, setIsSearchDialogOpen] = useState<boolean>(false);
+  const [searchDialogState, setSearchDialogState] = useState<string>('All States');
   const dialogSearchInputRef = useRef<HTMLInputElement | null>(null);
 
   const isPoojasActive =
@@ -113,20 +203,28 @@ export default function SiteHeader() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isSearchDialogOpen]);
 
+  const templeStates = useMemo(
+    () => ['All States', ...Array.from(new Set(TEMPLES.map((t) => t.state)))],
+    []
+  );
+
   const matchingTemples = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return TEMPLES;
-    return TEMPLES.filter(
-      (temple) =>
+    return TEMPLES.filter((temple) => {
+      const matchState =
+        searchDialogState === 'All States' || temple.state === searchDialogState;
+      const matchQuery =
+        !q ||
         temple.name.toLowerCase().includes(q) ||
         temple.deity.toLowerCase().includes(q) ||
         temple.location.toLowerCase().includes(q) ||
         temple.nearestTown.toLowerCase().includes(q) ||
         temple.district.toLowerCase().includes(q) ||
         temple.state.toLowerCase().includes(q) ||
-        temple.tradition.toLowerCase().includes(q)
-    );
-  }, [searchQuery]);
+        temple.tradition.toLowerCase().includes(q);
+      return matchState && matchQuery;
+    });
+  }, [searchQuery, searchDialogState]);
 
   const toggleDropdown = (key: Exclude<DropdownKey, null>) => {
     setOpenDropdown((prev) => (prev === key ? null : key));
@@ -306,29 +404,23 @@ export default function SiteHeader() {
                     <ChevronDown size={15} className="ep-nav-chevron" />
                   </button>
                 </div>
-                <ul
-                  className="ep-nav-submenu ep-nav-submenu-wide"
-                  aria-label="Poojas Submenu"
-                >
-                  {POOJAS_SUBMENUS.map((sub) => (
-                    <li key={sub.label}>
-                      <Link
-                        href={sub.href}
-                        className={`ep-nav-submenu-link ep-nav-submenu-item-arrow ${pathname === sub.href ? 'ep-nav-submenu-link-active' : ''
-                          }`}
-                        onClick={() => {
-                          setOpenDropdown(null);
-                          setMobileMenuOpen(false);
-                        }}
-                      >
-                        <span className="ep-nav-submenu-arrow" aria-hidden="true">
-                          »
-                        </span>
-                        <span>{sub.label}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <NavDialogueCard
+                  ariaLabel="Poojas Submenu"
+                  eyebrow="Temple & Sankalpam"
+                  title="Sacred Poojas & Deities"
+                  countLabel={`${POOJAS_SUBMENUS.length} Options`}
+                  items={POOJAS_SUBMENUS}
+                  pathname={pathname}
+                  wide
+                  showArrowPrefix
+                  footerHref="/poojas"
+                  footerLabel="Browse All Temple Poojas"
+                  headerIcon={<Flame size={16} />}
+                  onSelect={() => {
+                    setOpenDropdown(null);
+                    setMobileMenuOpen(false);
+                  }}
+                />
               </li>
 
               <li
@@ -347,23 +439,22 @@ export default function SiteHeader() {
                   <span>Shopping</span>
                   <ChevronDown size={15} className="ep-nav-chevron" />
                 </button>
-                <ul className="ep-nav-submenu" aria-label="Shopping Submenu">
-                  {SHOPPING_SUBMENUS.map((sub) => (
-                    <li key={sub.href}>
-                      <Link
-                        href={sub.href}
-                        className={`ep-nav-submenu-link ${pathname === sub.href ? 'ep-nav-submenu-link-active' : ''
-                          }`}
-                        onClick={() => {
-                          setOpenDropdown(null);
-                          setMobileMenuOpen(false);
-                        }}
-                      >
-                        {sub.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <NavDialogueCard
+                  ariaLabel="Shopping Submenu"
+                  eyebrow="Devotee Store"
+                  title="Shopping & Temple Guides"
+                  countLabel={`${SHOPPING_SUBMENUS.length} Guides`}
+                  items={SHOPPING_SUBMENUS}
+                  pathname={pathname}
+                  wide
+                  footerHref="/temples"
+                  footerLabel="Explore Famous Temples"
+                  headerIcon={<ShoppingBag size={16} />}
+                  onSelect={() => {
+                    setOpenDropdown(null);
+                    setMobileMenuOpen(false);
+                  }}
+                />
               </li>
 
               <li
@@ -382,23 +473,22 @@ export default function SiteHeader() {
                   <span>Freebies</span>
                   <ChevronDown size={15} className="ep-nav-chevron" />
                 </button>
-                <ul className="ep-nav-submenu" aria-label="Freebies Submenu">
-                  {FREEBIES_SUBMENUS.map((sub) => (
-                    <li key={sub.href}>
-                      <Link
-                        href={sub.href}
-                        className={`ep-nav-submenu-link ${pathname === sub.href ? 'ep-nav-submenu-link-active' : ''
-                          }`}
-                        onClick={() => {
-                          setOpenDropdown(null);
-                          setMobileMenuOpen(false);
-                        }}
-                      >
-                        {sub.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <NavDialogueCard
+                  ariaLabel="Freebies Submenu"
+                  eyebrow="Spiritual Corner"
+                  title="Devotional Freebies & Tools"
+                  countLabel={`${FREEBIES_SUBMENUS.length} Freebies`}
+                  items={FREEBIES_SUBMENUS}
+                  pathname={pathname}
+                  wide
+                  footerHref="/panjangam"
+                  footerLabel="Open Today's Panjangam"
+                  headerIcon={<Sparkles size={16} />}
+                  onSelect={() => {
+                    setOpenDropdown(null);
+                    setMobileMenuOpen(false);
+                  }}
+                />
               </li>
               <li
                 className={`ep-nav-dropdown ${openDropdown === 'about' ? 'ep-nav-dropdown-open' : ''
@@ -416,23 +506,22 @@ export default function SiteHeader() {
                   <span>About You</span>
                   <ChevronDown size={15} className="ep-nav-chevron" />
                 </button>
-                <ul className="ep-nav-submenu" aria-label="About You Submenu">
-                  {ABOUT_YOU_SUBMENUS.map((sub) => (
-                    <li key={sub.href}>
-                      <Link
-                        href={sub.href}
-                        className={`ep-nav-submenu-link ${pathname === sub.href ? 'ep-nav-submenu-link-active' : ''
-                          }`}
-                        onClick={() => {
-                          setOpenDropdown(null);
-                          setMobileMenuOpen(false);
-                        }}
-                      >
-                        {sub.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <NavDialogueCard
+                  ariaLabel="About You Submenu"
+                  eyebrow="Devotee Portal"
+                  title="My Account & Order Info"
+                  countLabel={`${ABOUT_YOU_SUBMENUS.length} Links`}
+                  items={ABOUT_YOU_SUBMENUS}
+                  pathname={pathname}
+                  wide
+                  footerHref="/contact"
+                  footerLabel="Contact Support Desk"
+                  headerIcon={<User size={16} />}
+                  onSelect={() => {
+                    setOpenDropdown(null);
+                    setMobileMenuOpen(false);
+                  }}
+                />
               </li>
 
               <li>
@@ -524,26 +613,39 @@ export default function SiteHeader() {
           }}
         >
           <div className="ep-modal ep-search-modal">
-            <div className="ep-modal-header">
-              <h2 className="ep-modal-title">Search Sacred Temples</h2>
-              <button
-                type="button"
-                className="ep-close-btn"
-                onClick={() => setIsSearchDialogOpen(false)}
-                aria-label="Close temple search dialog"
-              >
-                <X size={20} />
-              </button>
+            <div className="ep-search-modal-head">
+              <div className="ep-search-modal-title-group">
+                <span className="ep-search-modal-icon-badge" aria-hidden="true">
+                  <Landmark size={19} />
+                </span>
+                <div>
+                  <span className="ep-search-modal-eyebrow">Divine Temple Finder</span>
+                  <h2 className="ep-search-modal-title">Search Sacred Temples</h2>
+                </div>
+              </div>
+              <div className="ep-search-modal-head-right">
+                <span className="ep-search-modal-count-pill">
+                  {matchingTemples.length} / {TEMPLES.length} Temples
+                </span>
+                <button
+                  type="button"
+                  className="ep-close-btn"
+                  onClick={() => setIsSearchDialogOpen(false)}
+                  aria-label="Close temple search dialog"
+                >
+                  <X size={20} />
+                </button>
+              </div>
             </div>
 
-            <div className="ep-modal-body">
+            <div className="ep-search-modal-controls">
               <div className="ep-search-dialog-bar">
                 <Search size={18} className="ep-search-dialog-icon" />
                 <input
                   ref={dialogSearchInputRef}
                   type="search"
                   className="ep-search-dialog-input"
-                  placeholder="Type temple name, deity, city, district, or state..."
+                  placeholder="Type temple name, main deity, city, district, or state..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   aria-label="Filter temples in dialog"
@@ -562,76 +664,121 @@ export default function SiteHeader() {
                 )}
               </div>
 
+              <div className="ep-search-quick-chips" role="group" aria-label="Filter temples by state">
+                {templeStates.map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    className={`ep-search-state-chip ${
+                      searchDialogState === st ? 'ep-search-state-chip-active' : ''
+                    }`}
+                    onClick={() => setSearchDialogState(st)}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="ep-modal-body ep-search-modal-body">
               <div className="ep-search-dialog-meta">
                 <span>
-                  Showing {matchingTemples.length} of {TEMPLES.length} temples
+                  Showing <strong>{matchingTemples.length}</strong> of {TEMPLES.length} sacred temples
                 </span>
                 <Link
                   href="/temples"
                   className="ep-search-dialog-browse"
                   onClick={() => setIsSearchDialogOpen(false)}
                 >
-                  Browse All Temples
+                  <span>Browse Full Directory</span>
+                  <ArrowRight size={13} />
                 </Link>
               </div>
 
               {matchingTemples.length === 0 ? (
                 <div className="ep-search-dialog-empty">
-                  <p>No temples matched &ldquo;{searchQuery}&rdquo;.</p>
+                  <p>
+                    No temples matched {searchQuery ? `“${searchQuery}”` : 'the selected state filter'}.
+                  </p>
                   <button
                     type="button"
                     className="ep-btn ep-btn-primary ep-btn-sm"
                     onClick={() => {
                       setSearchQuery('');
+                      setSearchDialogState('All States');
                       dialogSearchInputRef.current?.focus();
                     }}
                   >
-                    Reset Search
+                    Reset Search &amp; Filters
                   </button>
                 </div>
               ) : (
                 <div className="ep-search-dialog-results">
                   {matchingTemples.map((temple) => (
                     <article key={temple.id} className="ep-search-temple-item">
-                      <img
-                        src={temple.imageSrc}
-                        alt={temple.name}
-                        className="ep-search-temple-thumb"
-                      />
-                      <div className="ep-search-temple-info">
-                        <h3 className="ep-search-temple-name">{temple.name}</h3>
-                        <p className="ep-search-temple-deity">{temple.deity}</p>
-                        <span className="ep-search-temple-location">
-                          <MapPin size={13} />
-                          {temple.location}, {temple.district}, {temple.state}
-                        </span>
-                        <div className="ep-search-temple-tags">
-                          <span className="ep-search-temple-price">
-                            ₹ {temple.price.toLocaleString('en-IN')}
+                      <div className="ep-search-temple-card-top">
+                        <div className="ep-search-temple-thumb-wrap">
+                          <img
+                            src={temple.imageSrc}
+                            alt={temple.name}
+                            className="ep-search-temple-thumb"
+                          />
+                        </div>
+                        <div className="ep-search-temple-info">
+                          <div className="ep-search-temple-state-row">
+                            <span className="ep-search-temple-state">{temple.state}</span>
+                            <span className="ep-search-temple-lead">
+                              <Clock size={11} /> {temple.leadTime}
+                            </span>
+                          </div>
+                          <h3 className="ep-search-temple-name">{temple.name}</h3>
+                          <p className="ep-search-temple-deity">
+                            <Sparkles size={12} /> {temple.deity}
+                          </p>
+                          <span className="ep-search-temple-location">
+                            <MapPin size={12} />
+                            {temple.location}, {temple.district}
                           </span>
-                          <span className="ep-tag-chip">{temple.leadTime}</span>
                         </div>
                       </div>
-                      <div className="ep-search-temple-actions">
-                        <button
-                          type="button"
-                          className="ep-btn ep-btn-primary ep-btn-sm"
-                          onClick={() => handleBookFromTempleSearch(temple)}
-                        >
-                          Book Seva
-                        </button>
-                        <Link
-                          href="/temples"
-                          className="ep-btn ep-btn-outline ep-btn-sm"
-                          onClick={() => setIsSearchDialogOpen(false)}
-                        >
-                          View All
-                        </Link>
+
+                      <div className="ep-search-temple-card-foot">
+                        <span className="ep-search-temple-price">
+                          ₹ {temple.price.toLocaleString('en-IN')}
+                        </span>
+                        <div className="ep-search-temple-actions">
+                          <Link
+                            href="/temples"
+                            className="ep-btn ep-btn-outline ep-btn-sm"
+                            onClick={() => setIsSearchDialogOpen(false)}
+                          >
+                            View All
+                          </Link>
+                          <button
+                            type="button"
+                            className="ep-btn ep-btn-primary ep-btn-sm"
+                            onClick={() => handleBookFromTempleSearch(temple)}
+                          >
+                            Book Seva
+                          </button>
+                        </div>
                       </div>
                     </article>
                   ))}
                 </div>
               )}
+            </div>
+
+            <div className="ep-search-modal-foot">
+              <span className="ep-search-modal-hint">Press Esc to close</span>
+              <Link
+                href="/poojas"
+                className="ep-search-dialog-browse"
+                onClick={() => setIsSearchDialogOpen(false)}
+              >
+                <span>Explore Temple Poojas</span>
+                <ArrowRight size={13} />
+              </Link>
             </div>
           </div>
         </div>
