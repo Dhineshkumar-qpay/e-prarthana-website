@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
+  <defs>
+    <linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1c2747"/><stop offset="65%" stop-color="#710a0e"/><stop offset="100%" stop-color="#ffd56b"/></linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#sky5)"/>
+  <rect y="255" width="480" height="65" fill="#0c3c5c"/>
+  <rect x="95" y="185" width="290" height="70" fill="#5a090d" stroke="#ffcc4b" stroke-width="2"/>
+  <rect x="120" y="200" width="16" height="55" fill="#d49a3a"/>
+  <rect x="160" y="200" width="16" height="55" fill="#d49a3a"/>
+  <rect x="200" y="200" width="16" height="55" fill="#d49a3a"/>
+  <rect x="264" y="200" width="16" height="55" fill="#d49a3a"/>
+  <rect x="304" y="200" width="16" height="55" fill="#d49a3a"/>
+  <rect x="344" y="200" width="16" height="55" fill="#d49a3a"/>
+  <polygon points="198,185 240,95 282,185" fill="#ffcc4b" stroke="#5a090d" stroke-width="2"/>
+</svg>

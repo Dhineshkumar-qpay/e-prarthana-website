@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22081c"/><stop offset="65%" stop-color="#7d0502"/><stop offset="100%" stop-color="#f7941d"/></linearGradient>
+    <linearGradient id="spire2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffd56b"/><stop offset="100%" stop-color="#b86b0b"/></linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#sky2)"/>
+  <rect y="255" width="480" height="65" fill="#182b49"/>
+  <path d="M0 268 Q60 258 120 268 T240 268 T360 268 T480 268" fill="none" stroke="#ffcc4b" stroke-width="2" stroke-opacity="0.5"/>
+  <rect x="135" y="185" width="210" height="70" fill="#63110d" stroke="#ffcc4b" stroke-width="1.5"/>
+  <path d="M190 185 Q240 60 290 185 Z" fill="url(#spire2)"/>
+  <path d="M145 185 Q168 115 190 185 Z" fill="url(#spire2)"/>
+  <path d="M290 185 Q312 115 335 185 Z" fill="url(#spire2)"/>
+  <line x1="240" y1="68" x2="240" y2="95" stroke="#fff3cb" stroke-width="3"/>
+  <circle cx="110" cy="242" r="5" fill="#ff9900"/>
+  <circle cx="370" cy="242" r="5" fill="#ff9900"/>
+</svg>

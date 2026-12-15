@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
+  <defs>
+    <linearGradient id="sky8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4e0609"/><stop offset="65%" stop-color="#9e171e"/><stop offset="100%" stop-color="#ffcf5c"/></linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#sky8)"/>
+  <path d="M40 320 L65 130 Q240 85 415 130 L440 320 Z" fill="#3b261c"/>
+  <rect x="150" y="155" width="180" height="125" fill="#631012" stroke="#ffcc4b" stroke-width="2"/>
+  <polygon points="195,155 240,86 285,155" fill="#ffcc4b" stroke="#4e0609" stroke-width="2"/>
+  <circle cx="240" cy="215" r="24" fill="#d97b06"/>
+  <circle cx="240" cy="215" r="10" fill="#fff3cb"/>
+</svg>

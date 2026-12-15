@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#fff3cb" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#ffcc4b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#710a0e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe184"/>
+      <stop offset="50%" stop-color="#d89b1c"/>
+      <stop offset="100%" stop-color="#8c5a08"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" rx="12" fill="#4f0609"/>
+  <circle cx="180" cy="96" r="90" fill="url(#glow)"/>
+  <ellipse cx="180" cy="186" rx="82" ry="12" fill="#320305"/>
+  <rect x="148" y="168" width="64" height="14" rx="4" fill="url(#brass)"/>
+  <rect x="172" y="122" width="16" height="48" rx="4" fill="url(#brass)"/>
+  <path d="M134 114 C134 134, 226 134, 226 114 Z" fill="url(#brass)"/>
+  <path d="M180 62 C192 78, 194 98, 180 106 C166 98, 168 78, 180 62 Z" fill="#ff9900"/>
+  <path d="M180 72 C187 83, 188 96, 180 102 C172 96, 173 83, 180 72 Z" fill="#fff7c2"/>
+  <rect x="248" y="144" width="76" height="38" rx="4" fill="#1a3b6e" stroke="#ffcc4b" stroke-width="2"/>
+  <line x1="248" y1="157" x2="324" y2="157" stroke="#6aa6ff" stroke-width="1"/>
+  <line x1="248" y1="170" x2="324" y2="170" stroke="#6aa6ff" stroke-width="1"/>
+  <line x1="273" y1="144" x2="273" y2="182" stroke="#6aa6ff" stroke-width="1"/>
+  <line x1="299" y1="144" x2="299" y2="182" stroke="#6aa6ff" stroke-width="1"/>
+</svg>

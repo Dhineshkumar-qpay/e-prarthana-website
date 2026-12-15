@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 64" width="160" height="64">
+  <rect width="160" height="64" rx="8" fill="#ffffff"/>
+  <polygon points="34,19 20,27 48,27" fill="#710a0e"/>
+  <rect x="23" y="29" width="4" height="12" fill="#710a0e"/>
+  <rect x="32" y="29" width="4" height="12" fill="#710a0e"/>
+  <rect x="41" y="29" width="4" height="12" fill="#710a0e"/>
+  <rect x="20" y="42" width="28" height="3" fill="#710a0e"/>
+  <text x="102" y="37" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#121212">NetBanking</text>
+</svg>

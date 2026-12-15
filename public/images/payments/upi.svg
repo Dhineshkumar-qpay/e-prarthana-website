@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 64" width="160" height="64">
+  <rect width="160" height="64" rx="8" fill="#ffffff"/>
+  <polygon points="116,14 134,32 116,50 121,32" fill="#f37021"/>
+  <polygon points="107,14 125,32 107,50 112,32" fill="#097939"/>
+  <text x="64" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="800" fill="#3b3b3b">UPI</text>
+</svg>

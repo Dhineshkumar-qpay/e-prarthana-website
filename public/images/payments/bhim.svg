@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 64" width="160" height="64">
+  <rect width="160" height="64" rx="8" fill="#ffffff"/>
+  <polygon points="44,16 58,32 44,48 48,32" fill="#f37021"/>
+  <polygon points="36,16 50,32 36,48 40,32" fill="#097939"/>
+  <text x="98" y="39" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#1b3281">BHIM</text>
+</svg>

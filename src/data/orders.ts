@@ -1,0 +1,55 @@
+import type { TrackedOrder } from '@/types';
+
+export const DEFAULT_USER_ORDERS: TrackedOrder[] = [
+  {
+    orderId: 'EP-2026-10842',
+    poojaTitle: 'Sri Maha Ganapathi Homam with Vedic Sankalpam',
+    temple: 'Karpaga Vinayagar Temple, Pillaiyarpatti',
+    sankalpamName: 'Karthik Subramanian (Bharadwaja Gothram)',
+    poojaDate: 'Dec 13, 2026',
+    orderedOn: 'Dec 08, 2026',
+    amount: 2100,
+    statusLabel: 'Prasadam Dispatched',
+    courierNote: 'Courier Tracking: IND-POST-8841209 • Expected delivery in 2 days.',
+    steps: [
+      { title: 'Booking Confirmed', detail: 'Order & Dakshina received', done: true },
+      { title: 'Sankalpam Scheduled', detail: 'Assigned to Temple Vedamurthy', done: true },
+      { title: 'Archana Performed', detail: 'HD ritual video emailed', done: true },
+      { title: 'Prasadam Shipped', detail: 'Packed & handed to courier', done: true },
+    ],
+  },
+  {
+    orderId: 'EP-2026-10419',
+    poojaTitle: 'Sri Srinivasa Kalyana Utsavam Seva',
+    temple: 'Sri Venkateswara Swamy Temple, Tirumala Seva',
+    sankalpamName: 'Lakshmi Narayanan (Kashyapa Gothram)',
+    poojaDate: 'Dec 20, 2026',
+    orderedOn: 'Dec 05, 2026',
+    amount: 2400,
+    statusLabel: 'Sankalpam Scheduled',
+    courierNote: 'Prasadam will be dispatched after the Vaikunta Ekadashi Seva.',
+    steps: [
+      { title: 'Booking Confirmed', detail: 'Order & Sankalpam recorded', done: true },
+      { title: 'Sankalpam Scheduled', detail: 'Queued for Dec 20 Muhurat', done: true },
+      { title: 'Archana Performed', detail: 'Scheduled on Dec 20, 2026', done: false },
+      { title: 'Prasadam Shipped', detail: 'Pending ritual completion', done: false },
+    ],
+  },
+  {
+    orderId: 'EP-2026-10105',
+    poojaTitle: 'Monthly Lakshmi Kubera Pooja & Kubera Yantra Seva',
+    temple: 'Sri Mahalakshmi & Kubera Tradition Shrine',
+    sankalpamName: 'Meenakshi Sundaram (Atreya Gothram)',
+    poojaDate: 'Nov 28, 2026',
+    orderedOn: 'Nov 24, 2026',
+    amount: 1200,
+    statusLabel: 'Completed & Delivered',
+    courierNote: 'Delivered on Dec 02, 2026 • Sacred Kubera Coin & Kumkum Prasadam received.',
+    steps: [
+      { title: 'Booking Confirmed', detail: 'Subscription booking verified', done: true },
+      { title: 'Sankalpam Scheduled', detail: 'Pournami Muhurat confirmed', done: true },
+      { title: 'Archana Performed', detail: 'Kanakadhara chanting completed', done: true },
+      { title: 'Prasadam Shipped', detail: 'Delivered to registered address', done: true },
+    ],
+  },
+];

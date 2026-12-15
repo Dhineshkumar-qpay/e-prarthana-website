@@ -1,0 +1,649 @@
+'use client';
+
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import Link from 'next/link';
+import {
+  CheckCircle2,
+  Heart,
+  LogOut,
+  Package,
+  ShoppingBag,
+  User,
+} from 'lucide-react';
+import { useBooking } from '@/context/BookingContext';
+import { POOJAS } from '@/data/poojas';
+import PoojaCard from '@/components/PoojaCard';
+import type { TrackedOrder } from '@/types';
+
+type AccountMenuTab = 'profile' | 'orders' | 'saved';
+
+const ORDER_STATUS_FILTERS: string[] = [
+  'All Orders',
+  'Booking Confirmed',
+  'Sankalpam Scheduled',
+  'Prasadam Dispatched',
+  'Completed & Delivered',
+];
+
+export default function MyAccountPage() {
+  const {
+    wishlistIds,
+    totalCount,
+    orders,
+    currentUser,
+    setIsAuthSidebarOpen,
+    setAuthMode,
+    logoutUser,
+    updateCurrentUser,
+  } = useBooking();
+
+  const [activeMenu, setActiveMenu] = useState<AccountMenuTab>('profile');
+  const [orderStatusFilter, setOrderStatusFilter] = useState<string>('All Orders');
+  const [fullName, setFullName] = useState<string>('');
+  const [phone, setPhone] = useState<string>('');
+  const [address, setAddress] = useState<string>('');
+  const [city, setCity] = useState<string>('');
+  const [zipcode, setZipcode] = useState<string>('');
+  const [stateVal, setStateVal] = useState<string>('');
+  const [country, setCountry] = useState<string>('');
+  const [gender, setGender] = useState<string>('Male');
+  const [dateOfBirth, setDateOfBirth] = useState<string>('');
+  const [savedBanner, setSavedBanner] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!currentUser) {
+      setIsAuthSidebarOpen(true);
+      return;
+    }
+    setFullName(currentUser.fullName);
+    setPhone(currentUser.phone);
+    setAddress(currentUser.address);
+    setCity(currentUser.city);
+    setZipcode(currentUser.zipcode);
+    setStateVal(currentUser.state);
+    setCountry(currentUser.country);
+    setGender(currentUser.gender);
+    setDateOfBirth(currentUser.dateOfBirth);
+  }, [currentUser, setIsAuthSidebarOpen]);
+
+  const savedPoojas = POOJAS.filter((p) => wishlistIds.includes(p.id));
+
+  const filteredOrders = useMemo(() => {
+    if (orderStatusFilter === 'All Orders') return orders;
+    return orders.filter((order) => order.statusLabel === orderStatusFilter);
+  }, [orders, orderStatusFilter]);
+
+  const renderOrderCard = (order: TrackedOrder) => (
+    <article key={order.orderId} className="ep-order-card">
+      <div className="ep-order-card-header">
+        <div>
+          <span className="ep-order-id-badge">
+            <Package size={14} /> Order ID: {order.orderId}
+          </span>
+          <h3 className="ep-order-title">{order.poojaTitle}</h3>
+          <p className="ep-order-temple">{order.temple}</p>
+        </div>
+
+        <div className="ep-order-status-group">
+          <span className="ep-tag-chip">{order.statusLabel}</span>
+          <span className="ep-order-amount">
+            ₹{order.amount.toLocaleString('en-IN')}
+          </span>
+        </div>
+      </div>
+
+      <div className="ep-order-meta-grid">
+        <div className="ep-order-meta-item">
+          <span className="ep-order-meta-label">Sankalpam Devotee</span>
+          <span className="ep-order-meta-value">{order.sankalpamName}</span>
+        </div>
+        <div className="ep-order-meta-item">
+          <span className="ep-order-meta-label">Pooja Date</span>
+          <span className="ep-order-meta-value">{order.poojaDate}</span>
+        </div>
+        <div className="ep-order-meta-item">
+          <span className="ep-order-meta-label">Booked On</span>
+          <span className="ep-order-meta-value">{order.orderedOn}</span>
+        </div>
+      </div>
+
+      <div className="ep-status-steps">
+        {order.steps.map((step) => (
+          <div
+            key={`${order.orderId}-${step.title}`}
+            className={`ep-status-step ${step.done ? 'ep-status-step-done' : ''}`}
+          >
+            <div className="ep-status-step-title">{step.title}</div>
+            <div className="ep-status-step-meta">{step.detail}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="ep-order-card-footer">
+        <p className="ep-order-courier-note">{order.courierNote}</p>
+        <div className="ep-hero-cta-row">
+          <Link href="/order-status" className="ep-btn ep-btn-outline ep-btn-sm">
+            Track Order
+          </Link>
+          <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
+            Book Again
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+
+  const handleSaveProfile = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    updateCurrentUser({
+      fullName,
+      phone,
+      address,
+      city,
+      zipcode,
+      state: stateVal,
+      country,
+      gender,
+      dateOfBirth,
+    });
+    setSavedBanner(true);
+  };
+
+  if (!currentUser) {
+    return (
+      <>
+        <section className="ep-page-banner">
+          <div className="ep-container">
+            <h1 className="ep-page-banner-title">My Account</h1>
+            <p className="ep-page-banner-desc">
+              Login with your registered email and password, or register a new devotee account from the sidebar.
+            </p>
+          </div>
+        </section>
+
+        <section className="ep-section">
+          <div className="ep-container">
+            <div className="ep-empty-state">
+              <div className="ep-empty-state-icon">
+                <User size={28} />
+              </div>
+              <h2 className="ep-empty-state-title">Login or Register to View My Account</h2>
+              <p className="ep-empty-state-desc">
+                Sign in with your email and password or register your profile to manage bookings, saved poojas, and Prasadam delivery details.
+              </p>
+              <div className="ep-hero-cta-row ep-tabs-bar">
+                <button
+                  type="button"
+                  className="ep-btn ep-btn-primary"
+                  onClick={() => {
+                    setAuthMode('login');
+                    setIsAuthSidebarOpen(true);
+                  }}
+                >
+                  Open Login Sidebar
+                </button>
+                <button
+                  type="button"
+                  className="ep-btn ep-btn-outline"
+                  onClick={() => {
+                    setAuthMode('register');
+                    setIsAuthSidebarOpen(true);
+                  }}
+                >
+                  Open Register Sidebar
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <section className="ep-page-banner">
+        <div className="ep-container">
+          <h1 className="ep-page-banner-title">My Account</h1>
+          <p className="ep-page-banner-desc">
+            Manage your devotee profile, view your booked Pooja orders, saved temple poojas, and Prasadam delivery address.
+          </p>
+        </div>
+      </section>
+
+      <section className="ep-section">
+        <div className="ep-container">
+          <nav className="ep-account-menu-bar" aria-label="My Account Menu">
+            <div className="ep-account-menu-tabs">
+              <button
+                type="button"
+                className={`ep-account-menu-btn ${
+                  activeMenu === 'profile' ? 'ep-account-menu-btn-active' : ''
+                }`}
+                onClick={() => setActiveMenu('profile')}
+              >
+                <User size={16} />
+                <span>Profile Details</span>
+              </button>
+
+              <button
+                type="button"
+                className={`ep-account-menu-btn ${
+                  activeMenu === 'orders' ? 'ep-account-menu-btn-active' : ''
+                }`}
+                onClick={() => setActiveMenu('orders')}
+              >
+                <Package size={16} />
+                <span>My Orders ({orders.length})</span>
+              </button>
+
+              <button
+                type="button"
+                className={`ep-account-menu-btn ${
+                  activeMenu === 'saved' ? 'ep-account-menu-btn-active' : ''
+                }`}
+                onClick={() => setActiveMenu('saved')}
+              >
+                <Heart size={16} />
+                <span>Saved Poojas ({savedPoojas.length})</span>
+              </button>
+            </div>
+
+            <div className="ep-account-menu-links">
+              <Link href="/cart" className="ep-btn ep-btn-outline ep-btn-sm">
+                <ShoppingBag size={15} />
+                <span>Cart ({totalCount})</span>
+              </Link>
+              <button
+                type="button"
+                className="ep-btn ep-btn-outline ep-btn-sm"
+                onClick={logoutUser}
+              >
+                <LogOut size={15} />
+                <span>Logout</span>
+              </button>
+            </div>
+          </nav>
+
+          {activeMenu === 'profile' && (
+            <div className="ep-contact-grid">
+              <div className="ep-contact-info-stack">
+                <div className="ep-contact-info-card">
+                  <span className="ep-account-profile-badge">
+                    <User size={15} />
+                    <span>Logged In Devotee</span>
+                  </span>
+                  <h2 className="ep-card-section-title">{currentUser.fullName}</h2>
+                  <div className="ep-temple-meta">
+                    <p>Email: {currentUser.email}</p>
+                    <p>Phone: {currentUser.phone}</p>
+                    <p>
+                      Gender: {currentUser.gender} • DOB: {currentUser.dateOfBirth}
+                    </p>
+                    <p>
+                      Address: {currentUser.address}, {currentUser.city}, {currentUser.state}{' '}
+                      {currentUser.zipcode}, {currentUser.country}
+                    </p>
+                  </div>
+                  <div className="ep-hero-cta-row ep-section-compact">
+                    <button
+                      type="button"
+                      className="ep-btn ep-btn-maroon ep-btn-sm"
+                      onClick={() => setActiveMenu('orders')}
+                    >
+                      <Package size={15} />
+                      <span>My Orders ({orders.length})</span>
+                    </button>
+                    <Link href="/order-status" className="ep-btn ep-btn-outline ep-btn-sm">
+                      Order Status
+                    </Link>
+                    <Link href="/cart" className="ep-btn ep-btn-outline ep-btn-sm">
+                      Cart ({totalCount})
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="ep-contact-highlight-card">
+                  <h2 className="ep-contact-card-title">
+                    <Heart size={18} /> Saved Poojas ({savedPoojas.length})
+                  </h2>
+                  <p className="ep-contact-card-text">
+                    {savedPoojas.length === 0
+                      ? 'Click the heart icon on any Pooja or Temple card to save your favorites here.'
+                      : 'Your wishlisted temple rituals are ready for Sankalpam booking anytime.'}
+                  </p>
+                  <div className="ep-hero-cta-row ep-section-compact">
+                    <button
+                      type="button"
+                      className="ep-btn ep-btn-primary ep-btn-sm"
+                      onClick={() => setActiveMenu('saved')}
+                    >
+                      View Saved Poojas
+                    </button>
+                    <Link href="/poojas" className="ep-btn ep-btn-outline ep-btn-sm">
+                      Browse Poojas
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="ep-contact-form-card">
+                <span className="ep-section-eyebrow">Profile Details</span>
+                <h2 className="ep-card-section-title">Update Account Information</h2>
+
+            {savedBanner && (
+              <div className="ep-success-banner">
+                <CheckCircle2 size={16} /> Your account details have been updated.
+              </div>
+            )}
+
+            <form className="ep-form-stack" onSubmit={handleSaveProfile}>
+              <div className="ep-form-grid">
+                <div className="ep-form-field">
+                  <label htmlFor="acc-name" className="ep-label">
+                    Fullname
+                  </label>
+                  <input
+                    id="acc-name"
+                    type="text"
+                    className="ep-input"
+                    value={fullName}
+                    onChange={(e) => {
+                      setFullName(e.target.value);
+                      setSavedBanner(false);
+                    }}
+                    required
+                  />
+                </div>
+
+                <div className="ep-form-field">
+                  <label htmlFor="acc-phone" className="ep-label">
+                    Phone
+                  </label>
+                  <input
+                    id="acc-phone"
+                    type="tel"
+                    className="ep-input"
+                    value={phone}
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+                      setSavedBanner(false);
+                    }}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="ep-form-field">
+                <label htmlFor="acc-address" className="ep-label">
+                  Address
+                </label>
+                <input
+                  id="acc-address"
+                  type="text"
+                  className="ep-input"
+                  value={address}
+                  onChange={(e) => {
+                    setAddress(e.target.value);
+                    setSavedBanner(false);
+                  }}
+                  required
+                />
+              </div>
+
+              <div className="ep-form-grid">
+                <div className="ep-form-field">
+                  <label htmlFor="acc-city" className="ep-label">
+                    City
+                  </label>
+                  <input
+                    id="acc-city"
+                    type="text"
+                    className="ep-input"
+                    value={city}
+                    onChange={(e) => {
+                      setCity(e.target.value);
+                      setSavedBanner(false);
+                    }}
+                    required
+                  />
+                </div>
+
+                <div className="ep-form-field">
+                  <label htmlFor="acc-zipcode" className="ep-label">
+                    Zipcode
+                  </label>
+                  <input
+                    id="acc-zipcode"
+                    type="text"
+                    className="ep-input"
+                    value={zipcode}
+                    onChange={(e) => {
+                      setZipcode(e.target.value);
+                      setSavedBanner(false);
+                    }}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="ep-form-grid">
+                <div className="ep-form-field">
+                  <label htmlFor="acc-state" className="ep-label">
+                    State
+                  </label>
+                  <input
+                    id="acc-state"
+                    type="text"
+                    className="ep-input"
+                    value={stateVal}
+                    onChange={(e) => {
+                      setStateVal(e.target.value);
+                      setSavedBanner(false);
+                    }}
+                    required
+                  />
+                </div>
+
+                <div className="ep-form-field">
+                  <label htmlFor="acc-country" className="ep-label">
+                    Country
+                  </label>
+                  <input
+                    id="acc-country"
+                    type="text"
+                    className="ep-input"
+                    value={country}
+                    onChange={(e) => {
+                      setCountry(e.target.value);
+                      setSavedBanner(false);
+                    }}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="ep-form-grid">
+                <div className="ep-form-field">
+                  <label htmlFor="acc-gender" className="ep-label">
+                    Gender
+                  </label>
+                  <select
+                    id="acc-gender"
+                    className="ep-select"
+                    value={gender}
+                    onChange={(e) => {
+                      setGender(e.target.value);
+                      setSavedBanner(false);
+                    }}
+                  >
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div className="ep-form-field">
+                  <label htmlFor="acc-dob" className="ep-label">
+                    Dateofbirth
+                  </label>
+                  <input
+                    id="acc-dob"
+                    type="date"
+                    className="ep-input"
+                    value={dateOfBirth}
+                    onChange={(e) => {
+                      setDateOfBirth(e.target.value);
+                      setSavedBanner(false);
+                    }}
+                    required
+                  />
+                </div>
+              </div>
+
+              <button type="submit" className="ep-btn ep-btn-primary ep-btn-full">
+                Save Profile Changes
+              </button>
+            </form>
+          </div>
+        </div>
+          )}
+
+          {activeMenu === 'orders' && (
+            <div>
+              <div className="ep-section-header">
+                <div>
+                  <span className="ep-section-eyebrow">Booking History</span>
+                  <h2 className="ep-section-title">My Orders</h2>
+                  <p className="ep-section-subtitle">
+                    Review all your temple Pooja bookings, Sankalpam details, and Prasadam dispatch progress.
+                  </p>
+                </div>
+                <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
+                  Book New Pooja
+                </Link>
+              </div>
+
+              <div className="ep-tabs-bar">
+                {ORDER_STATUS_FILTERS.map((status) => (
+                  <button
+                    key={status}
+                    type="button"
+                    className={`ep-tab-btn ${
+                      orderStatusFilter === status ? 'ep-tab-btn-active' : ''
+                    }`}
+                    onClick={() => setOrderStatusFilter(status)}
+                  >
+                    {status}
+                  </button>
+                ))}
+              </div>
+
+              {filteredOrders.length === 0 ? (
+                <div className="ep-empty-state">
+                  <div className="ep-empty-state-icon">
+                    <Package size={28} />
+                  </div>
+                  <h3 className="ep-empty-state-title">No Orders Under This Status</h3>
+                  <p className="ep-empty-state-desc">
+                    Select another filter or book a sacred temple ritual from our Pooja catalog.
+                  </p>
+                  <button
+                    type="button"
+                    className="ep-btn ep-btn-outline ep-btn-sm"
+                    onClick={() => setOrderStatusFilter('All Orders')}
+                  >
+                    Show All Orders
+                  </button>
+                </div>
+              ) : (
+                <div className="ep-orders-stack">
+                  {filteredOrders.map((order) => renderOrderCard(order))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeMenu === 'saved' && (
+            <div>
+              <div className="ep-section-header">
+                <div>
+                  <span className="ep-section-eyebrow">Your Wishlist</span>
+                  <h2 className="ep-section-title">Saved Temple Poojas</h2>
+                </div>
+                <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
+                  Explore All Poojas
+                </Link>
+              </div>
+              {savedPoojas.length === 0 ? (
+                <div className="ep-empty-state">
+                  <div className="ep-empty-state-icon">
+                    <Heart size={28} />
+                  </div>
+                  <h3 className="ep-empty-state-title">No Saved Poojas Yet</h3>
+                  <p className="ep-empty-state-desc">
+                    Click the heart icon on any Pooja or Temple card to save your favorite sevas here.
+                  </p>
+                  <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
+                    Browse Poojas
+                  </Link>
+                </div>
+              ) : (
+                <div className="ep-grid-4">
+                  {savedPoojas.map((pooja) => (
+                    <PoojaCard key={pooja.id} pooja={pooja} />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {activeMenu === 'profile' && (
+        <section className="ep-section ep-section-cream">
+          <div className="ep-container">
+            <div className="ep-section-header">
+              <div>
+                <span className="ep-section-eyebrow">My Orders</span>
+                <h2 className="ep-section-title">Recent Pooja Bookings</h2>
+                <p className="ep-section-subtitle">
+                  Your recent temple Pooja orders, Sankalpam details, and Prasadam delivery milestones.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="ep-btn ep-btn-outline ep-btn-sm"
+                onClick={() => setActiveMenu('orders')}
+              >
+                View All My Orders ({orders.length})
+              </button>
+            </div>
+
+            <div className="ep-orders-stack">
+              {orders.map((order) => renderOrderCard(order))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {activeMenu === 'profile' && savedPoojas.length > 0 && (
+        <section className="ep-section ep-section-soft">
+          <div className="ep-container">
+            <div className="ep-section-header">
+              <div>
+                <span className="ep-section-eyebrow">Your Wishlist</span>
+                <h2 className="ep-section-title">Saved Temple Poojas</h2>
+              </div>
+            </div>
+            <div className="ep-grid-4">
+              {savedPoojas.map((pooja) => (
+                <PoojaCard key={pooja.id} pooja={pooja} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
