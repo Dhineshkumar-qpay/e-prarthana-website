@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { CalendarDays, ShoppingBag } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { POOJAS } from '@/data/poojas';
 import { TEMPLES } from '@/data/temples';
 import { useBooking } from '@/context/BookingContext';
@@ -36,7 +37,8 @@ function getDayWiseTemples(weekdayIndex: number): Temple[] {
 }
 
 export default function DailyPoojaPage() {
-  const { addBooking } = useBooking();
+  const router = useRouter();
+  const { addBooking, setIsCartOpen } = useBooking();
   const today = useMemo(() => new Date(), []);
   const currentYear = today.getFullYear();
   const currentMonth = today.getMonth();
@@ -124,6 +126,8 @@ export default function DailyPoojaPage() {
         poojaDate: selectedDateIso,
       }
     );
+    setIsCartOpen(false);
+    router.push('/cart');
   };
 
   return (

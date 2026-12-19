@@ -1,13 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ShoppingBag, X } from 'lucide-react';
+import { CalendarDays, CheckCircle2, Landmark, ShoppingBag, X } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { POOJA_PACKAGES, type PoojaPackageItem } from '@/data/poojaPackages';
 import { POOJAS } from '@/data/poojas';
 import { useBooking } from '@/context/BookingContext';
 
 export default function PoojaPackagesPage() {
-  const { addBooking } = useBooking();
+  const router = useRouter();
+  const { addBooking, setIsCartOpen } = useBooking();
   const [selectedPackage, setSelectedPackage] =
     useState<PoojaPackageItem | null>(null);
 
@@ -44,6 +46,8 @@ export default function PoojaPackagesPage() {
       }
     );
     setSelectedPackage(null);
+    setIsCartOpen(false);
+    router.push('/cart');
   };
 
   const getBarClass = (theme: PoojaPackageItem['barTheme']) => {
@@ -133,7 +137,10 @@ export default function PoojaPackagesPage() {
         >
           <aside className="ep-drawer ep-pkg-drawer">
             <div className="ep-drawer-header">
-              <h2 className="ep-drawer-title">{selectedPackage.title}</h2>
+              <div className="ep-pkg-drawer-header-copy">
+                <span>Package Details</span>
+                <h2 className="ep-drawer-title">{selectedPackage.title}</h2>
+              </div>
               <button
                 type="button"
                 className="ep-close-btn"
@@ -145,6 +152,32 @@ export default function PoojaPackagesPage() {
             </div>
 
             <div className="ep-drawer-body ep-pkg-drawer-body">
+              <div className="ep-pkg-drawer-hero">
+                <img
+                  src={selectedPackage.imageSrc}
+                  alt={selectedPackage.imageAlt}
+                  className="ep-pkg-drawer-hero-img"
+                />
+                <div className="ep-pkg-drawer-hero-overlay" />
+                <div className="ep-pkg-drawer-hero-content">
+                  <span className="ep-pkg-drawer-status">
+                    <CheckCircle2 size={13} />
+                    Verified Package
+                  </span>
+                  <h3>{selectedPackage.title}</h3>
+                  <div className="ep-pkg-drawer-stats">
+                    <span>
+                      <Landmark size={14} />
+                      {selectedPackage.templeCount} Sacred Temples
+                    </span>
+                    <span>
+                      <CalendarDays size={14} />
+                      Next Auspicious Muhurat
+                    </span>
+                  </div>
+                </div>
+              </div>
+
               <div className="ep-pkg-summary-card">
                 <div className={getBarClass(selectedPackage.barTheme)}>
                   <h3 className="ep-pkg-bar-title">

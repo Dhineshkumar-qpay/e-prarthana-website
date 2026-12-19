@@ -7,20 +7,23 @@ export const POOJA_CATEGORIES: PoojaCategory[] = [
     count: 2,
     icon: 'Gift',
     subtitle: 'Complete Ritual Kits',
+    imageSrc: 'https://www.eprarthana.com/images/poojas/package/shiva/panchaboodha.jpg',
   },
   {
     id: 'Specific Pooja',
     name: 'Specific Pooja',
-    count: 4,
+    count: 6,
     icon: 'Compass',
     subtitle: 'Dosha & Pariharam',
+    imageSrc: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6F80wNLQtySAQsoCCDBZK9-12oKhGBHSAFRVHMXDe-g&s',
   },
   {
     id: 'Monthly Pooja',
     name: 'Monthly Pooja',
-    count: 2,
+    count: 4,
     icon: 'Sun',
     subtitle: 'Pournami & Pradosham',
+    imageSrc: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq8VbINyQoI7ZOCsWSyO6fWeg7BbR4mAYpkzwisbrcNI3qs12k0l04dfom&s=10',
   },
   {
     id: 'Daily Pooja',
@@ -28,6 +31,7 @@ export const POOJA_CATEGORIES: PoojaCategory[] = [
     count: 3,
     icon: 'Flame',
     subtitle: 'Nitya Archana Sevas',
+    imageSrc: 'https://i.pinimg.com/736x/4b/dd/3c/4bdd3cce6a998d46eb75717cf37fe32d.jpg',
   },
   {
     id: 'Special Pooja',
@@ -35,6 +39,7 @@ export const POOJA_CATEGORIES: PoojaCategory[] = [
     count: 3,
     icon: 'Sparkles',
     subtitle: 'Festival & Homams',
+    imageSrc: 'https://media.istockphoto.com/id/1828640016/photo/an-indian-woman-is-seen-performing-aarti-which-is-a-hindu-religious-ritual.jpg?s=612x612&w=0&k=20&c=JPES60LcRVDlhEHE_S_CFVHuI4p-X02velNWjO5HzXY=',
   },
 ];
 
@@ -280,6 +285,29 @@ export const POOJAS: Pooja[] = [
       'Dedicated to Lord Karthikeya on Sashti and Krittika days for courage, progeny blessings, and Kuja/Sarpa dosha relief.',
   },
   {
+    id: 'seshapuriswarar-sarpa-dosha',
+    title: 'Sarpa Dosha Parihara Pooja',
+    temple: 'Seshapuriswarar Temple, Thirupampuram',
+    deity: 'Lord Shiva (Seshapuriswarar)',
+    category: 'Sarpa Dosha Pariharam',
+    sacredCategory: 'Specific Pooja',
+    tabGroup: 'Temple Sevas',
+    price: 350,
+    mrp: 350,
+    discountLabel: 'Temple Seva',
+    duration: 'Temple schedule',
+    rating: 4.8,
+    reviewsCount: 0,
+    theme: 'gold',
+    includes: [
+      'Sarpa Dosha Parihara Sankalpam',
+      'Archana to Lord Seshapuriswarar',
+      'Sacred Prasadam',
+    ],
+    description:
+      'A traditional Shiva seva at Thirupampuram, associated with prayers for relief from Sarpa Dosham.',
+  },
+  {
     id: 'meenakshi-lalitha-sahasranamam',
     title: 'Sri Lalitha Sahasranama Archana & Devi Pooja',
     temple: 'Madurai Meenakshi Amman Tradition',
@@ -374,6 +402,29 @@ export const POOJAS: Pooja[] = [
     ],
     description:
       'Participate in sacred Sai Baba Thursday Archana with holy Udi prasadam for peace, faith, and family harmony.',
+  },
+  {
+    id: 'swarnakarshana-bhairava-pooja',
+    title: 'Swarna Akarshana Bhairavar Archana',
+    temple: 'Natarajar Temple',
+    deity: 'Lord Bhairavar',
+    category: 'Rinamochana Pooja',
+    sacredCategory: 'Specific Pooja',
+    tabGroup: 'Temple Sevas',
+    price: 250,
+    mrp: 250,
+    discountLabel: 'Special Seva',
+    duration: 'Ashtami & Pournami',
+    rating: 5,
+    reviewsCount: 0,
+    theme: 'gold',
+    includes: [
+      'Swarna Akarshana Bhairavar Archana',
+      'Family Sankalpam',
+      'Sacred Prasadam',
+    ],
+    description:
+      'There is a separate sannidhi for Swarna Akarshana Bairavar in Chidambaram Natarajar Temple. Ashtami and Pournami thithis are considered very auspicious for Lord Bairavar. It is believed that one who worships this Bairavar on Ashtami Thithi will be freed from all debts and loans.',
   },
 ];
 

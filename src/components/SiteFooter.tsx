@@ -14,7 +14,6 @@ import {
   Landmark,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   ShoppingBag,
   Sparkles,

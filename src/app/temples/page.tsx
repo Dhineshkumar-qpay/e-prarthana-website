@@ -1,16 +1,43 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { TEMPLE_STATES, TEMPLE_TRADITIONS, TEMPLES } from '@/data/temples';
 import TempleCard from '@/components/TempleCard';
 
-export default function TemplesPage() {
+function TemplesPageContent() {
   const [selectedState, setSelectedState] = useState<string>('All States');
   const [selectedTradition, setSelectedTradition] = useState<string>('All Traditions');
   const [query, setQuery] = useState<string>('');
+  const searchParams = useSearchParams();
+  const selectedDeity = searchParams.get('deity')?.trim() || '';
 
   const filteredTemples = useMemo(() => {
     return TEMPLES.filter((temple) => {
+      const deityAliases: Record<string, string[]> = {
+        Amman: ['amman', 'meenakshi', 'goddess', 'shakti', 'devi'],
+        Ayyappan: ['ayyappan', 'ayya', 'dharma sastha', 'sastha'],
+        Balaji: ['venkateswara', 'balaji', 'tirupati'],
+        Ganesh: ['ganesh', 'ganapathi', 'vinayagar', 'ganesha'],
+        Hanuman: ['hanuman', 'anjaneya'],
+        Lakshmi: ['lakshmi', 'mahalakshmi', 'kubera'],
+        Murugan: ['murugan', 'subramanya', 'karthikeya', 'kaumaram'],
+        'Sai Baba': ['sai baba', 'shirdi'],
+        Shiva: ['shiva', 'siva', 'natarajar', 'mallikarjuna', 'jyotirlinga'],
+        Satyanarayana: ['satyanarayana'],
+      };
+      const aliasKey = Object.keys(deityAliases).find((key) =>
+        selectedDeity.toLowerCase().includes(key.toLowerCase())
+      );
+      const aliases = aliasKey ? deityAliases[aliasKey] : [selectedDeity];
+      const matchDeityByAlias = aliases.some((alias) => {
+        const haystack =
+          `${temple.name} ${temple.deity} ${temple.tradition} ${temple.description}`.toLowerCase();
+        return haystack.includes(alias.toLowerCase());
+      });
+      const matchDeity =
+        !selectedDeity ||
+        matchDeityByAlias;
       const matchState =
         selectedState === 'All States' || temple.state === selectedState;
       const matchTradition =
@@ -24,15 +51,17 @@ export default function TemplesPage() {
         temple.location.toLowerCase().includes(q) ||
         temple.nearestTown.toLowerCase().includes(q) ||
         temple.district.toLowerCase().includes(q);
-      return matchState && matchTradition && matchQuery;
+      return matchDeity && matchState && matchTradition && matchQuery;
     });
-  }, [selectedState, selectedTradition, query]);
+  }, [selectedState, selectedTradition, query, selectedDeity]);
 
   return (
     <>
       <section className="ep-page-banner">
         <div className="ep-container">
-          <h1 className="ep-page-banner-title">Sacred Temples of India</h1>
+          <h1 className="ep-page-banner-title">
+            {selectedDeity ? `${selectedDeity} Temples` : 'Sacred Temples of India'}
+          </h1>
           <p className="ep-page-banner-desc">
             Discover Jyotirlingas, Shakti Peethas, Divya Desams, and ancient shrines with darshan timings and direct online seva booking.
           </p>
@@ -109,12 +138,11 @@ export default function TemplesPage() {
             </div>
           ) : (
             <div className="ep-grid-3">
-              {filteredTemples.map((temple, idx) => (
+              {filteredTemples.map((temple) => (
                 <TempleCard
                   key={temple.id}
                   temple={temple}
                   variant="detailed"
-                  cardIndex={idx}
                 />
               ))}
             </div>
@@ -122,5 +150,13 @@ export default function TemplesPage() {
         </div>
       </section>
     </>
+  );
+}
+
+export default function TemplesPage() {
+  return (
+    <Suspense fallback={null}>
+      <TemplesPageContent />
+    </Suspense>
   );
 }

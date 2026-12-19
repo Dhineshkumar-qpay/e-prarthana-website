@@ -17,10 +17,12 @@ export default function BookingModals() {
     addBooking,
     updateQty,
     removeBooking,
-    placeOrdersFromCart,
     subtotal,
+    currentUser,
     isAuthSidebarOpen,
     setIsAuthSidebarOpen,
+    authRedirectPath,
+    setAuthRedirectPath,
     authMode,
     setAuthMode,
     registerUser,
@@ -31,7 +33,6 @@ export default function BookingModals() {
   const [gothram, setGothram] = useState<string>('');
   const [nakshatram, setNakshatram] = useState<string>('Rohini');
   const [poojaDate, setPoojaDate] = useState<string>('2026-12-13');
-  const [checkoutDone, setCheckoutDone] = useState<boolean>(false);
 
   // Login form state
   const [loginEmail, setLoginEmail] = useState<string>('');
@@ -66,11 +67,19 @@ export default function BookingModals() {
     setActivePoojaForModal(null);
     setDevoteeName('');
     setGothram('');
+    setIsCartOpen(false);
+    router.push('/cart');
   };
 
-  const handleConfirmBookingOrder = () => {
-    placeOrdersFromCart();
-    setCheckoutDone(true);
+  const handleProceedToCheckout = () => {
+    setIsCartOpen(false);
+    if (!currentUser) {
+      setAuthRedirectPath('/checkout');
+      setAuthMode('login');
+      setIsAuthSidebarOpen(true);
+      return;
+    }
+    router.push('/checkout');
   };
 
   const handleLoginSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -84,7 +93,9 @@ export default function BookingModals() {
     setLoginEmail('');
     setLoginPassword('');
     setIsAuthSidebarOpen(false);
-    router.push('/my-account');
+    const redirectPath = authRedirectPath || '/my-account';
+    setAuthRedirectPath(null);
+    router.push(redirectPath);
   };
 
   const handleRegisterSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -128,7 +139,9 @@ export default function BookingModals() {
     setRegGender('Male');
     setRegDateOfBirth('');
     setIsAuthSidebarOpen(false);
-    router.push('/my-account');
+    const redirectPath = authRedirectPath || '/my-account';
+    setAuthRedirectPath(null);
+    router.push(redirectPath);
   };
 
   return (
@@ -254,7 +267,6 @@ export default function BookingModals() {
                 className="ep-close-btn"
                 onClick={() => {
                   setIsCartOpen(false);
-                  setCheckoutDone(false);
                 }}
                 aria-label="Close booking cart"
               >
@@ -263,12 +275,6 @@ export default function BookingModals() {
             </div>
 
             <div className="ep-drawer-body">
-              {checkoutDone && (
-                <div className="ep-success-banner">
-                  Sankalpam booking confirmed! Our temple coordinator will share the Muhurat &amp; live video details on WhatsApp and email.
-                </div>
-              )}
-
               {cartItems.length === 0 ? (
                 <p className="ep-pooja-desc">
                   Your booking list is currently empty. Select a Pooja or Temple Seva to add your Sankalpam details.
@@ -287,15 +293,21 @@ export default function BookingModals() {
                         <Trash2 size={15} />
                       </button>
                     </div>
-                    <div className="ep-cart-item-meta">
-                      <div>Temple: {item.temple}</div>
-                      <div>
-                        Devotee: {item.devoteeName} • Gothram: {item.gothram}
+                    {item.itemType === 'product' ? (
+                      <div className="ep-cart-item-meta">
+                        <div>Category: Solar Lamps</div>
                       </div>
-                      <div>
-                        Star: {item.nakshatram} • Date: {item.poojaDate}
+                    ) : (
+                      <div className="ep-cart-item-meta">
+                        <div>Temple: {item.temple}</div>
+                        <div>
+                          Devotee: {item.devoteeName} • Gothram: {item.gothram}
+                        </div>
+                        <div>
+                          Star: {item.nakshatram} • Date: {item.poojaDate}
+                        </div>
                       </div>
-                    </div>
+                    )}
                     <div className="ep-cart-item-bottom">
                       <div className="ep-qty-control">
                         <button
@@ -332,9 +344,9 @@ export default function BookingModals() {
                 <button
                   type="button"
                   className="ep-btn ep-btn-primary ep-btn-full"
-                  onClick={handleConfirmBookingOrder}
+                  onClick={handleProceedToCheckout}
                 >
-                  Confirm Pooja Booking
+                  Proceed to Checkout
                 </button>
                 <Link
                   href="/cart"
@@ -367,6 +379,7 @@ export default function BookingModals() {
                 onClick={() => {
                   setIsAuthSidebarOpen(false);
                   setAuthError('');
+                  setAuthRedirectPath(null);
                 }}
                 aria-label="Close account sidebar"
               >

@@ -27,6 +27,12 @@ interface AuthResult {
   error?: string;
 }
 
+interface ShoppingProduct {
+  id: string;
+  title: string;
+  price: number;
+}
+
 interface BookingContextValue {
   cartItems: CartBookingItem[];
   wishlistIds: string[];
@@ -37,17 +43,24 @@ interface BookingContextValue {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   addBooking: (pooja: Pooja, sankalpamDetails?: SankalpamDetails) => void;
+  addProductToCart: (product: ShoppingProduct) => void;
   updateQty: (entryKey: string, delta: number) => void;
   removeBooking: (entryKey: string) => void;
   clearCart: () => void;
   orders: TrackedOrder[];
-  placeOrdersFromCart: (customRef?: string) => string;
+  placeOrdersFromCart: (
+    customRef?: string,
+    sankalpamMembers?: SankalpamDetails[],
+  ) => string;
   toggleWishlist: (poojaId: string) => void;
   totalCount: number;
   subtotal: number;
   currentUser: UserAccount | null;
+  isAuthReady: boolean;
   isAuthSidebarOpen: boolean;
   setIsAuthSidebarOpen: (open: boolean) => void;
+  authRedirectPath: string | null;
+  setAuthRedirectPath: (path: string | null) => void;
   authMode: AuthMode;
   setAuthMode: (mode: AuthMode) => void;
   registerUser: (user: UserAccount) => AuthResult;
@@ -69,7 +82,9 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const [orders, setOrders] = useState<TrackedOrder[]>(DEFAULT_USER_ORDERS);
 
   const [currentUser, setCurrentUser] = useState<UserAccount | null>(null);
+  const [isAuthReady, setIsAuthReady] = useState<boolean>(false);
   const [isAuthSidebarOpen, setIsAuthSidebarOpen] = useState<boolean>(false);
+  const [authRedirectPath, setAuthRedirectPath] = useState<string | null>(null);
   const [authMode, setAuthMode] = useState<AuthMode>('login');
 
   useEffect(() => {
@@ -84,6 +99,8 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       }
     } catch {
       // Ignore storage access failures
+    } finally {
+      setIsAuthReady(true);
     }
   }, []);
 
@@ -193,6 +210,34 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     setIsCartOpen(true);
   };
 
+  const addProductToCart = (product: ShoppingProduct) => {
+    const entryKey = `product-${product.id}`;
+    setCartItems((prev) => {
+      const existing = prev.find((item) => item.entryKey === entryKey);
+      if (existing) {
+        return prev.map((item) =>
+          item.entryKey === entryKey ? { ...item, qty: item.qty + 1 } : item
+        );
+      }
+      return [
+        ...prev,
+        {
+          entryKey,
+          id: product.id,
+          title: product.title,
+          temple: 'Solar Lamps',
+          price: product.price,
+          qty: 1,
+          itemType: 'product',
+          devoteeName: '',
+          gothram: '',
+          nakshatram: '',
+          poojaDate: '',
+        },
+      ];
+    });
+  };
+
   const updateQty = (entryKey: string, delta: number) => {
     setCartItems((prev) =>
       prev
@@ -209,7 +254,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
   const clearCart = () => setCartItems([]);
 
-  const placeOrdersFromCart = (customRef?: string): string => {
+  const placeOrdersFromCart = (
+    customRef?: string,
+    sankalpamMembers?: SankalpamDetails[],
+  ): string => {
     const baseRef =
       customRef ||
       `EP-${new Date().getFullYear()}-${String(
@@ -220,24 +268,40 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       day: '2-digit',
       year: 'numeric',
     });
-    const newOrders: TrackedOrder[] = cartItems.map((item, idx) => ({
-      orderId: cartItems.length > 1 ? `${baseRef}-${idx + 1}` : baseRef,
-      poojaTitle: item.title,
-      temple: item.temple,
-      sankalpamName: `${item.devoteeName} (${item.gothram} Gothram)`,
-      poojaDate: item.poojaDate,
-      orderedOn: todayLabel,
-      amount: item.price * item.qty,
-      statusLabel: 'Booking Confirmed',
-      courierNote:
-        'Sankalpam details received by the temple desk. Tracking details will update after performance.',
-      steps: [
-        { title: 'Booking Confirmed', detail: 'Order & Dakshina received', done: true },
-        { title: 'Sankalpam Scheduled', detail: 'Assigning Temple Vedamurthy', done: false },
-        { title: 'Archana Performed', detail: `Scheduled for ${item.poojaDate}`, done: false },
-        { title: 'Prasadam Shipped', detail: 'Dispatched after ritual', done: false },
-      ],
-    }));
+    const newOrders: TrackedOrder[] = cartItems.map((item, idx) => {
+      const memberNames = sankalpamMembers
+        ?.map((member) => {
+          const name = member.devoteeName?.trim();
+          const nakshatram = member.nakshatram?.trim();
+          const gothram = member.gothram?.trim();
+          if (!name && (!nakshatram || nakshatram === "Don't Know") && !gothram) {
+            return null;
+          }
+          return `${name || "God's Name"} (${nakshatram || "Don't Know"} Nakshatram, ${gothram || item.gothram} Gothram)`;
+        })
+        .filter((member): member is string => member !== null)
+        .join('; ');
+
+      return {
+        orderId: cartItems.length > 1 ? `${baseRef}-${idx + 1}` : baseRef,
+        poojaTitle: item.title,
+        temple: item.temple,
+        sankalpamName:
+          memberNames || `${item.devoteeName} (${item.gothram} Gothram)`,
+        poojaDate: item.poojaDate,
+        orderedOn: todayLabel,
+        amount: item.price * item.qty,
+        statusLabel: 'Booking Confirmed',
+        courierNote:
+          'Sankalpam details received by the temple desk. Tracking details will update after performance.',
+        steps: [
+          { title: 'Booking Confirmed', detail: 'Order & Dakshina received', done: true },
+          { title: 'Sankalpam Scheduled', detail: 'Assigning Temple Vedamurthy', done: false },
+          { title: 'Archana Performed', detail: `Scheduled for ${item.poojaDate}`, done: false },
+          { title: 'Prasadam Shipped', detail: 'Dispatched after ritual', done: false },
+        ],
+      };
+    });
 
     if (newOrders.length > 0) {
       const updatedOrders = [...newOrders, ...orders];
@@ -276,6 +340,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         searchQuery,
         setSearchQuery,
         addBooking,
+        addProductToCart,
         updateQty,
         removeBooking,
         clearCart,
@@ -285,8 +350,11 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         totalCount,
         subtotal,
         currentUser,
+        isAuthReady,
         isAuthSidebarOpen,
         setIsAuthSidebarOpen,
+        authRedirectPath,
+        setAuthRedirectPath,
         authMode,
         setAuthMode,
         registerUser,

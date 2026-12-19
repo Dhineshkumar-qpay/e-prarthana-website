@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
   Clock,
@@ -18,16 +19,20 @@ import type { Temple } from '@/types';
 interface TempleCardProps {
   temple: Temple;
   variant?: 'compact' | 'detailed';
-  cardIndex?: number;
 }
 
 export default function TempleCard({
   temple,
   variant = 'compact',
-  cardIndex = 0,
 }: TempleCardProps) {
-  const { setActivePoojaForModal, addBooking, wishlistIds, toggleWishlist } =
-    useBooking();
+  const router = useRouter();
+  const {
+    setActivePoojaForModal,
+    addBooking,
+    setIsCartOpen,
+    wishlistIds,
+    toggleWishlist,
+  } = useBooking();
   const [showDetailsModal, setShowDetailsModal] = useState<boolean>(false);
   const [devoteeName, setDevoteeName] = useState<string>('');
   const [gothram, setGothram] = useState<string>('');
@@ -64,10 +69,11 @@ export default function TempleCard({
     setShowDetailsModal(false);
     setDevoteeName('');
     setGothram('');
+    setIsCartOpen(false);
+    router.push('/cart');
   };
 
   if (variant === 'detailed') {
-    const activeDot = cardIndex % 3;
     return (
       <>
         <article className="ep-temple-card">
@@ -84,8 +90,8 @@ export default function TempleCard({
 
           <div className="ep-temple-feature-visual">
             <img
-              src={temple.imageSrc}
-              alt={temple.name}
+              src={temple.detailImageSrc || temple.imageSrc}
+              alt={`${temple.name} detail`}
               className="ep-temple-feature-img"
             />
           </div>
@@ -134,16 +140,6 @@ export default function TempleCard({
             </button>
           </div>
 
-          <div className="ep-temple-feature-dots" aria-hidden="true">
-            {[0, 1, 2].map((dot) => (
-              <span
-                key={dot}
-                className={`ep-temple-feature-dot ${
-                  dot === activeDot ? 'ep-temple-feature-dot-active' : ''
-                }`}
-              />
-            ))}
-          </div>
         </article>
 
         {showDetailsModal && (
@@ -155,7 +151,10 @@ export default function TempleCard({
           >
             <div className="ep-modal">
               <div className="ep-modal-header">
+              <div className="ep-temple-modal-heading">
+                <span>Temple Service Details</span>
                 <h2 className="ep-modal-title">{temple.name}</h2>
+              </div>
                 <button
                   type="button"
                   className="ep-close-btn"
@@ -169,18 +168,25 @@ export default function TempleCard({
               <form className="ep-modal-body" onSubmit={handleAddToCartFromDialog}>
                 <div className="ep-temple-dialog-hero">
                   <img
-                    src={temple.imageSrc}
-                    alt={temple.name}
+                    src={temple.detailImageSrc || temple.imageSrc}
+                    alt={`${temple.name} detail`}
                     className="ep-temple-dialog-img"
                   />
                   <div className="ep-temple-dialog-summary">
-                    <span className="ep-temple-split-price-pill">
-                      ₹ {temple.price.toLocaleString('en-IN')}
-                    </span>
+                    <div className="ep-temple-dialog-status-row">
+                      <span className="ep-temple-dialog-status">Verified Temple</span>
+                      <span className="ep-temple-split-price-pill">
+                        ₹ {temple.price.toLocaleString('en-IN')}
+                      </span>
+                    </div>
                     <p className="ep-temple-split-desc">{temple.description}</p>
                   </div>
                 </div>
 
+                <div className="ep-temple-details-section-heading">
+                  <span>Temple Information</span>
+                  <span>Seva ID • {temple.id.toUpperCase()}</span>
+                </div>
                 <div className="ep-temple-spec-grid">
                   <div className="ep-temple-spec-item">
                     <span className="ep-temple-spec-label">Location</span>
@@ -208,7 +214,11 @@ export default function TempleCard({
                   </div>
                 </div>
 
-                <div className="ep-form-grid">
+                <div className="ep-temple-details-section-heading">
+                  <span>Sankalpam Details</span>
+                  <span>Required for Archana</span>
+                </div>
+                <div className="ep-form-grid ep-temple-modal-form-grid">
                   <div className="ep-form-field">
                     <label htmlFor={`td-name-${temple.id}`} className="ep-label">
                       Devotee Name

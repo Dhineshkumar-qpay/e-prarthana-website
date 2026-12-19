@@ -1,6 +1,7 @@
 'use client';
 
 import { Flame, Heart, Star } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useBooking } from '@/context/BookingContext';
 import type { Pooja } from '@/types';
 
@@ -9,7 +10,14 @@ interface PoojaCardProps {
 }
 
 export default function PoojaCard({ pooja }: PoojaCardProps) {
-  const { wishlistIds, toggleWishlist, setActivePoojaForModal, addBooking } = useBooking();
+  const router = useRouter();
+  const {
+    wishlistIds,
+    toggleWishlist,
+    setActivePoojaForModal,
+    addBooking,
+    setIsCartOpen,
+  } = useBooking();
   const isWishlisted = wishlistIds.includes(pooja.id);
 
   const themeClass = `ep-media-theme-${pooja.theme || 'maroon'}`;
@@ -70,7 +78,11 @@ export default function PoojaCard({ pooja }: PoojaCardProps) {
           <button
             type="button"
             className="ep-btn ep-btn-outline ep-btn-sm"
-            onClick={() => addBooking(pooja)}
+            onClick={() => {
+              addBooking(pooja);
+              setIsCartOpen(false);
+              router.push('/cart');
+            }}
           >
             Quick Add
           </button>

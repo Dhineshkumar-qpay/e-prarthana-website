@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import TopicShowcasePage from '@/components/TopicShowcasePage';
+import FastingDaysDirectory from '@/components/FastingDaysDirectory';
 import { FREEBIES_PAGES } from '@/data/submenus';
 
 interface FreebiesSubpageProps {
@@ -19,6 +20,13 @@ export async function generateMetadata({
   if (!page) {
     return { title: 'Freebies | E-Prarthana' };
   }
+  if (slug === 'festivals') {
+    return {
+      title: 'Fasting Days Calendar | E-Prarthana',
+      description:
+        'Browse 2026 Hindu fasting days, observance dates, and temple pooja details.',
+    };
+  }
   return {
     title: `${page.title} | E-Prarthana`,
     description: page.subtitle,
@@ -30,6 +38,9 @@ export default async function FreebiesSubpage({ params }: FreebiesSubpageProps) 
   const content = FREEBIES_PAGES[slug];
   if (!content) {
     notFound();
+  }
+  if (slug === 'festivals') {
+    return <FastingDaysDirectory />;
   }
   return <TopicShowcasePage content={content} />;
 }

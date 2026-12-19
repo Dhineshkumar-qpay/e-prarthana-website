@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import TopicShowcasePage from '@/components/TopicShowcasePage';
+import SolarLampsPage from '@/components/SolarLampsPage';
+import HowToOrderPage from '@/components/HowToOrderPage';
+import SiteMapServicesPage from '@/components/SiteMapServicesPage';
 import { SHOPPING_PAGES } from '@/data/submenus';
 
 interface ShoppingSubpageProps {
@@ -30,6 +33,15 @@ export default async function ShoppingSubpage({ params }: ShoppingSubpageProps) 
   const content = SHOPPING_PAGES[slug];
   if (!content) {
     notFound();
+  }
+  if (slug === 'solar-lamps') {
+    return <SolarLampsPage />;
+  }
+  if (slug === 'how-to-order-poojas') {
+    return <HowToOrderPage />;
+  }
+  if (slug === 'site-map-services') {
+    return <SiteMapServicesPage />;
   }
   return <TopicShowcasePage content={content} />;
 }

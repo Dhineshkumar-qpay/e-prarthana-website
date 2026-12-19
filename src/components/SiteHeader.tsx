@@ -38,19 +38,19 @@ interface NavItem {
 
 const POOJAS_SUBMENUS: NavItem[] = [
   { href: '/pooja-packages', label: 'Pooja Packages', subtitle: 'Multi-temple archana bundles' },
-  { href: '/poojas?category=Specific%20Pooja', label: 'Specific Pooja', subtitle: 'Wealth, health & dosham relief' },
+  { href: '/specific-purpose', label: 'Specific Pooja', subtitle: 'Wealth, health & dosham relief' },
   { href: '/poojas?category=Monthly%20Pooja', label: 'Monthly Pooja', subtitle: 'Recurring sankalpam sevas' },
   { href: '/daily-pooja', label: 'Daily Pooja', subtitle: 'Calendar-based nitya archanas' },
   { href: '/freebies/festivals', label: 'Fasting Days', subtitle: 'Ekadashi, Pradosham & Sashti' },
-  { href: '/poojas?deity=Amman', label: 'Amman', subtitle: 'Devi & Shakti peetha sevas' },
-  { href: '/poojas?deity=Ayyappan', label: 'Ayyappan', subtitle: 'Sabarimala & Dharma Sastha' },
-  { href: '/poojas?deity=Balaji', label: 'Balaji', subtitle: 'Venkateswara Perumal archanas' },
-  { href: '/poojas?deity=Ganesh', label: 'Ganesh', subtitle: 'Vigneshwara obstacle removal' },
-  { href: '/poojas?deity=Hanuman', label: 'Hanuman', subtitle: 'Strength & sankat mochanam' },
-  { href: '/poojas?deity=Lakshmi', label: 'Lakshmi', subtitle: 'Kubera & prosperity blessings' },
-  { href: '/poojas?deity=Murugan', label: 'Murugan', subtitle: 'Arupadai Veedu & Kavadi sevas' },
-  { href: '/poojas?deity=Sai%20Baba', label: 'Sai Baba', subtitle: 'Shirdi Thursday archana' },
-  { href: '/poojas?deity=Shiva', label: 'Shiva', subtitle: 'Abhishekam & Rudra homams' },
+  { href: '/temples?deity=Amman', label: 'Amman', subtitle: 'Devi & Shakti peetha sevas' },
+  { href: '/temples?deity=Ayyappan', label: 'Ayyappan', subtitle: 'Sabarimala & Dharma Sastha' },
+  { href: '/temples?deity=Balaji', label: 'Balaji', subtitle: 'Venkateswara Perumal archanas' },
+  { href: '/temples?deity=Ganesh', label: 'Ganesh', subtitle: 'Vigneshwara obstacle removal' },
+  { href: '/temples?deity=Hanuman', label: 'Hanuman', subtitle: 'Strength & sankat mochanam' },
+  { href: '/temples?deity=Lakshmi', label: 'Lakshmi', subtitle: 'Kubera & prosperity blessings' },
+  { href: '/temples?deity=Murugan', label: 'Murugan', subtitle: 'Arupadai Veedu & Kavadi sevas' },
+  { href: '/temples?deity=Sai%20Baba', label: 'Sai Baba', subtitle: 'Shirdi Thursday archana' },
+  { href: '/temples?deity=Shiva', label: 'Shiva', subtitle: 'Abhishekam & Rudra homams' },
 ];
 
 const SHOPPING_SUBMENUS: NavItem[] = [
@@ -66,8 +66,6 @@ const FREEBIES_SUBMENUS: NavItem[] = [
   { href: '/freebies/festivals', label: 'Festivals', subtitle: 'Auspicious vratam & festival dates' },
   { href: '/freebies/image-gallery', label: 'Image Gallery', subtitle: 'Sacred deity photos & cards' },
   { href: '/panjangam', label: 'Panchangam', subtitle: 'Live Tithi, Nakshatra & Muhurat' },
-  { href: '/freebies/virtual-pooja', label: 'Virtual Pooja', subtitle: 'Interactive online aarti offering' },
-  { href: '/freebies/quotes', label: 'Quotes', subtitle: 'Daily spiritual wisdom & verses' },
 ];
 
 const ABOUT_YOU_SUBMENUS: NavItem[] = [
@@ -181,6 +179,7 @@ export default function SiteHeader() {
   const [isSearchDialogOpen, setIsSearchDialogOpen] = useState<boolean>(false);
   const [searchDialogState, setSearchDialogState] = useState<string>('All States');
   const dialogSearchInputRef = useRef<HTMLInputElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
 
   const isPoojasActive =
     pathname === '/poojas' ||
@@ -202,6 +201,33 @@ export default function SiteHeader() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isSearchDialogOpen]);
+
+  useEffect(() => {
+    if (!openDropdown) {
+      return;
+    }
+
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !navRef.current?.contains(event.target)
+      ) {
+        setOpenDropdown(null);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpenDropdown(null);
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsideClick);
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [openDropdown]);
 
   const templeStates = useMemo(
     () => ['All States', ...Array.from(new Set(TEMPLES.map((t) => t.state)))],
@@ -362,8 +388,14 @@ export default function SiteHeader() {
         </div>
 
         <nav
+          ref={navRef}
           className={`ep-header-nav-bar ${mobileMenuOpen ? 'ep-header-nav-bar-open' : ''}`}
           aria-label="Primary Navigation"
+          onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest('a')) {
+              setOpenDropdown(null);
+            }
+          }}
         >
           <div className="ep-container">
             <ul className="ep-nav-list">
@@ -380,6 +412,7 @@ export default function SiteHeader() {
               <li
                 className={`ep-nav-dropdown ${openDropdown === 'poojas' ? 'ep-nav-dropdown-open' : ''
                   }`}
+                onMouseEnter={() => setOpenDropdown('poojas')}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
                 <div className="ep-nav-home-group">
@@ -426,6 +459,7 @@ export default function SiteHeader() {
               <li
                 className={`ep-nav-dropdown ${openDropdown === 'shopping' ? 'ep-nav-dropdown-open' : ''
                   }`}
+                onMouseEnter={() => setOpenDropdown('shopping')}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
                 <button
@@ -460,6 +494,7 @@ export default function SiteHeader() {
               <li
                 className={`ep-nav-dropdown ${openDropdown === 'freebies' ? 'ep-nav-dropdown-open' : ''
                   }`}
+                onMouseEnter={() => setOpenDropdown('freebies')}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
                 <button
@@ -493,6 +528,7 @@ export default function SiteHeader() {
               <li
                 className={`ep-nav-dropdown ${openDropdown === 'about' ? 'ep-nav-dropdown-open' : ''
                   }`}
+                onMouseEnter={() => setOpenDropdown('about')}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
                 <button

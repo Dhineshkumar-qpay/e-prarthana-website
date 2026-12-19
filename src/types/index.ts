@@ -22,6 +22,7 @@ export interface PoojaCategory {
   count: number;
   icon: CategoryIconName;
   subtitle?: string;
+  imageSrc: string;
 }
 
 export type SacredPoojaCategory =
@@ -63,6 +64,7 @@ export interface Temple {
   id: string;
   name: string;
   imageSrc: string;
+  detailImageSrc?: string;
   location: string;
   nearestTown: string;
   district: string;
@@ -144,6 +146,7 @@ export interface CartBookingItem {
   temple: string;
   price: number;
   qty: number;
+  itemType?: 'pooja' | 'product';
   devoteeName: string;
   gothram: string;
   nakshatram: string;
