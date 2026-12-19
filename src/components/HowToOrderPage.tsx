@@ -123,7 +123,7 @@ const ORDER_FAQS = [
 
 export default function HowToOrderPage() {
   return (
-    <>
+    <div className="ep-shopping-info-page">
       <section className="ep-page-banner">
         <div className="ep-container">
           <span className="ep-section-eyebrow ep-section-eyebrow-light">
@@ -161,6 +161,6 @@ export default function HowToOrderPage() {
           </article>
         </div>
       </section>
-    </>
+    </div>
   );
 }

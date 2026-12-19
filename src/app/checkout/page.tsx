@@ -287,7 +287,24 @@ export default function CheckoutPage() {
       nakshatram: member.nakshatram,
       gothram: member.gothram.trim(),
     }));
-    setBookingRef(placeOrdersFromCart(undefined, sankalpamMembers));
+    const toOrderAddress = (address: CheckoutAddress) => ({
+      name: `${address.firstName} ${address.lastName}`.trim(),
+      address: address.address,
+      city: address.city,
+      postalCode: address.zip,
+      state: address.state,
+      country: address.country,
+    });
+    setBookingRef(
+      placeOrdersFromCart(undefined, sankalpamMembers, {
+        email: email.trim(),
+        billingInformation: toOrderAddress(billing),
+        shippingInformation: toOrderAddress(
+          differentShippingAddress ? recipient : billing
+        ),
+        shippingCost: courierCharge,
+      })
+    );
   };
 
   const refreshCaptcha = () => {

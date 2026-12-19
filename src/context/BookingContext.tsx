@@ -9,6 +9,7 @@ import {
 } from 'react';
 import type {
   CartBookingItem,
+  OrderAddress,
   Pooja,
   SankalpamDetails,
   TrackedOrder,
@@ -25,6 +26,13 @@ export type AuthMode = 'login' | 'register';
 interface AuthResult {
   ok: boolean;
   error?: string;
+}
+
+interface OrderCheckoutDetails {
+  email: string;
+  billingInformation: OrderAddress;
+  shippingInformation: OrderAddress;
+  shippingCost: number;
 }
 
 interface ShoppingProduct {
@@ -51,6 +59,7 @@ interface BookingContextValue {
   placeOrdersFromCart: (
     customRef?: string,
     sankalpamMembers?: SankalpamDetails[],
+    checkoutDetails?: OrderCheckoutDetails,
   ) => string;
   toggleWishlist: (poojaId: string) => void;
   totalCount: number;
@@ -257,6 +266,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const placeOrdersFromCart = (
     customRef?: string,
     sankalpamMembers?: SankalpamDetails[],
+    checkoutDetails?: OrderCheckoutDetails,
   ): string => {
     const baseRef =
       customRef ||
@@ -268,6 +278,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       day: '2-digit',
       year: 'numeric',
     });
+    const cartSubtotal = cartItems.reduce(
+      (sum, item) => sum + item.price * item.qty,
+      0
+    );
     const newOrders: TrackedOrder[] = cartItems.map((item, idx) => {
       const memberNames = sankalpamMembers
         ?.map((member) => {
@@ -284,6 +298,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
       return {
         orderId: cartItems.length > 1 ? `${baseRef}-${idx + 1}` : baseRef,
+        email: checkoutDetails?.email || '',
         poojaTitle: item.title,
         temple: item.temple,
         sankalpamName:
@@ -291,6 +306,27 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         poojaDate: item.poojaDate,
         orderedOn: todayLabel,
         amount: item.price * item.qty,
+        shippingCost:
+          checkoutDetails && cartSubtotal > 0
+            ? Math.round(
+                (checkoutDetails.shippingCost * item.price * item.qty) /
+                  cartSubtotal
+              )
+            : 0,
+        billingInformation: checkoutDetails?.billingInformation,
+        shippingInformation: checkoutDetails?.shippingInformation,
+        sankalpamMembers: sankalpamMembers
+          ?.filter(
+            (member) =>
+              member.devoteeName?.trim() ||
+              member.nakshatram?.trim() ||
+              member.gothram?.trim()
+          )
+          .map((member) => ({
+            name: member.devoteeName?.trim() || "God's Name",
+            star: member.nakshatram?.trim() || "Don't Know",
+            gothram: member.gothram?.trim() || item.gothram,
+          })),
         statusLabel: 'Booking Confirmed',
         courierNote:
           'Sankalpam details received by the temple desk. Tracking details will update after performance.',

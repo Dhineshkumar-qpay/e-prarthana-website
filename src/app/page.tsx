@@ -27,6 +27,7 @@ import {
 import { DEVOTEE_REVIEWS, POOJA_CATEGORIES } from "@/data/poojas";
 import { TEMPLES } from "@/data/temples";
 import { SACRED_EVENTS } from "@/data/sacredEvents";
+import { YEARLY_POOJA_PACKAGES } from "@/data/yearlyPoojaPackages";
 import { useBooking } from "@/context/BookingContext";
 import TempleCard from "@/components/TempleCard";
 import PanjangamWidget from "@/components/PanjangamWidget";
@@ -135,39 +136,6 @@ interface SacredPackageCard {
 
 const SACRED_PACKAGES: SacredPackageCard[] = [
   {
-    id: "religious-tour",
-    title: "Religious Tour",
-    imageSrc: "/images/packages/religious-tour.jpg",
-    imageAlt: "South Indian temple gopuram sunrise pilgrimage tour",
-    shortDescription:
-      "Guided multi-temple spiritual yatra covering Divya Desam, Jyotirlinga, and Navagraha shrines with darshan assistance and satvik stay.",
-    priceLabel: "₹12,500",
-    mrpLabel: "₹15,000",
-    pooja: {
-      id: "pkg-religious-tour",
-      title: "Sacred South & North India Religious Tour Package",
-      temple: "Divya Desam, Jyotirlinga & Navagraha Circuit",
-      deity: "Multi-Temple Darshan & Yatra",
-      category: "Temple Prasadam",
-      tabGroup: "Temple Sevas",
-      price: 12500,
-      mrp: 15000,
-      discountLabel: "Save 17%",
-      duration: "5 Days / 4 Nights • Guided Yatra",
-      rating: 4.9,
-      reviewsCount: 184,
-      theme: "maroon",
-      includes: [
-        "Guided Temple Darshan & Archana Assistance",
-        "Comfortable AC Travel & Clean Devotee Stay",
-        "Pure Satvik Meals & Temple History Briefing",
-        "Dedicated E-Prarthana Yatra Coordinator",
-      ],
-      description:
-        "Guided multi-temple spiritual yatra covering Divya Desam, Jyotirlinga, and Navagraha shrines with darshan assistance and satvik stay.",
-    },
-  },
-  {
     id: "monthly-lakshmi-kubera-pooja",
     title: "Monthly Lakshmi Kubera Pooja",
     imageSrc: "/images/packages/lakshmi-kubera-pooja.jpg",
@@ -202,40 +170,16 @@ const SACRED_PACKAGES: SacredPackageCard[] = [
         "Performed every Pournami and Friday with your family Gothram Sankalpam for wealth, business prosperity, and blessed monthly Prasadam.",
     },
   },
-  {
-    id: "yearly-subscription-package",
-    title: "Yearly Subscription Package",
-    imageSrc: "/images/packages/yearly-subscription.jpg",
-    imageAlt:
-      "Traditional brass pooja thali with bell, rudraksha, bilva leaves, and havan fire",
-    shortDescription:
-      "Year-round family Sankalpam covering Ekadashi, Pradosham, Pournami, and Janma Nakshatram rituals with quarterly Prasadam delivery.",
-    priceLabel: "₹9,999 / yr",
-    mrpLabel: "₹14,400",
-    pooja: {
-      id: "pkg-yearly-subscription",
-      title: "E-Prarthana Yearly Subscription Package (All Major Festivals)",
-      temple: "Multi-Temple Pan-India Seva Coverage",
-      deity: "Ganesha, Shiva, Vishnu, Devi & Navagrahas",
-      category: "Temple Prasadam",
-      tabGroup: "Trending This Week",
-      price: 9999,
-      mrp: 14400,
-      discountLabel: "Save 31%",
-      duration: "12 Months • 24+ Sacred Rituals",
-      rating: 5.0,
-      reviewsCount: 312,
-      theme: "royal",
-      includes: [
-        "Monthly Ekadashi, Pradosham & Pournami Archanas",
-        "Annual Family Janma Nakshatram Special Homam",
-        "Quarterly Sacred Temple Prasadam Courier Boxes",
-        "Priority Muhurat & Panjangam Consultation",
-      ],
-      description:
-        "Year-round family Sankalpam covering Ekadashi, Pradosham, Pournami, and Janma Nakshatram rituals with quarterly Prasadam delivery.",
-    },
-  },
+  ...YEARLY_POOJA_PACKAGES.map((yearlyPackage) => ({
+    id: yearlyPackage.pooja.id,
+    title: yearlyPackage.title,
+    imageSrc: yearlyPackage.imageSrc,
+    imageAlt: yearlyPackage.imageAlt,
+    shortDescription: yearlyPackage.shortDescription,
+    priceLabel: yearlyPackage.priceLabel,
+    mrpLabel: yearlyPackage.mrpLabel,
+    pooja: yearlyPackage.pooja,
+  })),
 ];
 
 interface HomeCategoryItem {
@@ -954,40 +898,70 @@ export default function HomePage() {
                 "Most Popular",
                 "Annual Seva",
               ][idx % 3];
+              const packageDetailHref =
+                pkg.id === "monthly-lakshmi-kubera-pooja"
+                  ? "/monthly-pooja/lakshmi-kubera"
+                  : pkg.id === "yearly-pooja-package-i"
+                    ? "/yearly-pooja/package-i"
+                    : pkg.id === "yearly-pooja-package-ii"
+                      ? "/yearly-pooja/package-ii"
+                      : null;
+              const packageCardBody = (
+                <>
+                  <span className="ep-pkg-cb-badge">{cornerLabel}</span>
+
+                  <div className="ep-pkg-cb-avatar-wrap">
+                    <img
+                      src={pkg.imageSrc}
+                      alt={pkg.imageAlt}
+                      className="ep-pkg-cb-avatar"
+                    />
+                  </div>
+
+                  <div className="ep-package-kicker">{pkg.pooja.deity}</div>
+                  <h3 className="ep-package-name">{pkg.title}</h3>
+                  <p className="ep-package-short-desc">{pkg.shortDescription}</p>
+                  <div className="ep-pkg-cb-price">
+                    {pkg.priceLabel} • {pkg.pooja.discountLabel}
+                  </div>
+                </>
+              );
 
               return (
                 <article
                   key={pkg.id}
                   className={`ep-package-card ${cardThemeClass}`}
                 >
-                  <div className="ep-pkg-cb-body">
-                    <span className="ep-pkg-cb-badge">{cornerLabel}</span>
-
-                    <div className="ep-pkg-cb-avatar-wrap">
-                      <img
-                        src={pkg.imageSrc}
-                        alt={pkg.imageAlt}
-                        className="ep-pkg-cb-avatar"
-                      />
-                    </div>
-
-                    <div className="ep-package-kicker">{pkg.pooja.deity}</div>
-                    <h3 className="ep-package-name">{pkg.title}</h3>
-                    <p className="ep-package-short-desc">
-                      {pkg.shortDescription}
-                    </p>
-                    <div className="ep-pkg-cb-price">
-                      {pkg.priceLabel} • {pkg.pooja.discountLabel}
-                    </div>
-                  </div>
+                  <div className="ep-pkg-cb-body">{packageCardBody}</div>
+                  {packageDetailHref && (
+                    <Link
+                      href={packageDetailHref}
+                      className="ep-package-card-link-overlay"
+                      aria-label={`View details for ${pkg.title}`}
+                    />
+                  )}
 
                   <div className="ep-pkg-cb-actions">
                     <button
                       type="button"
                       className="ep-pkg-cb-action-btn"
-                      onClick={() => setActivePoojaForModal(pkg.pooja)}
+                      onClick={() => {
+                        if (pkg.id === "monthly-lakshmi-kubera-pooja") {
+                          router.push("/monthly-pooja/lakshmi-kubera");
+                          return;
+                        }
+                        if (pkg.id === "yearly-pooja-package-i") {
+                          router.push("/yearly-pooja/package-i");
+                          return;
+                        }
+                        if (pkg.id === "yearly-pooja-package-ii") {
+                          router.push("/yearly-pooja/package-ii");
+                          return;
+                        }
+                        setActivePoojaForModal(pkg.pooja);
+                      }}
                     >
-                      Book Sankalpam
+                      View Details
                     </button>
                     <button
                       type="button"

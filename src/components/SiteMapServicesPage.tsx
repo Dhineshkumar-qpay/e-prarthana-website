@@ -283,7 +283,7 @@ function SiteMapNodeList({ nodes }: { nodes: SiteMapNode[] }) {
 
 export default function SiteMapServicesPage() {
   return (
-    <>
+    <div className="ep-shopping-info-page">
       <section className="ep-page-banner">
         <div className="ep-container">
           <span className="ep-section-eyebrow ep-section-eyebrow-light">
@@ -333,6 +333,6 @@ export default function SiteMapServicesPage() {
           </article>
         </div>
       </section>
-    </>
+    </div>
   );
 }

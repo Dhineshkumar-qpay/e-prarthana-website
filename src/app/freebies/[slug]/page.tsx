@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import TopicShowcasePage from '@/components/TopicShowcasePage';
 import FastingDaysDirectory from '@/components/FastingDaysDirectory';
+import DevotionalDownloadsPage from '@/components/DevotionalDownloadsPage';
+import EGreetingsPage from '@/components/EGreetingsPage';
 import { FREEBIES_PAGES } from '@/data/submenus';
 
 interface FreebiesSubpageProps {
@@ -41,6 +43,12 @@ export default async function FreebiesSubpage({ params }: FreebiesSubpageProps) 
   }
   if (slug === 'festivals') {
     return <FastingDaysDirectory />;
+  }
+  if (slug === 'downloads') {
+    return <DevotionalDownloadsPage />;
+  }
+  if (slug === 'egreeting') {
+    return <EGreetingsPage />;
   }
   return <TopicShowcasePage content={content} />;
 }

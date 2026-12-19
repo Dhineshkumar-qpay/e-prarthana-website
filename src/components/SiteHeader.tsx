@@ -256,6 +256,19 @@ export default function SiteHeader() {
     setOpenDropdown((prev) => (prev === key ? null : key));
   };
 
+  const openDropdownOnMouseEnter =
+    (key: Exclude<DropdownKey, null>) =>
+    (event: React.PointerEvent<HTMLLIElement>) => {
+      if (event.pointerType === 'mouse') {
+        setOpenDropdown(key);
+      }
+    };
+  const closeDropdownOnMouseLeave = (event: React.PointerEvent<HTMLLIElement>) => {
+    if (event.pointerType === 'mouse') {
+      setOpenDropdown(null);
+    }
+  };
+
   const todayPanjangam = getDailyPanjangam('2026-12-10', 'Chennai, TN');
 
   const handleSearchSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -412,8 +425,8 @@ export default function SiteHeader() {
               <li
                 className={`ep-nav-dropdown ${openDropdown === 'poojas' ? 'ep-nav-dropdown-open' : ''
                   }`}
-                onMouseEnter={() => setOpenDropdown('poojas')}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onPointerEnter={openDropdownOnMouseEnter('poojas')}
+                onPointerLeave={closeDropdownOnMouseLeave}
               >
                 <div className="ep-nav-home-group">
                   <Link
@@ -459,8 +472,8 @@ export default function SiteHeader() {
               <li
                 className={`ep-nav-dropdown ${openDropdown === 'shopping' ? 'ep-nav-dropdown-open' : ''
                   }`}
-                onMouseEnter={() => setOpenDropdown('shopping')}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onPointerEnter={openDropdownOnMouseEnter('shopping')}
+                onPointerLeave={closeDropdownOnMouseLeave}
               >
                 <button
                   type="button"
@@ -494,8 +507,8 @@ export default function SiteHeader() {
               <li
                 className={`ep-nav-dropdown ${openDropdown === 'freebies' ? 'ep-nav-dropdown-open' : ''
                   }`}
-                onMouseEnter={() => setOpenDropdown('freebies')}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onPointerEnter={openDropdownOnMouseEnter('freebies')}
+                onPointerLeave={closeDropdownOnMouseLeave}
               >
                 <button
                   type="button"
@@ -528,8 +541,8 @@ export default function SiteHeader() {
               <li
                 className={`ep-nav-dropdown ${openDropdown === 'about' ? 'ep-nav-dropdown-open' : ''
                   }`}
-                onMouseEnter={() => setOpenDropdown('about')}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onPointerEnter={openDropdownOnMouseEnter('about')}
+                onPointerLeave={closeDropdownOnMouseLeave}
               >
                 <button
                   type="button"

@@ -175,14 +175,39 @@ export interface OrderMilestone {
   done: boolean;
 }
 
+export interface OrderAddress {
+  name: string;
+  address: string;
+  city: string;
+  postalCode: string;
+  state: string;
+  country: string;
+}
+
+export interface OrderSankalpamMember {
+  name: string;
+  star: string;
+  gothram: string;
+}
+
 export interface TrackedOrder {
   orderId: string;
+  email: string;
   poojaTitle: string;
   temple: string;
   sankalpamName: string;
   poojaDate: string;
   orderedOn: string;
   amount: number;
+  shippingCost?: number;
+  billingInformation?: OrderAddress;
+  shippingInformation?: OrderAddress;
+  sankalpamMembers?: OrderSankalpamMember[];
+  shipmentDetails?: {
+    courier: string;
+    waybill: string;
+    shippedOn: string;
+  };
   statusLabel: string;
   courierNote: string;
   steps: OrderMilestone[];

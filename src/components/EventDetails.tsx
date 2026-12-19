@@ -462,7 +462,7 @@ export default function EventDetails({ event }: EventDetailsProps) {
   };
 
   return (
-    <div className="ep-event-page">
+    <div className="ep-event-page" data-event-slug={event.slug}>
       <div className="ep-event-container">
         <Link href="/" className="ep-event-back">
           <ArrowLeft size={16} />
