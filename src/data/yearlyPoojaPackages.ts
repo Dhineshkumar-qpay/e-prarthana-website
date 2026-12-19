@@ -153,7 +153,7 @@ export const YEARLY_POOJA_PACKAGES: YearlyPoojaPackage[] = [
         'Family Sankalpam',
       ],
       description:
-        'One temple pooja each month at 12 sacred temples, performed on the 25th of each month.',
+        'One temple pooja each month at 12 sacred temples, performed on the 25th of each month',
     },
   },
   {
