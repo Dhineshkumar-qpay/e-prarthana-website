@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+// @ts-expect-error Next.js processes global CSS imports at build time.
 import './globals.css';
 import { BookingProvider } from '@/context/BookingContext';
 import SiteHeader from '@/components/SiteHeader';

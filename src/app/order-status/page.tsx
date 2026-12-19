@@ -68,16 +68,6 @@ export default function OrderStatusPage() {
 
   return (
     <>
-      <section className="ep-page-banner">
-        <div className="ep-container">
-          <h1 className="ep-page-banner-title">Order Status &amp; Prasadam Tracking</h1>
-          <p className="ep-page-banner-desc">
-            Enter your order number and email address to view your booking,
-            delivery information, and Prasadam tracking.
-          </p>
-        </div>
-      </section>
-
       <section className="ep-section">
         <div className="ep-container">
           <div className="ep-order-track-card">

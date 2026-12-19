@@ -1028,54 +1028,6 @@ img {
   color: rgba(255, 255, 255, 0.86);
 }
 
-.ep-hero-slide-tabs {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  background: rgba(16, 26, 40, 0.55);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 9999px;
-  padding: 5px;
-}
-
-.ep-hero-slide-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
-  border: none;
-  border-radius: 9999px;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--ep-transition);
-}
-
-.ep-hero-slide-tab:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.ep-hero-slide-tab-active {
-  background: var(--ep-secondary);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(225, 0, 0, 0.35);
-}
-
-.ep-hero-slide-tab-active:hover {
-  background: var(--ep-secondary);
-  color: #ffffff;
-}
-
-.ep-hero-slide-num {
-  font-weight: 700;
-  color: var(--ep-gold);
-}
-
 /* Right Showcase Stage */
 .ep-hero-right-stage {
   display: flex;
@@ -9870,10 +9822,6 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .ep-hero-slide-tabs {
-    width: 100%;
-  }
-
   .ep-category-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -11522,7 +11470,11 @@ img {
 
 @media (max-width: 900px) {
   .ep-checkout-layout {
-    grid-template-columns: minmax(0, 1fr) 285px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ep-checkout-order-card {
+    position: static;
   }
 }
 
@@ -11531,6 +11483,29 @@ img {
   .ep-checkout-page,
   .ep-cart-page {
     padding: 25px 16px 55px;
+  }
+
+  .ep-checkout-page {
+    padding: 25px 0 55px;
+  }
+
+  .ep-checkout-page > .ep-container {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .ep-cart-page {
+    padding: 25px 0 55px;
+  }
+
+  .ep-cart-page > .ep-container {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .ep-cart-table-wrap {
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .ep-purpose-offering-content {
@@ -11562,6 +11537,25 @@ img {
 }
 
 @media (max-width: 520px) {
+  .ep-checkout-location-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ep-cart-table-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ep-cart-table-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ep-cart-table-actions .ep-btn {
+    width: 100%;
+  }
+
   .ep-purpose-list-header {
     padding: 22px 18px;
   }
@@ -15706,172 +15700,6 @@ img {
   background: #fff;
 }
 
-.ep-yearly-package-banner.ep-yearly-package-page-one {
-  padding: 30px 0;
-  border-bottom: 3px solid var(--ep-gold);
-  background: linear-gradient(118deg, var(--ep-primary), var(--ep-maroon-dark));
-}
-
-.ep-yearly-package-banner.ep-yearly-package-page-one .ep-yearly-package-back {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.ep-yearly-package-banner.ep-yearly-package-page-one .ep-yearly-package-back:hover {
-  color: #fff;
-}
-
-.ep-yearly-package-banner.ep-yearly-package-page-one .ep-yearly-package-eyebrow {
-  color: var(--ep-gold);
-}
-
-.ep-yearly-package-banner.ep-yearly-package-page-one .ep-page-banner-title {
-  color: #fff;
-  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
-}
-
-.ep-yearly-package-banner.ep-yearly-package-page-one .ep-page-banner-desc {
-  max-width: 700px;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.ep-yearly-package-section.ep-yearly-package-page-one {
-  background:
-    radial-gradient(ellipse at 9% 0%, rgba(255, 204, 0, 0.12), transparent 35rem),
-    var(--ep-bg-soft);
-}
-
-.ep-yearly-package-section.ep-yearly-package-page-one .ep-yearly-package-overview {
-  grid-template-columns: minmax(150px, 0.55fr) minmax(0, 1.65fr) minmax(210px, 0.72fr);
-  gap: 20px;
-  margin-bottom: 24px;
-  padding: 21px;
-  border-color: var(--ep-border);
-  border-radius: 16px;
-  box-shadow: var(--ep-shadow-md);
-}
-
-.ep-yearly-package-page-one .ep-yearly-package-overview-image {
-  height: 180px;
-  border: 3px solid var(--ep-border-light);
-  border-radius: 12px;
-}
-
-.ep-yearly-package-page-one .ep-yearly-package-overview-copy h2 {
-  margin: 7px 0;
-  font-size: 1.35rem;
-}
-
-.ep-yearly-package-page-one .ep-yearly-package-overview-copy > p {
-  font-size: 0.83rem;
-  line-height: 1.6;
-}
-
-.ep-yearly-package-page-one .ep-yearly-package-overview-copy ul {
-  gap: 6px;
-  margin-top: 12px;
-}
-
-.ep-yearly-package-page-one .ep-yearly-package-overview-copy li {
-  font-size: 0.76rem;
-}
-
-.ep-yearly-package-page-one .ep-yearly-package-price-card {
-  gap: 8px;
-  padding: 18px;
-  border-color: var(--ep-primary);
-  border-radius: 12px;
-  background: linear-gradient(145deg, var(--ep-primary), var(--ep-maroon-dark));
-  box-shadow: var(--ep-shadow-md);
-}
-
-.ep-yearly-package-page-one .ep-yearly-package-price-card > span,
-.ep-yearly-package-page-one .ep-yearly-package-price-card > small {
-  color: rgba(255, 255, 255, 0.76);
-}
-
-.ep-yearly-package-page-one .ep-yearly-package-price-card > strong {
-  color: #f5d58b;
-  font-size: 1.75rem;
-}
-
-.ep-yearly-package-page-one .ep-yearly-package-price-card button {
-  border: 1px solid var(--ep-gold);
-  border-radius: 8px;
-  background: var(--ep-gold);
-  color: var(--ep-ink);
-}
-
-.ep-yearly-package-page-one .ep-yearly-package-price-card button:hover {
-  background: var(--ep-bg-cream);
-}
-
-.ep-yearly-package-page-one .ep-yearly-temple-schedule {
-  padding: 21px;
-  border-color: var(--ep-border);
-  border-top: 3px solid var(--ep-maroon);
-  border-radius: 14px;
-  box-shadow: var(--ep-shadow-sm);
-}
-
-.ep-yearly-package-page-one .ep-yearly-temple-schedule > header {
-  margin-bottom: 15px;
-  padding-bottom: 12px;
-}
-
-.ep-yearly-package-page-one .ep-yearly-temple-grid {
-  gap: 11px;
-}
-
-.ep-yearly-package-page-one .ep-yearly-temple-card {
-  grid-template-columns: 63px 48px minmax(0, 1fr);
-  gap: 10px;
-  padding: 12px;
-  border-color: var(--ep-border-light);
-  border-radius: 11px;
-  background: linear-gradient(150deg, var(--ep-bg-white), var(--ep-bg-soft));
-  box-shadow: var(--ep-shadow-sm);
-}
-
-.ep-yearly-package-page-one .ep-yearly-temple-card > img {
-  width: 50px;
-  height: 58px;
-  border: 1px solid #eee4d4;
-  border-radius: 8px;
-}
-
-.ep-yearly-package-page-one .ep-yearly-temple-month > span {
-  display: grid;
-  width: 25px;
-  height: 25px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--ep-primary);
-  color: #fff;
-  font-size: 0.62rem;
-}
-
-.ep-yearly-package-page-one .ep-yearly-temple-month > strong {
-  color: var(--ep-ink);
-  font-size: 0.72rem;
-}
-
-.ep-yearly-package-page-one .ep-yearly-temple-month > small {
-  padding: 3px 5px;
-  border-radius: 4px;
-  background: var(--ep-bg-cream);
-  color: var(--ep-maroon);
-  font-size: 0.61rem;
-}
-
-.ep-yearly-package-page-one .ep-yearly-temple-copy h3 {
-  color: var(--ep-ink);
-  font-size: 0.76rem;
-}
-
-.ep-yearly-package-page-one .ep-yearly-temple-copy p {
-  font-size: 0.68rem;
-}
-
 @media (max-width: 760px) {
   .ep-event-page[data-event-slug="monthly-lakshmi-kubera"] {
     padding: 20px 14px 42px;
@@ -15908,43 +15736,18 @@ img {
   }
 }
 
-@media (max-width: 680px) {
-  .ep-yearly-package-section.ep-yearly-package-page-one
-    .ep-yearly-package-overview {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    padding: 14px;
-  }
-
-  .ep-yearly-package-page-one .ep-yearly-package-overview-image {
-    height: 150px;
-  }
-
-  .ep-yearly-package-page-one .ep-yearly-temple-schedule {
-    padding: 14px 10px;
-  }
-
-  .ep-yearly-package-page-one .ep-yearly-temple-card {
-    grid-template-columns: 60px 46px minmax(0, 1fr);
-    gap: 8px;
-    padding: 9px;
-  }
-
-  .ep-yearly-package-page-one .ep-yearly-temple-card > img {
-    width: 46px;
-    height: 52px;
-  }
-}
-
 .ep-yearly-package-banner {
   display: block;
   padding: 28px 0;
+  border-bottom: 1px solid #e1e5e9;
+  background: #f6f7f9;
   text-align: left;
 }
 
 .ep-yearly-package-banner .ep-container {
   display: grid;
   gap: 7px;
+  max-width: 1080px;
 }
 
 .ep-yearly-package-back {
@@ -15972,17 +15775,26 @@ img {
 
 .ep-yearly-package-banner .ep-page-banner-title {
   margin: 0;
+  color: var(--ep-ink);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
 }
 
 .ep-yearly-package-banner .ep-page-banner-desc {
   display: block;
   max-width: 760px;
   margin: 0;
+  color: var(--ep-text-muted);
+  font-size: 0.88rem;
   line-height: 1.55;
 }
 
 .ep-yearly-package-section {
-  background: #f7f5f0;
+  padding: 24px 0 60px;
+  background: #f6f7f9;
+}
+
+.ep-yearly-package-section > .ep-container {
+  max-width: 1080px;
 }
 
 .ep-yearly-package-overview {
@@ -15992,17 +15804,17 @@ img {
   align-items: center;
   margin-bottom: 28px;
   padding: 22px;
-  border: 1px solid #e8dfd1;
-  border-radius: 16px;
+  border: 1px solid #e1e5e9;
+  border-radius: 14px;
   background: #fff;
-  box-shadow: 0 8px 26px rgba(49, 39, 27, 0.06);
+  box-shadow: 0 6px 20px rgba(27, 38, 49, 0.06);
 }
 
 .ep-yearly-package-overview-image {
   overflow: hidden;
   height: 190px;
-  border-radius: 12px;
-  background: #f5efe5;
+  border-radius: 10px;
+  background: #f7f8fa;
 }
 
 .ep-yearly-package-overview-image img {
@@ -16055,9 +15867,9 @@ img {
   align-items: flex-start;
   gap: 8px;
   padding: 17px;
-  border: 1px solid #ead8b8;
-  border-radius: 12px;
-  background: linear-gradient(150deg, #fffaf0, #fff);
+  border: 1px solid #e1e5e9;
+  border-radius: 9px;
+  background: #f8f8f6;
 }
 
 .ep-yearly-package-price-card > span {
@@ -16115,10 +15927,11 @@ img {
 .ep-yearly-temple-schedule,
 .ep-yearly-inclusions {
   padding: 22px;
-  border: 1px solid #e8dfd1;
-  border-radius: 16px;
+  border: 1px solid #e1e5e9;
+  border-top: 3px solid var(--ep-maroon);
+  border-radius: 13px;
   background: #fff;
-  box-shadow: 0 8px 26px rgba(49, 39, 27, 0.05);
+  box-shadow: none;
 }
 
 .ep-yearly-temple-schedule > header {
@@ -16157,68 +15970,92 @@ img {
 
 .ep-yearly-temple-card {
   display: grid;
-  grid-template-columns: 70px 58px minmax(0, 1fr);
+  grid-template-columns: 58px minmax(0, 1fr);
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   min-width: 0;
-  padding: 12px;
-  border: 1px solid #e8e8e8;
+  padding: 15px;
+  border: 1px solid #e1e5e9;
+  border-left: 3px solid var(--ep-maroon);
   border-radius: 11px;
-  background: #fffdfa;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(27, 38, 49, 0.04);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ep-yearly-temple-card:hover {
-  border-color: #d7bd8e;
-  box-shadow: 0 5px 16px rgba(45, 37, 28, 0.07);
+  border-color: #cbd4df;
+  border-left-color: var(--ep-maroon);
+  box-shadow: 0 7px 18px rgba(27, 38, 49, 0.08);
 }
 
 .ep-yearly-temple-month {
-  display: grid;
-  gap: 3px;
-  justify-items: start;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #edf0f3;
 }
 
 .ep-yearly-temple-month > span {
+  display: inline-grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 8px;
+  background: #f8eeee;
   color: var(--ep-maroon);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   font-weight: 800;
 }
 
 .ep-yearly-temple-month > strong {
   color: var(--ep-ink);
-  font-size: 0.73rem;
+  font-size: 0.84rem;
 }
 
 .ep-yearly-temple-month > small {
-  color: #c23a32;
+  margin-left: auto;
+  padding: 4px 8px;
+  border: 1px solid #e8ebef;
+  border-radius: 999px;
+  background: #f7f8fa;
+  color: var(--ep-text-muted);
   font-size: 0.64rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .ep-yearly-temple-card > img {
+  grid-column: 1;
+  grid-row: 2;
   width: 58px;
-  height: 64px;
-  border-radius: 7px;
+  height: 58px;
+  border: 1px solid #e1e5e9;
+  border-radius: 9px;
   object-fit: cover;
 }
 
 .ep-yearly-temple-copy {
+  grid-column: 2;
+  grid-row: 2;
   min-width: 0;
 }
 
 .ep-yearly-temple-copy h3 {
   margin: 0 0 5px;
-  color: #163d9b;
-  font-size: 0.75rem;
+  color: var(--ep-ink);
+  font-size: 0.84rem;
   line-height: 1.35;
 }
 
 .ep-yearly-temple-copy p {
   margin-top: 3px;
   color: var(--ep-text-muted);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -16238,9 +16075,9 @@ img {
   align-items: flex-start;
   gap: 12px;
   padding: 15px;
-  border: 1px solid #eee6d9;
-  border-radius: 10px;
-  background: #fffdfa;
+  border: 1px solid #e1e5e9;
+  border-radius: 9px;
+  background: #fafbfc;
 }
 
 .ep-yearly-inclusions article > span {
@@ -16334,14 +16171,14 @@ img {
   }
 
   .ep-yearly-temple-card {
-    grid-template-columns: 66px 54px minmax(0, 1fr);
-    gap: 9px;
-    padding: 10px;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
   }
 
   .ep-yearly-temple-card > img {
-    width: 54px;
-    height: 60px;
+    width: 52px;
+    height: 52px;
   }
 
   .ep-order-track-form {

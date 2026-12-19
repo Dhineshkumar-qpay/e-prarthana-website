@@ -153,16 +153,6 @@ export default function SiteFooter() {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/poojas" className="ep-footer-link">
-                      Book Temple Pooja
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/temples" className="ep-footer-link">
-                      Sacred Temples Directory
-                    </Link>
-                  </li>
-                  <li>
                     <Link href="/panjangam" className="ep-footer-link">
                       Daily Panjangam &amp; Muhurat
                     </Link>

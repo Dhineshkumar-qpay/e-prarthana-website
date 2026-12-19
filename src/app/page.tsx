@@ -404,7 +404,6 @@ function CategoryIcon({ name }: { name: CategoryIconName }) {
 export default function HomePage() {
   const router = useRouter();
   const { setActivePoojaForModal, addBooking, setIsCartOpen } = useBooking();
-  const [activeSlide, setActiveSlide] = useState<number>(0);
   const [activeEventIndex, setActiveEventIndex] = useState<number>(0);
 
   useEffect(() => {
@@ -414,7 +413,7 @@ export default function HomePage() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const slide = HERO_SLIDES[activeSlide];
+  const slide = HERO_SLIDES[0];
   const currentEvent = HERO_EVENTS[activeEventIndex];
   const nextEvent = HERO_EVENTS[(activeEventIndex + 1) % HERO_EVENTS.length];
   const currentEventDate = getEventDateParts(currentEvent.eventdate);
@@ -449,28 +448,6 @@ export default function HomePage() {
                 </div>
               </dl>
 
-              <div className="ep-hero-slide-tabs" role="tablist">
-                {HERO_SLIDES.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === activeSlide}
-                    className={`ep-hero-slide-tab ${idx === activeSlide ? "ep-hero-slide-tab-active" : ""}`}
-                    onClick={() => setActiveSlide(idx)}
-                    aria-label={`Go to slide ${idx + 1}`}
-                  >
-                    <span className="ep-hero-slide-num">0{idx + 1}</span>
-                    <span>
-                      {
-                        ["Temple Poojas", "Homam & Samagri", "Daily Panjangam"][
-                          idx
-                        ]
-                      }
-                    </span>
-                  </button>
-                ))}
-              </div>
             </div>
 
             <div className="ep-hero-right-stage">
@@ -495,13 +472,7 @@ export default function HomePage() {
                     <ShieldCheck size={15} className="ep-hero-pillar-icon" />
                     <span>Verified Temple Priests</span>
                   </li>
-                  <li className="ep-hero-pillar-sep" aria-hidden="true">
-                    •
-                  </li>
-                  <li className="ep-hero-pillar">
-                    <Video size={15} className="ep-hero-pillar-icon" />
-                    <span>Live HD Sankalpam</span>
-                  </li>
+                  
                   <li className="ep-hero-pillar-sep" aria-hidden="true">
                     •
                   </li>

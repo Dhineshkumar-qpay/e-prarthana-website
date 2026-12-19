@@ -19,8 +19,6 @@ export default function YearlyPoojaPackagePage({
 }: YearlyPoojaPackagePageProps) {
   const router = useRouter();
   const { addBooking, setIsCartOpen } = useBooking();
-  const packageOneClass =
-    packageData.slug === 'package-i' ? ' ep-yearly-package-page-one' : '';
 
   const handleContinueToBilling = () => {
     addBooking(packageData.pooja, {
@@ -39,9 +37,7 @@ export default function YearlyPoojaPackagePage({
 
   return (
     <>
-      <section
-        className={`ep-page-banner ep-yearly-package-banner${packageOneClass}`}
-      >
+      <section className="ep-page-banner ep-yearly-package-banner">
         <div className="ep-container">
           <Link href="/" className="ep-yearly-package-back">
             <ArrowLeft size={16} /> Back to home
@@ -52,9 +48,7 @@ export default function YearlyPoojaPackagePage({
         </div>
       </section>
 
-      <section
-        className={`ep-section ep-yearly-package-section${packageOneClass}`}
-      >
+      <section className="ep-section ep-yearly-package-section">
         <div className="ep-container">
           <div className="ep-yearly-package-overview">
             <div className="ep-yearly-package-overview-image">
