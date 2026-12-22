@@ -38,7 +38,7 @@ export const POOJA_CATEGORIES: PoojaCategory[] = [
     name: 'Special Pooja',
     count: 3,
     icon: 'Sparkles',
-    subtitle: 'Festival & Homams',
+    subtitle: 'Festival ',
     imageSrc: 'https://media.istockphoto.com/id/1828640016/photo/an-indian-woman-is-seen-performing-aarti-which-is-a-hindu-religious-ritual.jpg?s=612x612&w=0&k=20&c=JPES60LcRVDlhEHE_S_CFVHuI4p-X02velNWjO5HzXY=',
   },
 ];

@@ -320,8 +320,8 @@ export default function PanjangamWidget({ compact = false }: PanjangamWidgetProp
             >
               Reset Default Date
             </button>
-            <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
-              Book Auspicious Pooja
+            <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
+              Explore Temples
             </Link>
           </div>
         </div>
@@ -768,8 +768,8 @@ export default function PanjangamWidget({ compact = false }: PanjangamWidgetProp
               <Link href="/daily-pooja" className="ep-btn ep-btn-outline ep-btn-sm">
                 View Daily Pooja Calendar
               </Link>
-              <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
-                Explore All Poojas
+              <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
+                Explore All Temples
               </Link>
             </div>
           </div>

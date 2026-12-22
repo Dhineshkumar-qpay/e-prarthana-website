@@ -48,8 +48,8 @@ export default function TermsAndConditionsPage() {
               </p>
 
               <div className="ep-hero-cta-row">
-                <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
-                  Explore Poojas
+                <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
+                  Explore Temples
                 </Link>
                 <Link href="/contact" className="ep-btn ep-btn-outline ep-btn-sm">
                   Contact Us

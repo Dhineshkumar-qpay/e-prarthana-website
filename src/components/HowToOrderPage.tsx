@@ -153,8 +153,8 @@ export default function HowToOrderPage() {
               ))}
 
               <div className="ep-hero-cta-row">
-                <Link href="/poojas" className="ep-btn ep-btn-maroon ep-btn-sm">
-                  Browse Poojas
+                <Link href="/temples" className="ep-btn ep-btn-maroon ep-btn-sm">
+                  Browse Temples
                 </Link>
               </div>
             </div>

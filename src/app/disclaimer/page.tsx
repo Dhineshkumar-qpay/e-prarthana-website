@@ -66,8 +66,8 @@ export default function DisclaimerPage() {
                 <Link href="/contact" className="ep-btn ep-btn-maroon ep-btn-sm">
                   Contact Support
                 </Link>
-                <Link href="/poojas" className="ep-btn ep-btn-outline ep-btn-sm">
-                  Back to Pooja Booking
+                <Link href="/temples" className="ep-btn ep-btn-outline ep-btn-sm">
+                  Back to Temples
                 </Link>
               </div>
             </div>

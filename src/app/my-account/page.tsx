@@ -125,8 +125,8 @@ export default function MyAccountPage() {
           <Link href="/order-status" className="ep-btn ep-btn-outline ep-btn-sm">
             Track Order
           </Link>
-          <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
-            Book Again
+          <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
+            Explore Temples
           </Link>
         </div>
       </div>
@@ -320,8 +320,8 @@ export default function MyAccountPage() {
                     >
                       View Saved Poojas
                     </button>
-                    <Link href="/poojas" className="ep-btn ep-btn-outline ep-btn-sm">
-                      Browse Poojas
+                    <Link href="/temples" className="ep-btn ep-btn-outline ep-btn-sm">
+                      Browse Temples
                     </Link>
                   </div>
                 </div>
@@ -519,8 +519,8 @@ export default function MyAccountPage() {
                     Review all your temple Pooja bookings, Sankalpam details, and Prasadam dispatch progress.
                   </p>
                 </div>
-                <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
-                  Book New Pooja
+                <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
+                  Explore Temples
                 </Link>
               </div>
 
@@ -571,8 +571,8 @@ export default function MyAccountPage() {
                   <span className="ep-section-eyebrow">Your Wishlist</span>
                   <h2 className="ep-section-title">Saved Temple Poojas</h2>
                 </div>
-                <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
-                  Explore All Poojas
+                <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
+                  Explore All Temples
                 </Link>
               </div>
               {savedPoojas.length === 0 ? (
@@ -584,8 +584,8 @@ export default function MyAccountPage() {
                   <p className="ep-empty-state-desc">
                     Click the heart icon on any Pooja or Temple card to save your favorite sevas here.
                   </p>
-                  <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
-                    Browse Poojas
+                  <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
+                    Browse Temples
                   </Link>
                 </div>
               ) : (

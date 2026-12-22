@@ -305,18 +305,18 @@ export default function SiteFooter() {
           <span>Home</span>
         </Link>
         <Link
-          href="/poojas"
-          className={`ep-mobile-nav-item ${pathname === '/poojas' ? 'ep-mobile-nav-item-active' : ''}`}
-        >
-          <Flame size={18} />
-          <span>Poojas</span>
-        </Link>
-        <Link
           href="/temples"
           className={`ep-mobile-nav-item ${pathname === '/temples' ? 'ep-mobile-nav-item-active' : ''}`}
         >
           <Landmark size={18} />
           <span>Temples</span>
+        </Link>
+        <Link
+          href="/pooja-packages"
+          className={`ep-mobile-nav-item ${pathname === '/pooja-packages' ? 'ep-mobile-nav-item-active' : ''}`}
+        >
+          <Flame size={18} />
+          <span>Packages</span>
         </Link>
         <Link
           href="/panjangam"

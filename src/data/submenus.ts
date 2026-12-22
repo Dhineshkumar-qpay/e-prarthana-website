@@ -35,8 +35,8 @@ export const SHOPPING_PAGES: Record<string, SubmenuPageContent> = {
         description:
           'Weather-resistant traditional standing deepam powered by a compact solar panel for home entrances, tulasi madams, and temple courtyards.',
         badge: '₹1,450',
-        href: '/poojas',
-        actionLabel: 'Explore Poojas',
+        href: '/temples',
+        actionLabel: 'Explore Temples',
       },
       {
         title: 'Solar Kamatchi Amman Tabletop Deepam',
@@ -65,7 +65,7 @@ export const SHOPPING_PAGES: Record<string, SubmenuPageContent> = {
     section: 'Shopping',
     title: 'How to Order Poojas',
     subtitle:
-      'Simple 4-step guide to booking authentic temple Archanas, Homams, and Subscriptions on E-Prarthana.',
+      'Simple 4-step guide to booking authentic temple Archanas, and Subscriptions on E-Prarthana.',
     items: [
       {
         title: '1. Select Your Pooja or Temple',
@@ -73,8 +73,8 @@ export const SHOPPING_PAGES: Record<string, SubmenuPageContent> = {
         description:
           'Pick a ritual from Trending Poojas, Special Subscriptions, or select a shrine from our Famous Temples list.',
         badge: 'Step 1',
-        href: '/poojas',
-        actionLabel: 'Browse Poojas',
+        href: '/temples',
+        actionLabel: 'Browse Temples',
       },
       {
         title: '2. Enter Family Sankalpam Details',
@@ -104,8 +104,8 @@ export const SHOPPING_PAGES: Record<string, SubmenuPageContent> = {
         actionLabel: 'Order Status',
       },
     ],
-    ctaLabel: 'Start Booking a Pooja',
-    ctaHref: '/poojas',
+    ctaLabel: 'Browse Temples to Book',
+    ctaHref: '/temples',
   },
   'site-map-services': {
     slug: 'site-map-services',
@@ -116,12 +116,12 @@ export const SHOPPING_PAGES: Record<string, SubmenuPageContent> = {
     items: [
       {
         title: 'Temple Pooja & Homam Services',
-        subtitle: 'Archanas, Homams & Subscriptions',
+        subtitle: 'Archanas & Subscriptions',
         description:
           'Daily Archana, Ganapathi Homam, Gruhapravesham, Satyanarayana Vratham, Monthly Lakshmi Kubera Pooja, and Yearly Packages.',
-        badge: 'Poojas',
-        href: '/poojas',
-        actionLabel: 'Open Poojas',
+        badge: 'Temples',
+        href: '/temples',
+        actionLabel: 'Open Temples',
       },
       {
         title: 'Famous Temples & Daily Panjangam',
@@ -177,8 +177,8 @@ export const FREEBIES_PAGES: Record<string, SubmenuPageContent> = {
         badge: 'Checklist',
       },
     ],
-    ctaLabel: 'Book a Guided Pooja',
-    ctaHref: '/poojas',
+    ctaLabel: 'Explore Temples',
+    ctaHref: '/temples',
   },
   egreeting: {
     slug: 'egreeting',
@@ -200,8 +200,8 @@ export const FREEBIES_PAGES: Record<string, SubmenuPageContent> = {
         description:
           'Pair an auspicious eGreeting with a personalized temple Archana booking in your loved one’s Gothram.',
         badge: 'Milestones',
-        href: '/poojas',
-        actionLabel: 'Gift a Pooja',
+        href: '/temples',
+        actionLabel: 'Explore Temples',
       },
       {
         title: 'Gruhapravesham Invitation & Blessing Note',
@@ -211,8 +211,8 @@ export const FREEBIES_PAGES: Record<string, SubmenuPageContent> = {
         badge: 'Home',
       },
     ],
-    ctaLabel: 'Explore Gift Poojas',
-    ctaHref: '/poojas',
+    ctaLabel: 'Explore Temples',
+    ctaHref: '/temples',
   },
   festivals: {
     slug: 'festivals',
@@ -236,8 +236,8 @@ export const FREEBIES_PAGES: Record<string, SubmenuPageContent> = {
         description:
           'Perform Bilva Archana and Rudrabhishekam during evening Pradosha Vela for planetary harmony.',
         badge: 'Pradosham',
-        href: '/poojas?category=Rudrabhishekam',
-        actionLabel: 'Book Rudrabhishekam',
+        href: '/temples?deity=Shiva',
+        actionLabel: 'View Shiva Temples',
       },
       {
         title: 'Pournami Satyanarayana & Sankashti Chaturthi',
@@ -245,8 +245,8 @@ export const FREEBIES_PAGES: Record<string, SubmenuPageContent> = {
         description:
           'Monthly full-moon Satyanarayana Vratham and moonrise Ganesha Sankashti celebrations.',
         badge: 'Monthly Vrat',
-        href: '/poojas?category=Satyanarayana+Vratham',
-        actionLabel: 'Book Vratham',
+        href: '/temples',
+        actionLabel: 'Explore Temples',
       },
     ],
     ctaLabel: 'Open Full Panjangam Calendar',
@@ -279,12 +279,12 @@ export const FREEBIES_PAGES: Record<string, SubmenuPageContent> = {
         description:
           'Book an actual temple Archana in your Gothram with HD video and sacred Prasadam couriered home.',
         badge: 'Live Seva',
-        href: '/poojas',
-        actionLabel: 'Book Live Pooja',
+        href: '/temples',
+        actionLabel: 'Explore Live Temples',
       },
     ],
-    ctaLabel: 'Book a Live Temple Pooja',
-    ctaHref: '/poojas',
+    ctaLabel: 'Explore Temples',
+    ctaHref: '/temples',
   },
   quotes: {
     slug: 'quotes',

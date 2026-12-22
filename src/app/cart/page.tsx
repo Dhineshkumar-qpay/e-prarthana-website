@@ -62,8 +62,8 @@ export default function CartPage() {
             <p className="ep-empty-state-desc">
               Browse temple sevas and add a pooja booking to continue.
             </p>
-            <Link href="/poojas" className="ep-btn ep-btn-primary">
-              Browse Poojas
+            <Link href="/temples" className="ep-btn ep-btn-primary">
+              Browse Temples
             </Link>
           </div>
         ) : (
@@ -132,8 +132,8 @@ export default function CartPage() {
             </div>
 
             <div className="ep-cart-table-actions">
-              <Link href="/poojas" className="ep-btn ep-btn-outline">
-                Add More Poojas
+              <Link href="/temples" className="ep-btn ep-btn-outline">
+                Browse More Temples
               </Link>
               <button
                 type="button"

@@ -13,7 +13,6 @@ import {
   ArrowRight,
   ChevronDown,
   Clock,
-  Flame,
   Landmark,
   MapPin,
   Menu,
@@ -39,7 +38,7 @@ interface NavItem {
 const POOJAS_SUBMENUS: NavItem[] = [
   { href: '/pooja-packages', label: 'Pooja Packages', subtitle: 'Multi-temple archana bundles' },
   { href: '/specific-purpose', label: 'Specific Pooja', subtitle: 'Wealth, health & dosham relief' },
-  { href: '/poojas?category=Monthly%20Pooja', label: 'Monthly Pooja', subtitle: 'Recurring sankalpam sevas' },
+  { href: '/temples', label: 'Monthly Pooja', subtitle: 'Recurring sankalpam sevas' },
   { href: '/daily-pooja', label: 'Daily Pooja', subtitle: 'Calendar-based nitya archanas' },
   { href: '/freebies/festivals', label: 'Fasting Days', subtitle: 'Ekadashi, Pradosham & Sashti' },
   { href: '/temples?deity=Amman', label: 'Amman', subtitle: 'Devi & Shakti peetha sevas' },
@@ -76,31 +75,23 @@ const ABOUT_YOU_SUBMENUS: NavItem[] = [
 
 interface NavDialogueCardProps {
   ariaLabel: string;
-  eyebrow: string;
   title: string;
-  countLabel: string;
   items: NavItem[];
   pathname: string;
   wide?: boolean;
-  showArrowPrefix?: boolean;
   footerHref: string;
   footerLabel: string;
-  headerIcon: React.ReactNode;
   onSelect: () => void;
 }
 
 function NavDialogueCard({
   ariaLabel,
-  eyebrow,
   title,
-  countLabel,
   items,
   pathname,
   wide = false,
-  showArrowPrefix = false,
   footerHref,
   footerLabel,
-  headerIcon,
   onSelect,
 }: NavDialogueCardProps) {
   return (
@@ -110,16 +101,7 @@ function NavDialogueCard({
       aria-label={ariaLabel}
     >
       <div className="ep-nav-card-head">
-        <div className="ep-nav-card-title-row">
-          <span className="ep-nav-card-badge" aria-hidden="true">
-            {headerIcon}
-          </span>
-          <div>
-            <div className="ep-nav-card-eyebrow">{eyebrow}</div>
-            <div className="ep-nav-card-title">{title}</div>
-          </div>
-        </div>
-        <span className="ep-nav-card-count">{countLabel}</span>
+        <div className="ep-nav-card-title">{title}</div>
       </div>
 
       <ul className={`ep-nav-card-list ${wide ? 'ep-nav-card-grid-wide' : ''}`}>
@@ -129,19 +111,14 @@ function NavDialogueCard({
             <li key={sub.label}>
               <Link
                 href={sub.href}
-                className={`ep-nav-submenu-link ${
-                  isActive ? 'ep-nav-submenu-link-active' : ''
-                }`}
+                className={`ep-nav-submenu-link ${isActive ? 'ep-nav-submenu-link-active' : ''
+                  }`}
                 onClick={onSelect}
               >
-                <span className="ep-nav-item-dot" aria-hidden="true">
-                  {showArrowPrefix ? '»' : '•'}
-                </span>
                 <span className="ep-nav-item-copy">
                   <span className="ep-nav-item-title">{sub.label}</span>
                   <span className="ep-nav-item-sub">{sub.subtitle}</span>
                 </span>
-                <ArrowRight size={13} className="ep-nav-item-arrow" aria-hidden="true" />
               </Link>
             </li>
           );
@@ -181,8 +158,8 @@ export default function SiteHeader() {
   const dialogSearchInputRef = useRef<HTMLInputElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
 
-  const isPoojasActive =
-    pathname === '/poojas' ||
+  const isTemplesActive =
+    pathname === '/temples' ||
     pathname === '/pooja-packages' ||
     pathname === '/daily-pooja';
   const isShoppingActive = SHOPPING_SUBMENUS.some((sub) => pathname === sub.href);
@@ -258,11 +235,11 @@ export default function SiteHeader() {
 
   const openDropdownOnMouseEnter =
     (key: Exclude<DropdownKey, null>) =>
-    (event: React.PointerEvent<HTMLLIElement>) => {
-      if (event.pointerType === 'mouse') {
-        setOpenDropdown(key);
-      }
-    };
+      (event: React.PointerEvent<HTMLLIElement>) => {
+        if (event.pointerType === 'mouse') {
+          setOpenDropdown(key);
+        }
+      };
   const closeDropdownOnMouseLeave = (event: React.PointerEvent<HTMLLIElement>) => {
     if (event.pointerType === 'mouse') {
       setOpenDropdown(null);
@@ -307,8 +284,8 @@ export default function SiteHeader() {
             <span className="ep-announcement-badge">Shubha Muhurat</span>
             <span>
               Book Authentic Temple Poojas &amp; Homams with Family Sankalpam + Pan-India Prasadam Delivery
-              <Link href="/poojas" className="ep-announcement-link">
-                Explore Poojas
+              <Link href="/temples" className="ep-announcement-link">
+                Explore Temples
               </Link>
             </span>
           </div>
@@ -430,38 +407,34 @@ export default function SiteHeader() {
               >
                 <div className="ep-nav-home-group">
                   <Link
-                    href="/poojas"
-                    className={`ep-nav-link ${isPoojasActive ? 'ep-nav-link-active' : ''}`}
+                    href="/temples"
+                    className={`ep-nav-link ${isTemplesActive ? 'ep-nav-link-active' : ''}`}
                     onClick={() => {
                       setOpenDropdown(null);
                       setMobileMenuOpen(false);
                     }}
                   >
-                    Poojas
+                    Temples
                   </Link>
                   <button
                     type="button"
                     className="ep-nav-link ep-nav-trigger ep-nav-caret-btn"
                     aria-expanded={openDropdown === 'poojas'}
                     aria-haspopup="true"
-                    aria-label="Toggle Poojas submenu"
+                    aria-label="Toggle Temples submenu"
                     onClick={() => toggleDropdown('poojas')}
                   >
                     <ChevronDown size={15} className="ep-nav-chevron" />
                   </button>
                 </div>
                 <NavDialogueCard
-                  ariaLabel="Poojas Submenu"
-                  eyebrow="Temple & Sankalpam"
-                  title="Sacred Poojas & Deities"
-                  countLabel={`${POOJAS_SUBMENUS.length} Options`}
+                  ariaLabel="Temples Submenu"
+                  title="Sacred Temples & Deities"
                   items={POOJAS_SUBMENUS}
                   pathname={pathname}
                   wide
-                  showArrowPrefix
-                  footerHref="/poojas"
-                  footerLabel="Browse All Temple Poojas"
-                  headerIcon={<Flame size={16} />}
+                  footerHref="/temples"
+                  footerLabel="Browse All Sacred Temples"
                   onSelect={() => {
                     setOpenDropdown(null);
                     setMobileMenuOpen(false);
@@ -488,15 +461,12 @@ export default function SiteHeader() {
                 </button>
                 <NavDialogueCard
                   ariaLabel="Shopping Submenu"
-                  eyebrow="Devotee Store"
                   title="Shopping & Temple Guides"
-                  countLabel={`${SHOPPING_SUBMENUS.length} Guides`}
                   items={SHOPPING_SUBMENUS}
                   pathname={pathname}
                   wide
                   footerHref="/temples"
                   footerLabel="Explore Famous Temples"
-                  headerIcon={<ShoppingBag size={16} />}
                   onSelect={() => {
                     setOpenDropdown(null);
                     setMobileMenuOpen(false);
@@ -523,15 +493,12 @@ export default function SiteHeader() {
                 </button>
                 <NavDialogueCard
                   ariaLabel="Freebies Submenu"
-                  eyebrow="Spiritual Corner"
                   title="Devotional Freebies & Tools"
-                  countLabel={`${FREEBIES_SUBMENUS.length} Freebies`}
                   items={FREEBIES_SUBMENUS}
                   pathname={pathname}
                   wide
                   footerHref="/panjangam"
                   footerLabel="Open Today's Panjangam"
-                  headerIcon={<Sparkles size={16} />}
                   onSelect={() => {
                     setOpenDropdown(null);
                     setMobileMenuOpen(false);
@@ -557,30 +524,17 @@ export default function SiteHeader() {
                 </button>
                 <NavDialogueCard
                   ariaLabel="About You Submenu"
-                  eyebrow="Devotee Portal"
                   title="My Account & Order Info"
-                  countLabel={`${ABOUT_YOU_SUBMENUS.length} Links`}
                   items={ABOUT_YOU_SUBMENUS}
                   pathname={pathname}
                   wide
                   footerHref="/contact"
                   footerLabel="Contact Support Desk"
-                  headerIcon={<User size={16} />}
                   onSelect={() => {
                     setOpenDropdown(null);
                     setMobileMenuOpen(false);
                   }}
                 />
-              </li>
-
-              <li>
-                <Link
-                  href="/temples"
-                  className={`ep-nav-link ${pathname === '/temples' ? 'ep-nav-link-active' : ''}`}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Temples
-                </Link>
               </li>
 
               <li>
@@ -718,9 +672,8 @@ export default function SiteHeader() {
                   <button
                     key={st}
                     type="button"
-                    className={`ep-search-state-chip ${
-                      searchDialogState === st ? 'ep-search-state-chip-active' : ''
-                    }`}
+                    className={`ep-search-state-chip ${searchDialogState === st ? 'ep-search-state-chip-active' : ''
+                      }`}
                     onClick={() => setSearchDialogState(st)}
                   >
                     {st}
@@ -821,11 +774,11 @@ export default function SiteHeader() {
             <div className="ep-search-modal-foot">
               <span className="ep-search-modal-hint">Press Esc to close</span>
               <Link
-                href="/poojas"
+                href="/temples"
                 className="ep-search-dialog-browse"
                 onClick={() => setIsSearchDialogOpen(false)}
               >
-                <span>Explore Temple Poojas</span>
+                <span>Explore Sacred Temples</span>
                 <ArrowRight size={13} />
               </Link>
             </div>

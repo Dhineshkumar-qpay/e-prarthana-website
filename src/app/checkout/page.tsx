@@ -338,8 +338,8 @@ export default function CheckoutPage() {
             <p className="ep-empty-state-desc">
               Add a temple seva before continuing to checkout.
             </p>
-            <Link href="/poojas" className="ep-btn ep-btn-primary">
-              Browse Poojas
+            <Link href="/temples" className="ep-btn ep-btn-primary">
+              Browse Temples
             </Link>
           </div>
         </div>

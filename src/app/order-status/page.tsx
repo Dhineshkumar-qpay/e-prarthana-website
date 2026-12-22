@@ -268,8 +268,8 @@ export default function OrderStatusPage() {
                 <Link href="/contact" className="ep-btn ep-btn-outline ep-btn-sm">
                   Need Support With This Order?
                 </Link>
-                <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
-                  Book Another Pooja
+                <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
+                  Explore Temples
                 </Link>
               </div>
             </article>

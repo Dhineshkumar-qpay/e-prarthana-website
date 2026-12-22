@@ -46,8 +46,8 @@ export default function SecureShoppingPage() {
               </p>
 
               <div className="ep-hero-cta-row">
-                <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
-                  Book Poojas Safely
+                <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
+                  Explore Temples Safely
                 </Link>
                 <Link href="/cart" className="ep-btn ep-btn-outline ep-btn-sm">
                   Go to Shopping Cart

@@ -9,7 +9,7 @@ import BookingModals from '@/components/BookingModals';
 export const metadata: Metadata = {
   title: 'E-Prarthana | Online Pooja Booking, Sacred Temples & Daily Panjangam',
   description:
-    'Book authentic temple poojas, homams, and vrathams online with family Sankalpam, explore Indian temples, and check daily Panjangam & Rahu Kalam timings.',
+    'Book authentic temple poojas, and vrathams online with family Sankalpam, explore Indian temples, and check daily Panjangam & Rahu Kalam timings.',
   icons: {
     icon: '/images/e-prarthana-logo.png',
   },

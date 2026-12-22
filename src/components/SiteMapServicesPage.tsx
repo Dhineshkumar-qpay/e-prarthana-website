@@ -25,8 +25,8 @@ const SITE_MAP: SiteMapSection[] = [
     ],
   },
   {
-    title: 'Poojas',
-    href: '/poojas',
+    title: 'Temples',
+    href: '/temples',
     children: [
       {
         label: 'Specific Purpose Poojas',
@@ -60,7 +60,7 @@ const SITE_MAP: SiteMapSection[] = [
       },
       {
         label: 'Pooja for Your Star / Raasi',
-        href: '/poojas',
+        href: '/temples',
         children: [
           { label: 'Mesham' },
           { label: 'Rishabam' },
@@ -81,8 +81,8 @@ const SITE_MAP: SiteMapSection[] = [
       { label: 'Temple of the Week', href: '/temples' },
       { label: 'Yearly Subscription Pooja Pack - I', href: '/pooja-packages' },
       { label: 'Yearly Subscription Pooja Pack - II', href: '/pooja-packages' },
-      { label: 'Sankatahara Chadurthi Pooja', href: '/poojas' },
-      { label: 'Ashtami Thithi Pooja', href: '/poojas' },
+      { label: 'Sankatahara Chadurthi Pooja', href: '/temples' },
+      { label: 'Ashtami Thithi Pooja', href: '/temples' },
       {
         label: 'Gods & Goddesses',
         href: '/temples',

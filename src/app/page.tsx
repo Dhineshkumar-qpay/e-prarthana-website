@@ -4,21 +4,15 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  ArrowLeft,
   ArrowRight,
   Award,
   BookOpen,
-  Calendar,
-  ChevronLeft,
-  ChevronRight,
-  Compass,
-  Droplets,
+  Check,
   Flame,
-  Gift,
   Heart,
-  Home as HomeIcon,
   Landmark,
   ShieldCheck,
-  Sparkles,
   Star,
   Sun,
   Truck,
@@ -32,20 +26,6 @@ import { useBooking } from "@/context/BookingContext";
 import TempleCard from "@/components/TempleCard";
 import PanjangamWidget from "@/components/PanjangamWidget";
 import type { CategoryIconName, Pooja } from "@/types";
-
-interface HeroSlide {
-  id: string;
-  bgClass: string;
-  badge: string;
-  titlePrefix: string;
-  titleHighlight: string;
-  titleSuffix: string;
-  desc: string;
-  ctaLabel: string;
-  ctaHref: string;
-  secondaryLabel: string;
-  secondaryHref: string;
-}
 
 interface PaymentOptionLogo {
   name: string;
@@ -68,58 +48,6 @@ const PAYMENT_ROW_RTL: PaymentOptionLogo[] = [
   { name: "BHIM UPI", src: "/images/payments/bhim.svg" },
   { name: "Diners Club", src: "/images/payments/diners.svg" },
   { name: "Razorpay", src: "/images/payments/razorpay.svg" },
-];
-
-const HERO_EVENTS = SACRED_EVENTS;
-
-const getEventDateParts = (value: string) => {
-  const [month, dayWithComma] = value.split(" ");
-  return {
-    month: month?.toUpperCase() ?? "",
-    day: dayWithComma?.replace(",", "") ?? "",
-  };
-};
-
-const HERO_SLIDES: HeroSlide[] = [
-  {
-    id: "slide-1",
-    bgClass: "ep-hero-bg-maroon",
-    badge: "Authentic Vedic Sankalpam • Pan-India Temples",
-    titlePrefix: "Book Sacred Temple ",
-    titleHighlight: "Poojas & Homams",
-    titleSuffix: " Online",
-    desc: "Perform personalized Gothram & Nakshatram Sankalpam across India’s revered shrines with HD ritual video & blessed Prasadam delivered home.",
-    ctaLabel: "Explore Pooja Bookings",
-    ctaHref: "/poojas",
-    secondaryLabel: "Check Today’s Panjangam",
-    secondaryHref: "/panjangam",
-  },
-  {
-    id: "slide-2",
-    bgClass: "ep-hero-bg-saffron",
-    badge: "Mandala & Margazhi Auspicious Season",
-    titlePrefix: "Special ",
-    titleHighlight: "Gruhapravesham & Navagraha",
-    titleSuffix: " Homam Kits",
-    desc: "Complete Vedic Pandit coordination, 38-item pure Samagri kit, and Panchangam-verified Muhurat selection for your family milestones.",
-    ctaLabel: "Book Homam Sevas",
-    ctaHref: "/poojas?category=Ganapathi+Homam",
-    secondaryLabel: "Browse Sacred Temples",
-    secondaryHref: "/temples",
-  },
-  {
-    id: "slide-3",
-    bgClass: "ep-hero-bg-royal",
-    badge: "Live Daily Panjangam & Muhurat Guide",
-    titlePrefix: "Plan Every Ritual by ",
-    titleHighlight: "Tithi, Nakshatram & Hora",
-    titleSuffix: "",
-    desc: "Check Rahu Kalam, Yamagandam, Abhijit Muhurat, and upcoming Ekadashi & Pradosham days before booking your temple seva.",
-    ctaLabel: "Open Full Panjangam",
-    ctaHref: "/panjangam",
-    secondaryLabel: "Explore Temples",
-    secondaryHref: "/temples",
-  },
 ];
 
 interface SacredPackageCard {
@@ -262,15 +190,15 @@ const FASTING_DAYS_CATEGORIES: HomeCategoryItem[] = [
 const HOME_POOJA_CATEGORIES = POOJA_CATEGORIES.map((category) =>
   category.id === "Special Pooja"
     ? {
-        ...category,
-        id: "Fasting Days",
-        name: "Fasting Days",
-        count: FASTING_DAYS_CATEGORIES.length,
-        icon: "Sun" as CategoryIconName,
-        subtitle: "Sashti & Ekadashi Sevas",
-        imageSrc:
-          FASTING_DAYS_CATEGORIES[0].imageSrc || category.imageSrc,
-      }
+      ...category,
+      id: "Fasting Days",
+      name: "Fasting Days",
+      count: FASTING_DAYS_CATEGORIES.length,
+      icon: "Sun" as CategoryIconName,
+      subtitle: "Sashti & Ekadashi Sevas",
+      imageSrc:
+        FASTING_DAYS_CATEGORIES[0].imageSrc || category.imageSrc,
+    }
     : category,
 );
 
@@ -380,250 +308,212 @@ const POOJA_PACKAGE_CATEGORIES: HomeCategoryItem[] = [
   },
 ];
 
-function CategoryIcon({ name }: { name: CategoryIconName }) {
-  switch (name) {
-    case "Flame":
-      return <Flame size={26} />;
-    case "Sun":
-      return <Sun size={26} />;
-    case "Home":
-      return <HomeIcon size={26} />;
-    case "BookOpen":
-      return <BookOpen size={26} />;
-    case "Compass":
-      return <Compass size={26} />;
-    case "Droplets":
-      return <Droplets size={26} />;
-    case "Gift":
-      return <Gift size={26} />;
-    default:
-      return <Sparkles size={26} />;
-  }
-}
-
 export default function HomePage() {
   const router = useRouter();
   const { setActivePoojaForModal, addBooking, setIsCartOpen } = useBooking();
   const [activeEventIndex, setActiveEventIndex] = useState<number>(0);
+  const [isEventsPaused, setIsEventsPaused] = useState<boolean>(false);
+
+  const featuredTemples = TEMPLES.slice(0, 3);
+  const totalEvents = SACRED_EVENTS.length;
+  const activeEvent = SACRED_EVENTS[activeEventIndex] ?? SACRED_EVENTS[0];
 
   useEffect(() => {
+    if (totalEvents <= 1 || isEventsPaused) {
+      return;
+    }
     const timer = window.setInterval(() => {
-      setActiveEventIndex((prev) => (prev + 1) % HERO_EVENTS.length);
-    }, 4500);
+      setActiveEventIndex((prev) => (prev + 1) % totalEvents);
+    }, 5000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [totalEvents, isEventsPaused]);
 
-  const slide = HERO_SLIDES[0];
-  const currentEvent = HERO_EVENTS[activeEventIndex];
-  const nextEvent = HERO_EVENTS[(activeEventIndex + 1) % HERO_EVENTS.length];
-  const currentEventDate = getEventDateParts(currentEvent.eventdate);
-  const nextEventDate = getEventDateParts(nextEvent.eventdate);
-  const featuredTemples = TEMPLES.slice(0, 3);
+  const handlePrevEvent = () => {
+    setActiveEventIndex((prev) => (prev - 1 + totalEvents) % totalEvents);
+  };
+
+  const handleNextEvent = () => {
+    setActiveEventIndex((prev) => (prev + 1) % totalEvents);
+  };
 
   return (
     <>
       <section className="ep-hero">
-        <img
-          src="https://static.vecteezy.com/system/resources/thumbnails/070/419/586/small/sunlight-illuminates-hanging-floral-garland-on-orange-wall-free-photo.jpg"
-          alt="Sacred Temple Background"
-          className="ep-hero-bg-img"
-        />
-        <div className="ep-hero-bg-scrim" aria-hidden="true" />
+        <div className="ep-container ep-hero-stage">
+          <div className="ep-hero-left-stage">
+            <h1 className="ep-hero-title">
+              Book Sacred Temple{" "}
+              <span className="ep-hero-title-highlight">
+                Poojas &amp; Events
+              </span>{" "}
+              Online
+            </h1>
 
-        <div className={`ep-hero-slide ${slide.bgClass}`}>
-          <div className="ep-container ep-hero-stage">
-            <div className="ep-hero-left-stage">
-              <dl className="ep-hero-stats">
-                <div className="ep-hero-stat">
-                  <dt className="ep-hero-stat-value">108+</dt>
-                  <dd className="ep-hero-stat-label">Sacred Temples</dd>
-                </div>
-                <div className="ep-hero-stat">
-                  <dt className="ep-hero-stat-value">50,000+</dt>
-                  <dd className="ep-hero-stat-label">Poojas Done</dd>
-                </div>
-                <div className="ep-hero-stat">
-                  <dt className="ep-hero-stat-value">4.9 ★</dt>
-                  <dd className="ep-hero-stat-label">Devotee Rating</dd>
-                </div>
-              </dl>
+            <p className="ep-hero-desc">
+              Perform personalized Gothram &amp; Nakshatram Sankalpam across
+              India’s revered shrines with HD ritual video &amp; blessed
+              Prasadam delivered home.
+            </p>
 
+            <div className="ep-hero-cta-row">
+              <Link href="/temples" className="ep-btn ep-hero-pill-btn">
+                <span>Explore Temples</span>
+                <ArrowRight size={15} />
+              </Link>
             </div>
 
-            <div className="ep-hero-right-stage">
-              <div className="ep-hero-copy">
-                <span className="ep-hero-badge">
-                  <span className="ep-hero-badge-line" />
-                  {slide.badge}
-                </span>
+            <div className="ep-hero-trust-line">
+              <Check size={14} className="ep-hero-trust-check" aria-hidden="true" />
+              <span>
+                Verified Temple Priests &bull; Pan-India Prasadam &bull;{" "}
+              </span>
+              <Link href="/panjangam" className="ep-hero-trust-link">
+                Check Today’s Panjangam
+              </Link>
+            </div>
+          </div>
 
-                <h1 className="ep-hero-title">
-                  {slide.titlePrefix}
-                  <span className="ep-hero-title-highlight">
-                    {slide.titleHighlight}
-                  </span>
-                  {slide.titleSuffix}
-                </h1>
+          <div className="ep-hero-right-stage">
+            <div className="ep-hero-visual-stage">
+              <div className="ep-hero-visual-circle" aria-hidden="true" />
+              <img
+                src="https://media.istockphoto.com/id/1307831372/photo/browse-high-resolution-stock-images-of-lord-ganesha.jpg?s=612x612&w=0&k=20&c=ofTjQdTxrp1IR4GI3GFWshS7-mKxrjAZVIDbH9Ts7bI="
+                alt="Devotee booking sacred temple poojas on E-Prarthana"
+                className="ep-hero-visual-img"
+              />
 
-                <p className="ep-hero-desc">{slide.desc}</p>
-
-                <ul className="ep-hero-pillars">
-                  <li className="ep-hero-pillar">
-                    <ShieldCheck size={15} className="ep-hero-pillar-icon" />
-                    <span>Verified Temple Priests</span>
-                  </li>
-                  
-                  <li className="ep-hero-pillar-sep" aria-hidden="true">
-                    •
-                  </li>
-                  <li className="ep-hero-pillar">
-                    <Truck size={15} className="ep-hero-pillar-icon" />
-                    <span>Pan-India Prasadam</span>
-                  </li>
-                </ul>
-
-                <div className="ep-hero-cta-row">
-                  <Link
-                    href={slide.ctaHref}
-                    className="ep-btn ep-hero-primary-btn"
-                  >
-                    <span>{slide.ctaLabel}</span>
-                    <ArrowRight size={16} />
-                  </Link>
-                  <Link
-                    href={slide.secondaryHref}
-                    className="ep-btn ep-btn-hero-ghost"
-                  >
-                    {slide.secondaryLabel}
-                  </Link>
+              <div className="ep-hero-float-card ep-hero-float-top">
+                <div className="ep-hero-float-title">Temple Sevas</div>
+                <div className="ep-hero-float-donut-row">
+                  <div className="ep-hero-donut" aria-hidden="true" />
+                  <div className="ep-hero-donut-legend">
+                    <span>
+                      <i className="ep-hero-dot-primary" /> 108+ Temples
+                    </span>
+                    <span>
+                      <i className="ep-hero-dot-green" /> 100% Vedic
+                    </span>
+                    <span>
+                      <i className="ep-hero-dot-gold" /> Live Video
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              <div
-                className="ep-hero-events-showcase"
-                aria-label="Upcoming sacred events"
-              >
-                <div className="ep-hero-progress-row">
-                  <span className="ep-hero-progress-index">
-                    {String(activeEventIndex + 1).padStart(2, "0")}
-                  </span>
-                  <div className="ep-hero-progress-track">
-                    <span
-                      className={`ep-hero-progress-fill ep-hero-prog-${activeEventIndex}`}
-                    />
-                  </div>
-                  <span className="ep-hero-progress-total">
-                    {String(HERO_EVENTS.length).padStart(2, "0")}
-                  </span>
+              <div className="ep-hero-float-card ep-hero-float-bottom">
+                <div className="ep-hero-float-stat-copy">
+                  <span className="ep-hero-float-kicker">Poojas Completed</span>
+                  <strong className="ep-hero-float-metric">50,000+</strong>
+                  <span className="ep-hero-float-trend">★ 4.9 Devotee Rating</span>
                 </div>
-
-                <div className="ep-hero-glass-viewport">
-                  <article className="ep-hero-glass-card">
-                    <div className="ep-hero-glass-thumb">
-                      <img
-                        src={currentEvent.eventimage}
-                        alt={currentEvent.eventname}
-                        className="ep-hero-glass-img"
-                      />
-                      <div
-                        className="ep-hero-glass-date"
-                        aria-label={currentEvent.eventdate}
-                      >
-                        <span className="ep-hero-glass-date-month">
-                          {currentEventDate.month}
-                        </span>
-                        <strong className="ep-hero-glass-date-day">
-                          {currentEventDate.day}
-                        </strong>
-                      </div>
-                    </div>
-
-                    <div className="ep-hero-glass-body">
-                      <div className="ep-hero-glass-topline">
-                        <span className="ep-hero-glass-eyebrow">
-                          Upcoming Sacred Event
-                        </span>
-                        <span className="ep-hero-glass-status">
-                          <span aria-hidden="true" />
-                          Confirmed
-                        </span>
-                      </div>
-                      <h2 className="ep-hero-glass-title">
-                        {currentEvent.eventname}
-                      </h2>
-                      <p className="ep-hero-glass-desc">
-                        {currentEvent.eventdescription}
-                      </p>
-                      <div className="ep-hero-glass-footer">
-                        <Link
-                          href={`/events/${currentEvent.slug}`}
-                          className="ep-hero-glass-btn"
-                        >
-                          Explore Event
-                          <ArrowRight size={14} />
-                        </Link>
-                        <div className="ep-hero-arrow-controls">
-                          <button
-                            type="button"
-                            className="ep-hero-arrow-btn"
-                            onClick={() =>
-                              setActiveEventIndex(
-                                (p) =>
-                                  (p - 1 + HERO_EVENTS.length) %
-                                  HERO_EVENTS.length,
-                              )
-                            }
-                            aria-label="Previous upcoming event"
-                          >
-                            <ChevronLeft size={16} />
-                          </button>
-                          <button
-                            type="button"
-                            className="ep-hero-arrow-btn ep-hero-arrow-btn-solid"
-                            onClick={() =>
-                              setActiveEventIndex(
-                                (p) => (p + 1) % HERO_EVENTS.length,
-                              )
-                            }
-                            aria-label="Next upcoming event"
-                          >
-                            <ChevronRight size={16} />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <button
-                    type="button"
-                    className="ep-hero-glass-card ep-hero-glass-card-peek"
-                    onClick={() =>
-                      setActiveEventIndex((p) => (p + 1) % HERO_EVENTS.length)
-                    }
-                    aria-label={`Next event: ${nextEvent.eventname}`}
-                  >
-                    <div className="ep-hero-glass-thumb">
-                      <img
-                        src={nextEvent.eventimage}
-                        alt={nextEvent.eventname}
-                        className="ep-hero-glass-img"
-                      />
-                      <div className="ep-hero-glass-peek-date">
-                        <span>{nextEventDate.month}</span>
-                        <strong>{nextEventDate.day}</strong>
-                      </div>
-                    </div>
-                    <div className="ep-hero-glass-peek-body">
-                      <span>Next</span>
-                      <strong>{nextEvent.eventname}</strong>
-                    </div>
-                  </button>
+                <div className="ep-hero-mini-bars" aria-hidden="true">
+                  <span className="ep-hero-bar-1" />
+                  <span className="ep-hero-bar-2" />
+                  <span className="ep-hero-bar-3" />
+                  <span className="ep-hero-bar-4" />
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      <section
+        className="ep-hero-events-band"
+        aria-label="Upcoming sacred events"
+        onMouseEnter={() => setIsEventsPaused(true)}
+        onMouseLeave={() => setIsEventsPaused(false)}
+      >
+        <div className="ep-container ep-events-band-head">
+          <div className="ep-events-band-title-row">
+            <span className="ep-events-band-pill">
+              <span aria-hidden="true" />
+              Upcoming Sacred Events
+            </span>
+          </div>
+        </div>
+
+        <div className="ep-ct-container">
+          <div className="ep-ct-grid" style={{ marginTop: "20px" }}>
+            <div className="ep-ct-image-container">
+              {SACRED_EVENTS.map((ev, index) => {
+                const isCurrent = index === activeEventIndex;
+                const isPrev =
+                  (activeEventIndex - 1 + totalEvents) % totalEvents === index;
+                const isNext = (activeEventIndex + 1) % totalEvents === index;
+                const positionClass = isCurrent
+                  ? "ep-ct-image-active"
+                  : isPrev
+                    ? "ep-ct-image-prev"
+                    : isNext
+                      ? "ep-ct-image-next"
+                      : "ep-ct-image-back";
+
+                return (
+                  <button
+                    key={ev.slug}
+                    type="button"
+                    className={`ep-ct-image ${positionClass}`}
+                    onClick={() => setActiveEventIndex(index)}
+                    aria-label={`View event ${ev.eventname}`}
+                  >
+                    <img
+                      src={ev.eventimage}
+                      alt={ev.eventname}
+                      className="ep-ct-photo"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="ep-ct-content">
+              <div key={activeEvent.slug} className="ep-ct-block-anim">
+                <div className="ep-ct-status-pill">
+                  <i aria-hidden="true" />
+                  <span>Confirmed Festival &bull; {activeEvent.eventdate}</span>
+                </div>
+                <h3 className="ep-ct-name">{activeEvent.eventname}</h3>
+                <p className="ep-ct-designation">
+                  {activeEvent.deity} &bull; {activeEvent.packageTitle}
+                </p>
+                <p className="ep-ct-quote">{activeEvent.eventdescription}</p>
+              </div>
+
+              <div className="ep-ct-footer-row">
+                <div className="ep-ct-arrows">
+                  <button
+                    type="button"
+                    className="ep-ct-arrow-btn"
+                    onClick={handlePrevEvent}
+                    aria-label="Previous upcoming event"
+                  >
+                    <ArrowLeft size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    className="ep-ct-arrow-btn"
+                    onClick={handleNextEvent}
+                    aria-label="Next upcoming event"
+                  >
+                    <ArrowRight size={18} />
+                  </button>
+                </div>
+
+                <Link
+                  href={`/events/${activeEvent.slug}`}
+                  className="ep-btn ep-btn-primary ep-btn-sm"
+                >
+                  <span>Explore Event</span>
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
       <section className="ep-section-compact ep-category-gold-canvas">
         <div className="ep-container">
           <div className="ep-section-header-center">
@@ -661,9 +551,7 @@ export default function HomePage() {
                     } else if (cat.id === "Fasting Days") {
                       router.push("/freebies/festivals");
                     } else {
-                      router.push(
-                        `/poojas?category=${encodeURIComponent(cat.id)}`,
-                      );
+                      router.push("/temples");
                     }
                   }}
                 >
@@ -711,10 +599,10 @@ export default function HomePage() {
               </p>
             </div>
             <Link
-              href="/poojas?category=Specific%20Pooja"
+              href="/temples"
               className="ep-btn ep-btn-primary ep-btn-sm"
             >
-              Explore Purpose Poojas
+              Explore Temples
             </Link>
           </div>
 
@@ -750,7 +638,7 @@ export default function HomePage() {
             <div>
               <h2 className="ep-section-title">
                 Pooja {" "}
-                <span className="ep-title-accent">Package</span>{" "}                
+                <span className="ep-title-accent">Package</span>{" "}
               </h2>
               <p className="ep-section-subtitle">
                 Explore curated multi-shrine archana circuits across South and
@@ -997,8 +885,8 @@ export default function HomePage() {
               >
                 Full Almanac Register
               </Link>
-              <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
-                Book Auspicious Pooja
+              <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
+                Explore Temples
               </Link>
             </div>
           </div>
@@ -1136,8 +1024,8 @@ export default function HomePage() {
               >
                 Open Full Panjangam
               </Link>
-              <Link href="/poojas" className="ep-btn ep-btn-primary ep-btn-sm">
-                Explore All Poojas
+              <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
+                Explore All Temples
               </Link>
             </div>
           </div>
