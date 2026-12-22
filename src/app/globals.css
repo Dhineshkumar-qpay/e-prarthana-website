@@ -2082,16 +2082,101 @@ img {
 }
 
 .ep-temple-name {
+  flex: 1;
+  min-width: 0;
   font-family: var(--ep-font-heading);
-  font-size: 1.04rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: var(--ep-ink);
-  line-height: 1.28;
+  line-height: 1.32;
   margin: 0;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
   transition: color 0.25s ease;
+}
+
+.ep-temple-card-media {
+  width: 100%;
+  height: 172px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--ep-border-light);
+  background: var(--ep-bg-soft);
+}
+
+.ep-temple-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.ep-temple-card:hover .ep-temple-card-img {
+  transform: scale(1.05);
+}
+
+.ep-temple-simple-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ep-temple-price-pill {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, var(--ep-primary) 0%, var(--ep-maroon-dark) 100%);
+  color: #ffffff;
+  font-family: var(--ep-font-heading);
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(51, 102, 153, 0.22);
+}
+
+.ep-temple-loc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.ep-temple-loc-item {
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  border: 1px solid var(--ep-border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ep-temple-loc-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ep-primary);
+}
+
+.ep-temple-loc-val {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ep-ink);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .ep-temple-card:hover .ep-temple-name {
@@ -2375,7 +2460,7 @@ img {
 }
 
 .ep-temple-ref-primary-btn {
-  flex: 1;
+  width: 100%;
   min-width: 0;
   height: 44px;
   padding: 0 14px;
@@ -16916,5 +17001,607 @@ h1.ep-empty-state-title {
   .ep-inner-page-main .ep-yearly-package-overview,
   .ep-inner-page-main .ep-monthly-list-section {
     padding: 15px;
+  }
+}
+
+/* ==========================================================================
+   Home Page Sections Padding (Desktop: 25px, Mobile: 15px)
+   Applies to all Home page sections except Hero and Upcoming Events.
+   ========================================================================== */
+.ep-home-main>section:not(.ep-hero):not(.ep-hero-events-band) {
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.ep-home-main>section:not(.ep-hero):not(.ep-hero-events-band)>.ep-container {
+  padding-left: 25px;
+  padding-right: 25px;
+}
+
+/* ==========================================================================
+   Festivals / Fasting Days Calendar Mobile Fix & Responsive Container
+   ========================================================================== */
+.ep-inner-page-main .ep-fasting-redesign-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  min-width: 0;
+  padding-left: 25px;
+  padding-right: 25px;
+}
+
+.ep-inner-page-main .ep-fasting-redesign-calendar,
+.ep-inner-page-main .ep-fasting-redesign-calendar-panel,
+.ep-inner-page-main .ep-fasting-temple-results,
+.ep-inner-page-main .ep-fasting-redesign-days,
+.ep-inner-page-main .ep-fasting-temple-grid {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.ep-inner-page-main .ep-fasting-redesign-calendar-panel,
+.ep-inner-page-main .ep-fasting-temple-results {
+  padding: 25px;
+}
+
+@media (max-width: 768px) {
+  .ep-home-main>section:not(.ep-hero):not(.ep-hero-events-band) {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .ep-home-main>section:not(.ep-hero):not(.ep-hero-events-band)>.ep-container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-container {
+    width: 100%;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-calendar-panel,
+  .ep-inner-page-main .ep-fasting-temple-results {
+    padding: 15px;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-month-heading,
+  .ep-inner-page-main .ep-fasting-redesign-schedule-header,
+  .ep-inner-page-main .ep-fasting-temple-results-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-month-heading>div,
+  .ep-inner-page-main .ep-fasting-redesign-schedule-header>div,
+  .ep-inner-page-main .ep-fasting-temple-results-header>div {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-period {
+    white-space: normal;
+    max-width: 100%;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-schedule-header p {
+    max-width: 100%;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-count {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    padding: 6px 12px;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-months {
+    display: flex;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 6px;
+    padding-bottom: 14px;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-month {
+    min-width: 44px;
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 0.74rem;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-day {
+    width: 100%;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 15px;
+    text-align: left;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-content>strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-date-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ep-inner-page-main .ep-fasting-redesign-link {
+    justify-content: flex-start;
+  }
+
+  .ep-inner-page-main .ep-fasting-temple-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px 15px;
+  }
+
+  .ep-inner-page-main .ep-fasting-temple-card-content h2,
+  .ep-inner-page-main .ep-fasting-temple-deity,
+  .ep-inner-page-main .ep-fasting-temple-location {
+    overflow-wrap: anywhere;
+  }
+
+  .ep-inner-page-main .ep-daily-list-action-col,
+  .ep-inner-page-main .ep-daily-add-btn {
+    width: 100%;
+  }
+
+  .ep-inner-page-main .ep-fasting-selected-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .ep-inner-page-main .ep-fasting-selected-date {
+    width: fit-content;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    min-height: 0;
+    padding: 8px 12px;
+  }
+}
+
+/* ==========================================================================
+   My Account Redesign & 3-Column Order List Grid
+   ========================================================================== */
+.ep-account-banner {
+  background: linear-gradient(125deg, var(--ep-primary) 0%, #1f4469 100%);
+  color: #ffffff;
+  border-bottom: 3px solid var(--ep-gold);
+}
+
+.ep-account-banner .ep-page-banner-title {
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.ep-account-banner .ep-page-banner-desc {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.94rem;
+  max-width: 680px;
+  line-height: 1.55;
+}
+
+.ep-account-section {
+  background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+}
+
+.ep-account-overview-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 25px;
+  margin-bottom: 20px;
+  border: 1px solid var(--ep-border);
+  border-top: 4px solid var(--ep-primary);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, var(--ep-bg-soft) 100%);
+  box-shadow: 0 12px 28px rgba(30, 45, 61, 0.06);
+}
+
+.ep-account-overview-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ep-account-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--ep-primary) 0%, var(--ep-secondary) 100%);
+  border: 2px solid var(--ep-gold);
+  color: #ffffff;
+  font-family: var(--ep-font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(51, 102, 153, 0.22);
+}
+
+.ep-account-identity-copy {
+  min-width: 0;
+}
+
+.ep-account-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  background-color: var(--ep-green-soft);
+  color: var(--ep-green);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.ep-account-overview-name {
+  margin: 0 0 3px;
+  font-family: var(--ep-font-heading);
+  font-size: 1.3rem;
+  color: var(--ep-ink);
+}
+
+.ep-account-overview-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ep-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.ep-account-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(100px, 1fr));
+  gap: 12px;
+}
+
+.ep-account-stat-box {
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--ep-border-light);
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--ep-transition);
+}
+
+.ep-account-stat-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--ep-primary);
+  box-shadow: 0 8px 18px rgba(51, 102, 153, 0.12);
+}
+
+.ep-account-stat-box strong {
+  font-family: var(--ep-font-heading);
+  font-size: 1.3rem;
+  color: var(--ep-primary);
+  line-height: 1.15;
+}
+
+.ep-account-stat-box span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ep-text-muted);
+  white-space: nowrap;
+}
+
+.ep-account-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.35fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.ep-account-sidebar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ep-account-summary-card,
+.ep-account-wishlist-card,
+.ep-account-form-card {
+  min-width: 0;
+  padding: 25px;
+  border-radius: 18px;
+  border: 1px solid var(--ep-border);
+  background-color: #ffffff;
+  box-shadow: 0 10px 26px rgba(30, 45, 61, 0.06);
+}
+
+.ep-account-summary-card {
+  border-top: 4px solid var(--ep-primary);
+}
+
+.ep-account-wishlist-card {
+  background: linear-gradient(135deg, var(--ep-bg-cream) 0%, #fffdf8 100%);
+  border-top: 4px solid var(--ep-secondary);
+}
+
+.ep-account-form-card {
+  border-top: 4px solid var(--ep-gold);
+}
+
+.ep-account-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+
+.ep-account-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--ep-border-light);
+  background-color: var(--ep-bg-soft);
+}
+
+.ep-account-info-item svg {
+  color: var(--ep-primary);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.ep-account-info-item>div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ep-account-info-item span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ep-text-muted);
+}
+
+.ep-account-info-item strong {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ep-ink);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ep-account-wishlist-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ep-secondary);
+  margin-bottom: 8px;
+}
+
+.ep-account-wishlist-head h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--ep-ink);
+}
+
+.ep-account-wishlist-card>p {
+  margin: 0 0 16px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ep-text-muted);
+}
+
+.ep-account-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 3-Column Order List Grid View */
+.ep-orders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.ep-order-grid-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid var(--ep-border);
+  border-top: 4px solid var(--ep-primary);
+  background-color: #ffffff;
+  box-shadow: 0 12px 26px rgba(30, 45, 61, 0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.ep-order-grid-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ep-primary);
+  box-shadow: 0 20px 38px rgba(51, 102, 153, 0.14);
+}
+
+.ep-order-grid-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ep-order-grid-top .ep-order-id-badge {
+  margin-bottom: 0;
+}
+
+.ep-order-grid-heading {
+  min-width: 0;
+}
+
+.ep-order-grid-heading .ep-order-title {
+  font-size: 1.02rem;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.ep-order-grid-heading .ep-order-temple {
+  font-size: 0.81rem;
+  line-height: 1.45;
+}
+
+.ep-order-grid-price-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--ep-bg-cream) 0%, var(--ep-bg-soft) 100%);
+  border: 1px solid var(--ep-border-light);
+}
+
+.ep-order-grid-price-bar span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ep-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ep-order-grid-price-bar .ep-order-amount {
+  color: var(--ep-secondary);
+  font-size: 1.04rem;
+}
+
+.ep-order-grid-meta {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+}
+
+.ep-order-meta-item-wide {
+  grid-column: 1 / -1;
+}
+
+.ep-order-mini-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.ep-order-mini-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--ep-border-light);
+  background-color: var(--ep-bg-soft);
+  color: var(--ep-text-muted);
+  font-size: 0.71rem;
+  font-weight: 600;
+}
+
+.ep-order-mini-step svg {
+  flex-shrink: 0;
+  opacity: 0.45;
+}
+
+.ep-order-mini-step span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ep-order-mini-step-done {
+  background-color: var(--ep-green-soft);
+  border-color: rgba(35, 141, 34, 0.25);
+  color: var(--ep-green);
+}
+
+.ep-order-mini-step-done svg {
+  opacity: 1;
+}
+
+.ep-order-grid-footer {
+  margin-top: auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.ep-order-grid-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ep-order-grid-actions .ep-btn {
+  width: 100%;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+@media (max-width: 1080px) {
+  .ep-orders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .ep-account-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .ep-account-overview-card,
+  .ep-account-summary-card,
+  .ep-account-wishlist-card,
+  .ep-account-form-card,
+  .ep-order-grid-card {
+    padding: 15px;
+  }
+
+  .ep-account-stats-row {
+    width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .ep-orders-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

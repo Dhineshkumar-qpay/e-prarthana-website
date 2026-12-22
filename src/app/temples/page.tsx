@@ -63,7 +63,7 @@ function TemplesPageContent() {
             {selectedDeity ? `${selectedDeity} Temples` : 'Sacred Temples of India'}
           </h1>
           <p className="ep-page-banner-desc">
-            Discover Jyotirlingas, Shakti Peethas, Divya Desams, and ancient shrines with darshan timings and direct online seva booking.
+            Discover Jyotirlingas, Shakti Peethas, Divya Desams, and ancient shrines with darshan timings and direct online pooja booking.
           </p>
         </div>
       </section>

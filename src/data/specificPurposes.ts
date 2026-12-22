@@ -33,28 +33,28 @@ export const SPECIFIC_PURPOSE_CATEGORIES: SpecificPurposeCategory[] = [
     slug: 'purpose-prosperity',
     title: 'Pooja for Prosperity',
     description:
-      'Choose Lakshmi and Kubera sevas for prosperity, household grace, and abundance.',
+      'Choose Lakshmi and Kubera poojas for prosperity, household grace, and abundance.',
     poojaIds: ['ashtalakshmi-archana', 'vastu-bhoomi-pooja'],
   },
   {
     slug: 'purpose-good-education',
     title: 'To Get Good Education',
     description:
-      'Explore Devi sevas for wisdom, learning, confidence, and academic focus.',
+      'Explore Devi poojas for wisdom, learning, confidence, and academic focus.',
     poojaIds: ['meenakshi-lalitha-sahasranamam', 'ashtalakshmi-archana'],
   },
   {
     slug: 'purpose-achieve-trades',
     title: 'To Achieve in All Trades',
     description:
-      'Book Ganapathi and Vastu sevas for auspicious beginnings and business growth.',
+      'Book Ganapathi and Vastu poojas for auspicious beginnings and business growth.',
     poojaIds: ['ganapathi-homam', 'vastu-bhoomi-pooja'],
   },
   {
     slug: 'purpose-health',
     title: 'Pooja For Health',
     description:
-      'Find traditional Shiva and Narasimha sevas for health, strength, and wellbeing.',
+      'Find traditional Shiva and Narasimha poojas for health, strength, and wellbeing.',
     poojaIds: ['rudrabhishekam', 'sudarshana-homam'],
     templeName: 'Vaithiswaran Koil Temple, Pushpavana Naathar Temple',
     location: 'Tamil Nadu',

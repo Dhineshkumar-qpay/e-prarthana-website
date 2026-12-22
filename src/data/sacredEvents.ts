@@ -60,7 +60,7 @@ export const SACRED_EVENTS: SacredEvent[] = [
     about:
       'Vaikunta Ekadashi is a sacred day devoted to Lord Vishnu. Devotees observe fasting and prayer, recite Vishnu Sahasranamam, and seek blessings through temple Archana and Tulasi offerings.',
     notice:
-      'Choose the complete three-temple package or book an individual temple seva. Prasadam dispatch details are provided with your booking.',
+      'Choose the complete three-temple package or book an individual temple pooja. Prasadam dispatch details are provided with your booking.',
     packageTitle: 'Balaji Pooja Package',
     packageDescription:
       'A three-temple Vishnu Archana package featuring sacred Perumal shrines.',
@@ -118,7 +118,7 @@ export const SACRED_EVENTS: SacredEvent[] = [
   },
   {
     slug: 'mandala-pooja-makara-jyothi',
-    eventname: 'Mandala Pooja & Makara Jyothi Seva',
+    eventname: 'Mandala Pooja & Makara Jyothi Archana',
     eventimage:
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyQVJfAPSfoeQGm3ChP1RYGEutp7P0Y5q3tMbl9pKDwgJPRuZZ3BHgRyQ&s=10',
     eventdate: 'Dec 27, 2026',
@@ -127,8 +127,8 @@ export const SACRED_EVENTS: SacredEvent[] = [
     deity: 'Lord Ayyappa',
     about:
       'The Mandala season is dedicated to Lord Ayyappa and the observance of the traditional vratam. Participate in Neyyabhishekam, Deeparadhana, and prayers with your family intentions.',
-    packageTitle: 'Sri Dharma Sastha Mandala Seva',
-    packageDescription: 'Ayyappa Archana and Mandala-season seva.',
+    packageTitle: 'Sri Dharma Sastha Mandala Pooja',
+    packageDescription: 'Ayyappa Archana and Mandala-season pooja.',
     packagePrice: 1100,
     temples: [
       {

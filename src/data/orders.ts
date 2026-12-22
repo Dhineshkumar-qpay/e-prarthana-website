@@ -47,8 +47,8 @@ export const DEFAULT_USER_ORDERS: TrackedOrder[] = [
   {
     orderId: 'EP-2026-10419',
     email: 'devotee@example.com',
-    poojaTitle: 'Sri Srinivasa Kalyana Utsavam Seva',
-    temple: 'Sri Venkateswara Swamy Temple, Tirumala Seva',
+    poojaTitle: 'Sri Srinivasa Kalyana Utsavam Pooja',
+    temple: 'Sri Venkateswara Swamy Temple, Tirumala',
     sankalpamName: 'Lakshmi Narayanan (Kashyapa Gothram)',
     poojaDate: 'Dec 20, 2026',
     orderedOn: 'Dec 05, 2026',
@@ -74,7 +74,7 @@ export const DEFAULT_USER_ORDERS: TrackedOrder[] = [
       { name: 'Lakshmi Narayanan', star: 'Rohini', gothram: 'Kashyapa' },
     ],
     statusLabel: 'Pooja Scheduled',
-    courierNote: 'Prasadam will be dispatched after the Vaikunta Ekadashi Seva.',
+    courierNote: 'Prasadam will be dispatched after the Vaikunta Ekadashi Pooja.',
     steps: [
       { title: 'Booking Confirmed', detail: 'Order & devotee details recorded', done: true },
       { title: 'Pooja Scheduled', detail: 'Queued for Dec 20 Muhurat', done: true },
@@ -85,7 +85,7 @@ export const DEFAULT_USER_ORDERS: TrackedOrder[] = [
   {
     orderId: 'EP-2026-10105',
     email: 'devotee@example.com',
-    poojaTitle: 'Monthly Lakshmi Kubera Pooja & Kubera Yantra Seva',
+    poojaTitle: 'Monthly Lakshmi Kubera Pooja & Kubera Yantra',
     temple: 'Sri Mahalakshmi & Kubera Tradition Shrine',
     sankalpamName: 'Meenakshi Sundaram (Atreya Gothram)',
     poojaDate: 'Nov 28, 2026',

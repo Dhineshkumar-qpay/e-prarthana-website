@@ -166,7 +166,7 @@ export default function BookingModals() {
               <p className="ep-pooja-desc">{activePoojaForModal.description}</p>
 
               <div>
-                <h3 className="ep-label">Seva Inclusions:</h3>
+                <h3 className="ep-label">Pooja Inclusions:</h3>
                 <ul className="ep-footer-links">
                   {activePoojaForModal.includes.map((inc) => (
                     <li key={inc} className="ep-temple-meta-row">
@@ -277,7 +277,7 @@ export default function BookingModals() {
             <div className="ep-drawer-body">
               {cartItems.length === 0 ? (
                 <p className="ep-pooja-desc">
-                  Your booking list is currently empty. Select a Pooja or Temple Seva to add your booking details.
+                  Your booking list is currently empty. Select a Pooja or Temple Offering to add your booking details.
                 </p>
               ) : (
                 cartItems.map((item) => (

@@ -34,7 +34,7 @@ export default function SpecificPurposeTempleList({
       temple?.nearestTown ??
       (pooja.id === "swarnakarshana-bhairava-pooja"
         ? "Chidambaram"
-        : temple?.district ?? "Temple seva");
+        : temple?.district ?? "Temple pooja");
 
     addBooking(
       {
@@ -81,7 +81,7 @@ export default function SpecificPurposeTempleList({
               temple?.nearestTown ??
               (pooja.id === "swarnakarshana-bhairava-pooja"
                 ? "Chidambaram"
-                : temple?.district ?? "Temple seva");
+                : temple?.district ?? "Temple pooja");
 
             return (
               <article className="ep-purpose-offering-card" key={pooja.id}>
@@ -102,7 +102,7 @@ export default function SpecificPurposeTempleList({
                     <p>{pooja.description}</p>
                   </div>
                   <div className="ep-purpose-offering-price">
-                    <span>Seva Dakshina</span>
+                    <span>Pooja Dakshina</span>
                     <strong>₹{pooja.price.toLocaleString("en-IN")}</strong>
                   </div>
                 </div>

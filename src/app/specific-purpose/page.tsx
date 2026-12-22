@@ -4,7 +4,7 @@ import SpecificPurposeDirectory from "@/components/SpecificPurposeDirectory";
 export const metadata: Metadata = {
   title: "Specific Purpose Pooja | E-Prarthana",
   description:
-    "Explore temple sevas for traditional Hindu pooja purposes and book an offering.",
+    "Explore temple poojas for traditional Hindu pooja purposes and book an offering.",
 };
 
 export default function SpecificPurposePage() {

@@ -172,7 +172,7 @@ export default function SpecificPurposeDirectory() {
         >
           <div className="ep-purpose-directory-section-heading">
             <div>
-              <span>Find the right seva</span>
+              <span>Find the right pooja</span>
               <h2 id="ep-purpose-directory-section-title">
                 Explore by spiritual purpose
               </h2>
@@ -214,15 +214,15 @@ export default function SpecificPurposeDirectory() {
                   <div className="ep-purpose-directory-card-footer">
                     <span className="ep-purpose-directory-seva-count">
                       {listing.sevas.length}{" "}
-                      {listing.sevas.length === 1 ? "temple seva" : "temple sevas"}
+                      {listing.sevas.length === 1 ? "temple pooja" : "temple poojas"}
                     </span>
                     <button
                       type="button"
                       className="ep-purpose-directory-details"
                       onClick={() => setSelectedListing(listing)}
-                      aria-label={`Explore temple sevas for ${listing.category.title}`}
+                      aria-label={`Explore temple poojas for ${listing.category.title}`}
                     >
-                      Explore sevas
+                      Explore poojas
                       <ArrowRight size={16} />
                     </button>
                   </div>
@@ -253,7 +253,7 @@ export default function SpecificPurposeDirectory() {
                 <h2 id="ep-purpose-drawer-title">
                   {selectedListing.category.title}
                 </h2>
-                <p>{selectedListing.sevas.length} temple sevas to explore</p>
+                <p>{selectedListing.sevas.length} temple poojas to explore</p>
               </div>
               <button
                 type="button"
@@ -267,7 +267,7 @@ export default function SpecificPurposeDirectory() {
 
             <div className="ep-purpose-drawer-content">
               <p className="ep-purpose-drawer-intro">
-                Choose a temple below to review its seva and add the pooja to
+                Choose a temple below to review its details and add the pooja to
                 your cart.
               </p>
               <div className="ep-purpose-drawer-sevas">

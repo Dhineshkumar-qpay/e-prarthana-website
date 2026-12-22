@@ -42,7 +42,7 @@ export default function YearlyPoojaPackagePage({
           <Link href="/" className="ep-yearly-package-back">
             <ArrowLeft size={16} /> Back to home
           </Link>
-          <span className="ep-yearly-package-eyebrow">12-MONTH TEMPLE SEVA</span>
+          <span className="ep-yearly-package-eyebrow">12-MONTH TEMPLE POOJA</span>
           <h1 className="ep-page-banner-title">{packageData.title}</h1>
           <p className="ep-page-banner-desc">{packageData.shortDescription}</p>
         </div>

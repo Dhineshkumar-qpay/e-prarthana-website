@@ -38,16 +38,16 @@ interface NavItem {
 const POOJAS_SUBMENUS: NavItem[] = [
   { href: '/pooja-packages', label: 'Pooja Packages', subtitle: 'Multi-temple archana bundles' },
   { href: '/specific-purpose', label: 'Specific Pooja', subtitle: 'Wealth, health & dosham relief' },
-  { href: '/temples', label: 'Monthly Pooja', subtitle: 'Recurring monthly sevas' },
+  { href: '/temples', label: 'Monthly Pooja', subtitle: 'Recurring monthly poojas' },
   { href: '/daily-pooja', label: 'Daily Pooja', subtitle: 'Calendar-based nitya archanas' },
   { href: '/freebies/festivals', label: 'Fasting Days', subtitle: 'Ekadashi, Pradosham & Sashti' },
-  { href: '/temples?deity=Amman', label: 'Amman', subtitle: 'Devi & Shakti peetha sevas' },
+  { href: '/temples?deity=Amman', label: 'Amman', subtitle: 'Devi & Shakti peetha poojas' },
   { href: '/temples?deity=Ayyappan', label: 'Ayyappan', subtitle: 'Sabarimala & Dharma Sastha' },
   { href: '/temples?deity=Balaji', label: 'Balaji', subtitle: 'Venkateswara Perumal archanas' },
   { href: '/temples?deity=Ganesh', label: 'Ganesh', subtitle: 'Vigneshwara obstacle removal' },
   { href: '/temples?deity=Hanuman', label: 'Hanuman', subtitle: 'Strength & sankat mochanam' },
   { href: '/temples?deity=Lakshmi', label: 'Lakshmi', subtitle: 'Kubera & prosperity blessings' },
-  { href: '/temples?deity=Murugan', label: 'Murugan', subtitle: 'Arupadai Veedu & Kavadi sevas' },
+  { href: '/temples?deity=Murugan', label: 'Murugan', subtitle: 'Arupadai Veedu & Kavadi poojas' },
   { href: '/temples?deity=Sai%20Baba', label: 'Sai Baba', subtitle: 'Shirdi Thursday archana' },
   { href: '/temples?deity=Shiva', label: 'Shiva', subtitle: 'Abhishekam & Rudra homams' },
 ];
@@ -259,7 +259,7 @@ export default function SiteHeader() {
     setActivePoojaForModal({
       ...linkedPooja,
       id: `temple-${temple.id}`,
-      title: `${temple.name} — Archana & Seva`,
+      title: `${temple.name} — Archana & Pooja`,
       temple: `${temple.name}, ${temple.location}`,
       deity: temple.deity,
       price: temple.price,
@@ -414,7 +414,7 @@ export default function SiteHeader() {
                       setMobileMenuOpen(false);
                     }}
                   >
-                    Temples
+                    Poojas
                   </Link>
                   <button
                     type="button"
@@ -761,7 +761,7 @@ export default function SiteHeader() {
                             className="ep-btn ep-btn-primary ep-btn-sm"
                             onClick={() => handleBookFromTempleSearch(temple)}
                           >
-                            Book Seva
+                            Book Pooja
                           </button>
                         </div>
                       </div>

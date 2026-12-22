@@ -285,7 +285,7 @@ export default function FastingDaysDirectory() {
         price: seva.price,
         mrp: seva.price,
         discountLabel: "",
-        duration: "Temple Seva",
+        duration: "Temple Pooja",
         description: day.details,
       },
       {
@@ -296,7 +296,7 @@ export default function FastingDaysDirectory() {
   };
 
   return (
-    <main className="ep-fasting-calendar-page ep-fasting-redesign">
+    <div className="ep-fasting-calendar-page ep-fasting-redesign">
       <div className="ep-fasting-calendar-container ep-fasting-redesign-container">
         {selectedDay ? (
           <>
@@ -313,12 +313,12 @@ export default function FastingDaysDirectory() {
               <header className="ep-fasting-temple-results-header">
                 <div>
                   <span className="ep-fasting-redesign-eyebrow">
-                    Temple seva directory
+                    Temple pooja directory
                   </span>
                   <h1>{selectedDay.name} temple offerings</h1>
                   <p>
-                    Available temple sevas for {formatFastingDate(selectedDay.date)}.
-                    Select a temple to add its seva to your booking cart.
+                    Available temple poojas for {formatFastingDate(selectedDay.date)}.
+                    Select a temple to add its pooja to your booking cart.
                   </p>
                 </div>
                 <span className="ep-fasting-temple-count">
@@ -423,7 +423,7 @@ export default function FastingDaysDirectory() {
                       : `${MONTH_NAMES[selectedMonth]} observances`}
                   </h2>
                   <p>
-                    Select a date to view its significance and temple seva details.
+                    Select a date to view its significance and temple pooja details.
                   </p>
                 </div>
                 <div className="ep-fasting-redesign-count">
@@ -483,6 +483,6 @@ export default function FastingDaysDirectory() {
           </section>
         )}
       </div>
-    </main>
+    </div>
   );
 }

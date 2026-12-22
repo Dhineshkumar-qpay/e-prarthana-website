@@ -44,7 +44,7 @@ export default function CartPage() {
         </Link>
 
         <header className="ep-cart-heading">
-          <span>{containsProducts ? 'Shopping & Temple Sevas' : 'Temple Seva Bookings'}</span>
+          <span>{containsProducts ? 'Shopping & Temple Poojas' : 'Temple Pooja Bookings'}</span>
           <h1>Shopping Cart</h1>
           <p>
             {containsProducts
@@ -60,7 +60,7 @@ export default function CartPage() {
             </div>
             <h2 className="ep-empty-state-title">Your cart is empty</h2>
             <p className="ep-empty-state-desc">
-              Browse temple sevas and add a pooja booking to continue.
+              Browse temple poojas and add a pooja booking to continue.
             </p>
             <Link href="/temples" className="ep-btn ep-btn-primary">
               Browse Temples

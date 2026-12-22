@@ -336,7 +336,7 @@ export default function CheckoutPage() {
             <ShoppingBag size={30} />
             <h1 className="ep-empty-state-title">Your cart is empty</h1>
             <p className="ep-empty-state-desc">
-              Add a temple seva before continuing to checkout.
+              Add a temple pooja before continuing to checkout.
             </p>
             <Link href="/temples" className="ep-btn ep-btn-primary">
               Browse Temples
@@ -369,7 +369,7 @@ export default function CheckoutPage() {
               <h1>Sender &amp; Recipient Information</h1>
               <p>
                 Confirm delivery details and devotee details before placing
-                your temple seva booking.
+                your temple pooja booking.
               </p>
             </header>
 

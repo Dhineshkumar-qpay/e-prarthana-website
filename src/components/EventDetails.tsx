@@ -403,7 +403,7 @@ export default function EventDetails({ event }: EventDetailsProps) {
   const handleCheckout = (submitEvent: FormEvent<HTMLFormElement>) => {
     submitEvent.preventDefault();
     if (!selectedOffer) {
-      setFormError("Select a package or temple seva before continuing.");
+      setFormError("Select a package or temple pooja before continuing.");
       return;
     }
     if (Number(captchaAnswer) !== captchaChallenge.first + captchaChallenge.second) {
@@ -496,7 +496,7 @@ export default function EventDetails({ event }: EventDetailsProps) {
         <section className="ep-event-intro">
           <div>
             <span className="ep-event-section-label">About the observance</span>
-            <h2>Celebrate with a meaningful seva</h2>
+            <h2>Celebrate with a meaningful pooja</h2>
             <p>{event.about}</p>
           </div>
           <div className="ep-event-includes">
@@ -563,7 +563,7 @@ export default function EventDetails({ event }: EventDetailsProps) {
             <div>
               <span className="ep-event-section-label">Choose an offering</span>
               <h2>Individual temple bookings</h2>
-              <p>Book a seva at a single temple, or choose the complete package above.</p>
+              <p>Book a pooja at a single temple, or choose the complete package above.</p>
             </div>
           </div>
           <div className="ep-event-temple-grid">
@@ -589,7 +589,7 @@ export default function EventDetails({ event }: EventDetailsProps) {
                   >
                     {selectedOffer?.id === `event-${event.slug}-${temple.id}`
                       ? "Selected"
-                      : "Select seva"}
+                      : "Select pooja"}
                     {selectedOffer?.id === `event-${event.slug}-${temple.id}` ? (
                       <Check size={15} />
                     ) : (
@@ -943,7 +943,7 @@ export default function EventDetails({ event }: EventDetailsProps) {
                     <b>{formatPrice(selectedOffer.price)}</b>
                   </>
                 ) : (
-                  <p>Select a package or temple seva above to continue.</p>
+                  <p>Select a package or temple pooja above to continue.</p>
                 )}
               </div>
 

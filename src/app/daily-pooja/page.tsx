@@ -136,7 +136,7 @@ export default function DailyPoojaPage() {
         <div className="ep-container">
           <h1 className="ep-page-banner-title">Daily Pooja List</h1>
           <p className="ep-page-banner-desc">
-            Select any date in {monthName} {currentYear} to view temple-wise Daily Pooja schedules and add your seva directly to cart.
+            Select any date in {monthName} {currentYear} to view temple-wise Daily Pooja schedules and add your pooja directly to cart.
           </p>
         </div>
       </section>

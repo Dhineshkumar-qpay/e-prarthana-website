@@ -15,7 +15,7 @@ export default function SecureShoppingPage() {
         <div className="ep-container">
           <h1 className="ep-page-banner-title">Secure Shopping</h1>
           <p className="ep-page-banner-desc">
-            Shop and book sacred temple sevas with complete peace of mind—backed by encrypted checkout and verified Vedic fulfillment.
+            Shop and book sacred temple poojas with complete peace of mind—backed by encrypted checkout and verified Vedic fulfillment.
           </p>
         </div>
       </section>
@@ -42,7 +42,7 @@ export default function SecureShoppingPage() {
 
               <h2 className="ep-card-section-title">Authentic Temple Fulfillment Guarantee</h2>
               <p className="ep-legal-paragraph">
-                Every booking receives an Order Reference ID trackable under About You -&gt; Order Status, along with email/WhatsApp confirmation and dedicated support from our Erode and Chennai seva coordinators.
+                Every booking receives an Order Reference ID trackable under About You -&gt; Order Status, along with email/WhatsApp confirmation and dedicated support from our Erode and Chennai pooja coordinators.
               </p>
 
               <div className="ep-hero-cta-row">

@@ -39,7 +39,7 @@ export const AMMAN_GALLERY_PHOTOS: DeityGalleryPhoto[] = [
   {
     id: 'amman-6',
     title: 'Kamakshi Amman - Kanchipuram',
-    caption: 'Kanchi Sri Kamakshi Devi golden chariot sevas.',
+    caption: 'Kanchi Sri Kamakshi Devi golden chariot poojas.',
     src: '/images/temples/srisailam.svg',
   },
   {

@@ -3,7 +3,7 @@ export type PoojaTheme = 'maroon' | 'saffron' | 'gold' | 'royal';
 export type PoojaTabGroup =
   | 'Trending This Week'
   | 'Homam & Havans'
-  | 'Temple Sevas'
+  | 'Temple Poojas'
   | 'Festival Vrathams';
 
 export type CategoryIconName =

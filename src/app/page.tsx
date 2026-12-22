@@ -76,7 +76,7 @@ const SACRED_PACKAGES: SacredPackageCard[] = [
     featured: true,
     pooja: {
       id: "pkg-monthly-lakshmi-kubera",
-      title: "Monthly Lakshmi Kubera Pooja & Kubera Yantra Seva",
+      title: "Monthly Lakshmi Kubera Pooja & Kubera Yantra",
       temple: "Sri Mahalakshmi & Kubera Tradition Shrine",
       deity: "Goddess Mahalakshmi & Lord Kubera",
       category: "Daily Archana",
@@ -199,7 +199,7 @@ const HOME_POOJA_CATEGORIES = POOJA_CATEGORIES.map((category) =>
       name: "Fasting Days",
       count: FASTING_DAYS_CATEGORIES.length,
       icon: "Sun" as CategoryIconName,
-      subtitle: "Sashti & Ekadashi Sevas",
+      subtitle: "Sashti & Ekadashi Poojas",
       imageSrc:
         FASTING_DAYS_CATEGORIES[0].imageSrc || category.imageSrc,
     }
@@ -241,7 +241,7 @@ const SPECIFIC_PURPOSE_CATEGORIES: HomeCategoryItem[] = [
     id: "purpose-good-education",
     title: "To Get Good Education",
     subtitle:
-      "Sacred Lakshmi Hayagriva & Vidya Saraswathi sevas for focus, wisdom, and exam success.",
+      "Sacred Lakshmi Hayagriva & Vidya Saraswathi poojas for focus, wisdom, and exam success.",
     badge: "Vidya Buddhi",
     bookedLabel: "Booked 295+ times",
     themeClass: "ep-purpose-tile-green",
@@ -261,7 +261,7 @@ const SPECIFIC_PURPOSE_CATEGORIES: HomeCategoryItem[] = [
     id: "purpose-health",
     title: "Pooja for Health",
     subtitle:
-      "Maha Mrityunjaya Japam & Dhanvantari Seva performed by Agama Pandits for longevity.",
+      "Maha Mrityunjaya Japam & Dhanvantari Pooja performed by Agama Pandits for longevity.",
     badge: "Ayur Arogya",
     bookedLabel: "Booked 490+ times",
     themeClass: "ep-purpose-tile-navy",
@@ -277,7 +277,7 @@ const POOJA_PACKAGE_CATEGORIES: HomeCategoryItem[] = [
     badge: "6 Temples",
     topTag: "Top Circuit",
     shrineCountText: "6 Shrines",
-    ritualFocusText: "Murugan Seva",
+    ritualFocusText: "Murugan Pooja",
     chips: ["Agama Priests", "Prasadam", "Tamil Nadu"],
     imageSrc:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvgICeC-kZUxKtn7fSSS4mwo0zzEbxOBgftfnGOT0rwg&s=10",
@@ -324,11 +324,11 @@ const POOJA_PACKAGE_CATEGORIES: HomeCategoryItem[] = [
   {
     id: "home-pkg-shakthi-2",
     title: "Shakthi Pooja Package II",
-    subtitle: "Karpagambal, Akilandeswari & Mookambika Sevas",
+    subtitle: "Karpagambal, Akilandeswari & Mookambika Poojas",
     badge: "Shakti Suite II",
     topTag: "Sacred Choice",
     shrineCountText: "3 Shrines",
-    ritualFocusText: "Shakti Seva",
+    ritualFocusText: "Shakti Pooja",
     imageSrc: "https://sonicnyc.com/wp-content/uploads/2018/01/download-29.jpg",
     href: "/pooja-packages",
   },
@@ -409,7 +409,7 @@ export default function HomePage() {
               />
 
               <div className="ep-hero-float-card ep-hero-float-top">
-                <div className="ep-hero-float-title">Temple Sevas</div>
+                <div className="ep-hero-float-title">Temple Poojas</div>
                 <div className="ep-hero-float-donut-row">
                   <div className="ep-hero-donut" aria-hidden="true" />
                   <div className="ep-hero-donut-legend">
@@ -816,7 +816,7 @@ export default function HomePage() {
               const cornerLabel = [
                 "Guided Yatra",
                 "Most Popular",
-                "Annual Seva",
+                "Annual Pooja",
               ][idx % 3];
               const packageDetailHref =
                 pkg.id === "monthly-lakshmi-kubera-pooja"
@@ -912,7 +912,7 @@ export default function HomePage() {
               </h2>
               <p className="ep-section-subtitle">
                 Explore darshan timings, temple heritage, and book authentic
-                sevas directly in your family’s name.
+                poojas directly in your family’s name.
               </p>
             </div>
             <Link href="/temples" className="ep-btn ep-btn-maroon ep-btn-sm">
@@ -1071,7 +1071,7 @@ export default function HomePage() {
           <div className="ep-saas-cta-banner">
             <h2 className="ep-saas-cta-title">
               Ready to Begin Your{" "}
-              <span className="ep-title-accent">Sacred Temple Seva?</span>
+              <span className="ep-title-accent">Sacred Temple Pooja?</span>
             </h2>
             <p className="ep-saas-cta-sub">
               Join thousands of devotee families simplifying authentic Vedic

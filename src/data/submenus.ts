@@ -231,7 +231,7 @@ export const FREEBIES_PAGES: Record<string, SubmenuPageContent> = {
         actionLabel: 'View Panjangam',
       },
       {
-        title: 'Pradosham & Maha Shivaratri Sevas',
+        title: 'Pradosham & Maha Shivaratri Poojas',
         subtitle: 'Dec 22, 2026 • Sandhya Kalam Shiva Worship',
         description:
           'Perform Bilva Archana and Rudrabhishekam during evening Pradosha Vela for planetary harmony.',
@@ -278,7 +278,7 @@ export const FREEBIES_PAGES: Record<string, SubmenuPageContent> = {
         subtitle: 'Performed by Verified Temple Priests',
         description:
           'Book an actual temple Archana in your Gothram with HD video and sacred Prasadam couriered home.',
-        badge: 'Live Seva',
+        badge: 'Live Pooja',
         href: '/temples',
         actionLabel: 'Explore Live Temples',
       },

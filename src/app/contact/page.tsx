@@ -166,7 +166,7 @@ export default function ContactPage() {
 
             {submittedTicket && (
               <div className="ep-success-banner">
-                Thank you! Your inquiry ({submittedTicket}) has been received. Our E-Prarthana seva desk will reach out shortly.
+                Thank you! Your inquiry ({submittedTicket}) has been received. Our E-Prarthana pooja desk will reach out shortly.
               </div>
             )}
 

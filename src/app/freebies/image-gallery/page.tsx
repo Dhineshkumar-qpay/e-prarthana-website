@@ -66,7 +66,7 @@ const DEITY_GALLERIES: DeityGalleryCategory[] = [
       },
       {
         id: 'krishna-6',
-        title: 'Bala Krishna - Navaneetha Seva',
+        title: 'Bala Krishna - Navaneetha Pooja',
         caption: 'Gokulashtami special butter and tulasi alankaram.',
         src: '/images/packages/religious-tour.jpg',
       },
@@ -177,7 +177,7 @@ const DEITY_GALLERIES: DeityGalleryCategory[] = [
       {
         id: 'lakshmi-3',
         title: 'Padmavathi Ammavaru - Tiruchanur',
-        caption: 'Alamelumangapuram Sri Padmavathi Devi Friday seva.',
+        caption: 'Alamelumangapuram Sri Padmavathi Devi Friday pooja.',
         src: '/images/gallery/amman.jpg',
       },
       {
@@ -268,7 +268,7 @@ const DEITY_GALLERIES: DeityGalleryCategory[] = [
       {
         id: 'shiva-8',
         title: 'Kapaleeshwarar - Mylapore',
-        caption: 'Arubathu Moovar & Pradosham Nandikeswarar seva.',
+        caption: 'Arubathu Moovar & Pradosham Nandikeswarar pooja.',
         src: '/images/temples/rameswaram.svg',
       },
       {
@@ -379,7 +379,7 @@ const DEITY_GALLERIES: DeityGalleryCategory[] = [
       {
         id: 'ayyappa-2',
         title: 'Mandala Neyyabhishekam',
-        caption: 'Sacred pure cow ghee abhishekam seva.',
+        caption: 'Sacred pure cow ghee abhishekam pooja.',
         src: '/images/packages/yearly-subscription.jpg',
       },
       {

@@ -17,9 +17,9 @@ const monthlyLakshmiKuberaPooja: SacredEvent = {
     "Monthly Lakshmi Kubera Pooja with family prayers for prosperity and wellbeing.",
   deity: "Goddess Lakshmi & Lord Kubera",
   about:
-    "Offer your family’s prayers through a monthly Lakshmi Kubera Pooja. Include your Gothram and Nakshatram details and receive the blessings of this sacred seva.",
+    "Offer your family’s prayers through a monthly Lakshmi Kubera Pooja. Include your Gothram and Nakshatram details and receive the blessings of this sacred pooja.",
   notice:
-    "This monthly seva is scheduled on Amavasai. Enter billing and recipient details below to continue.",
+    "This monthly pooja is scheduled on Amavasai. Enter billing and recipient details below to continue.",
   packageTitle: "Monthly Lakshmi Kubera Pooja",
   packageDescription:
     "Monthly family prayers and Lakshmi Kubera Archana at the Rathnamangalam shrine.",

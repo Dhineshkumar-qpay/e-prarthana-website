@@ -126,7 +126,7 @@ export default function MonthlyPoojaDirectory() {
                   onClick={() => setSelectedPooja(pooja)}
                   aria-label={`More details about ${pooja.title}`}
                 >
-                  Explore temple sevas
+                  Explore temple poojas
                   <ArrowRight size={16} />
                 </button>
               </article>
@@ -168,7 +168,7 @@ export default function MonthlyPoojaDirectory() {
             <div className="ep-monthly-drawer-content">
               <div className="ep-monthly-temples-heading">
                 <div>
-                  <span>Temple Sevas</span>
+                  <span>Temple Poojas</span>
                   <h3>Pooja for {selectedPooja.title.replace(/ Pooja$/, "")}</h3>
                 </div>
                 <span>{selectedPooja.temples.length} temples</span>

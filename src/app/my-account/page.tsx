@@ -3,10 +3,15 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import {
+  Calendar,
   CheckCircle2,
   Heart,
   LogOut,
+  Mail,
+  MapPin,
   Package,
+  Phone,
+  ShieldCheck,
   ShoppingBag,
   User,
 } from 'lucide-react';
@@ -73,27 +78,36 @@ export default function MyAccountPage() {
     return orders.filter((order) => order.statusLabel === orderStatusFilter);
   }, [orders, orderStatusFilter]);
 
-  const renderOrderCard = (order: TrackedOrder) => (
-    <article key={order.orderId} className="ep-order-card">
-      <div className="ep-order-card-header">
-        <div>
-          <span className="ep-order-id-badge">
-            <Package size={14} /> Order ID: {order.orderId}
-          </span>
-          <h3 className="ep-order-title">{order.poojaTitle}</h3>
-          <p className="ep-order-temple">{order.temple}</p>
-        </div>
+  const getInitials = (name: string) => {
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return 'EP';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  };
 
-        <div className="ep-order-status-group">
-          <span className="ep-tag-chip">{order.statusLabel}</span>
-          <span className="ep-order-amount">
-            ₹{order.amount.toLocaleString('en-IN')}
-          </span>
-        </div>
+  const renderOrderCard = (order: TrackedOrder) => (
+    <article key={order.orderId} className="ep-order-card ep-order-grid-card">
+      <div className="ep-order-grid-top">
+        <span className="ep-order-id-badge">
+          <Package size={13} /> {order.orderId}
+        </span>
+        <span className="ep-tag-chip">{order.statusLabel}</span>
       </div>
 
-      <div className="ep-order-meta-grid">
-        <div className="ep-order-meta-item">
+      <div className="ep-order-grid-heading">
+        <h3 className="ep-order-title">{order.poojaTitle}</h3>
+        <p className="ep-order-temple">{order.temple}</p>
+      </div>
+
+      <div className="ep-order-grid-price-bar">
+        <span>Total Amount</span>
+        <strong className="ep-order-amount">
+          ₹{order.amount.toLocaleString('en-IN')}
+        </strong>
+      </div>
+
+      <div className="ep-order-meta-grid ep-order-grid-meta">
+        <div className="ep-order-meta-item ep-order-meta-item-wide">
           <span className="ep-order-meta-label">Devotee Name</span>
           <span className="ep-order-meta-value">{order.sankalpamName}</span>
         </div>
@@ -107,26 +121,28 @@ export default function MyAccountPage() {
         </div>
       </div>
 
-      <div className="ep-status-steps">
+      <div className="ep-order-mini-steps">
         {order.steps.map((step) => (
           <div
             key={`${order.orderId}-${step.title}`}
-            className={`ep-status-step ${step.done ? 'ep-status-step-done' : ''}`}
+            className={`ep-order-mini-step ${
+              step.done ? 'ep-order-mini-step-done' : ''
+            }`}
           >
-            <div className="ep-status-step-title">{step.title}</div>
-            <div className="ep-status-step-meta">{step.detail}</div>
+            <CheckCircle2 size={12} />
+            <span>{step.title}</span>
           </div>
         ))}
       </div>
 
-      <div className="ep-order-card-footer">
+      <div className="ep-order-card-footer ep-order-grid-footer">
         <p className="ep-order-courier-note">{order.courierNote}</p>
-        <div className="ep-hero-cta-row">
+        <div className="ep-order-grid-actions">
           <Link href="/order-status" className="ep-btn ep-btn-outline ep-btn-sm">
             Track Order
           </Link>
           <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
-            Explore Temples
+            Temples
           </Link>
         </div>
       </div>
@@ -202,7 +218,7 @@ export default function MyAccountPage() {
 
   return (
     <>
-      <section className="ep-page-banner">
+      <section className="ep-page-banner ep-account-banner">
         <div className="ep-container">
           <h1 className="ep-page-banner-title">My Account</h1>
           <p className="ep-page-banner-desc">
@@ -211,8 +227,49 @@ export default function MyAccountPage() {
         </div>
       </section>
 
-      <section className="ep-section">
+      <section className="ep-section ep-account-section">
         <div className="ep-container">
+          <div className="ep-account-overview-card">
+            <div className="ep-account-overview-identity">
+              <div className="ep-account-avatar" aria-hidden="true">
+                {getInitials(currentUser.fullName)}
+              </div>
+              <div className="ep-account-identity-copy">
+                <span className="ep-account-verified-pill">
+                  <ShieldCheck size={13} />
+                  <span>Verified Devotee Account</span>
+                </span>
+                <h2 className="ep-account-overview-name">{currentUser.fullName}</h2>
+                <p className="ep-account-overview-sub">
+                  {currentUser.email} • {currentUser.phone}
+                </p>
+              </div>
+            </div>
+
+            <div className="ep-account-stats-row">
+              <button
+                type="button"
+                className="ep-account-stat-box"
+                onClick={() => setActiveMenu('orders')}
+              >
+                <strong>{orders.length}</strong>
+                <span>Total Orders</span>
+              </button>
+              <button
+                type="button"
+                className="ep-account-stat-box"
+                onClick={() => setActiveMenu('saved')}
+              >
+                <strong>{savedPoojas.length}</strong>
+                <span>Saved Poojas</span>
+              </button>
+              <Link href="/cart" className="ep-account-stat-box">
+                <strong>{totalCount}</strong>
+                <span>Cart Items</span>
+              </Link>
+            </div>
+          </div>
+
           <nav className="ep-account-menu-bar" aria-label="My Account Menu">
             <div className="ep-account-menu-tabs">
               <button
@@ -266,26 +323,49 @@ export default function MyAccountPage() {
           </nav>
 
           {activeMenu === 'profile' && (
-            <div className="ep-contact-grid">
-              <div className="ep-contact-info-stack">
-                <div className="ep-contact-info-card">
-                  <span className="ep-account-profile-badge">
-                    <User size={15} />
-                    <span>Logged In Devotee</span>
-                  </span>
+            <div className="ep-account-workspace">
+              <div className="ep-account-sidebar-col">
+                <div className="ep-account-summary-card">
+                  <span className="ep-section-eyebrow">Devotee Profile</span>
                   <h2 className="ep-card-section-title">{currentUser.fullName}</h2>
-                  <div className="ep-temple-meta">
-                    <p>Email: {currentUser.email}</p>
-                    <p>Phone: {currentUser.phone}</p>
-                    <p>
-                      Gender: {currentUser.gender} • DOB: {currentUser.dateOfBirth}
-                    </p>
-                    <p>
-                      Address: {currentUser.address}, {currentUser.city}, {currentUser.state}{' '}
-                      {currentUser.zipcode}, {currentUser.country}
-                    </p>
+
+                  <div className="ep-account-info-list">
+                    <div className="ep-account-info-item">
+                      <Mail size={15} />
+                      <div>
+                        <span>Email Address</span>
+                        <strong>{currentUser.email}</strong>
+                      </div>
+                    </div>
+                    <div className="ep-account-info-item">
+                      <Phone size={15} />
+                      <div>
+                        <span>Phone Number</span>
+                        <strong>{currentUser.phone}</strong>
+                      </div>
+                    </div>
+                    <div className="ep-account-info-item">
+                      <Calendar size={15} />
+                      <div>
+                        <span>Gender &amp; Date of Birth</span>
+                        <strong>
+                          {currentUser.gender} • {currentUser.dateOfBirth}
+                        </strong>
+                      </div>
+                    </div>
+                    <div className="ep-account-info-item">
+                      <MapPin size={15} />
+                      <div>
+                        <span>Prasadam Delivery Address</span>
+                        <strong>
+                          {currentUser.address}, {currentUser.city}, {currentUser.state}{' '}
+                          {currentUser.zipcode}, {currentUser.country}
+                        </strong>
+                      </div>
+                    </div>
                   </div>
-                  <div className="ep-hero-cta-row ep-section-compact">
+
+                  <div className="ep-account-card-actions">
                     <button
                       type="button"
                       className="ep-btn ep-btn-maroon ep-btn-sm"
@@ -297,22 +377,20 @@ export default function MyAccountPage() {
                     <Link href="/order-status" className="ep-btn ep-btn-outline ep-btn-sm">
                       Order Status
                     </Link>
-                    <Link href="/cart" className="ep-btn ep-btn-outline ep-btn-sm">
-                      Cart ({totalCount})
-                    </Link>
                   </div>
                 </div>
 
-                <div className="ep-contact-highlight-card">
-                  <h2 className="ep-contact-card-title">
-                    <Heart size={18} /> Saved Poojas ({savedPoojas.length})
-                  </h2>
-                  <p className="ep-contact-card-text">
+                <div className="ep-account-wishlist-card">
+                  <div className="ep-account-wishlist-head">
+                    <Heart size={18} />
+                    <h2>Saved Poojas ({savedPoojas.length})</h2>
+                  </div>
+                  <p>
                     {savedPoojas.length === 0
-                      ? 'Click the heart icon on any Pooja or Temple card to save your favorites here.'
-                      : 'Your wishlisted temple rituals are ready for booking anytime.'}
+                      ? 'Save temple poojas from our catalog to keep your favorite rituals ready to book.'
+                      : 'Your saved temple poojas are ready whenever you wish to schedule a prayer.'}
                   </p>
-                  <div className="ep-hero-cta-row ep-section-compact">
+                  <div className="ep-account-card-actions">
                     <button
                       type="button"
                       className="ep-btn ep-btn-primary ep-btn-sm"
@@ -327,7 +405,7 @@ export default function MyAccountPage() {
                 </div>
               </div>
 
-              <div className="ep-contact-form-card">
+              <div className="ep-account-form-card">
                 <span className="ep-section-eyebrow">Profile Details</span>
                 <h2 className="ep-card-section-title">Update Account Information</h2>
 
@@ -557,7 +635,7 @@ export default function MyAccountPage() {
                   </button>
                 </div>
               ) : (
-                <div className="ep-orders-stack">
+                <div className="ep-orders-grid">
                   {filteredOrders.map((order) => renderOrderCard(order))}
                 </div>
               )}
@@ -582,7 +660,7 @@ export default function MyAccountPage() {
                   </div>
                   <h3 className="ep-empty-state-title">No Saved Poojas Yet</h3>
                   <p className="ep-empty-state-desc">
-                    Click the heart icon on any Pooja or Temple card to save your favorite sevas here.
+                    Click the heart icon on any Pooja or Temple card to save your favorite poojas here.
                   </p>
                   <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
                     Browse Temples
@@ -620,7 +698,7 @@ export default function MyAccountPage() {
               </button>
             </div>
 
-            <div className="ep-orders-stack">
+            <div className="ep-orders-grid">
               {orders.map((order) => renderOrderCard(order))}
             </div>
           </div>

@@ -118,7 +118,7 @@ export const YEARLY_POOJA_PACKAGES: YearlyPoojaPackage[] = [
     imageSrc: '/images/packages/yearly-subscription.jpg',
     imageAlt: 'Yearly subscription pooja package across 12 temples',
     shortDescription:
-      'One temple pooja each month, with prasadam and Archana ticket couriered after every seva.',
+      'One temple pooja each month, with prasadam and Archana ticket couriered after every pooja.',
     description:
       'E-Prarthana offers one temple pooja each month at 12 sacred temples. Pooja is performed on the 25th of each month, with prasadam, the Archana ticket, and an order-details covering letter sent by courier.',
     priceLabel: '₹1,800 / yr',
@@ -139,10 +139,10 @@ export const YEARLY_POOJA_PACKAGES: YearlyPoojaPackage[] = [
       deity: 'Ganesha, Murugan, Shiva, Vishnu & Devi',
       category: 'Pooja Packages',
       sacredCategory: 'Pooja Packages',
-      tabGroup: 'Temple Sevas',
+      tabGroup: 'Temple Poojas',
       price: 1800,
       mrp: 1800,
-      discountLabel: '12 monthly sevas',
+      discountLabel: '12 monthly poojas',
       duration: '12 Months',
       rating: 5,
       reviewsCount: 0,
@@ -168,7 +168,7 @@ export const YEARLY_POOJA_PACKAGES: YearlyPoojaPackage[] = [
     priceLabel: '₹9,999 / yr',
     mrpLabel: '₹14,400',
     callout: 'Year-round family prayers',
-    scheduleLabel: 'Annual Seva Inclusions',
+    scheduleLabel: 'Annual Pooja Inclusions',
     templeSchedule: [],
     includes: [
       'Monthly Ekadashi, Pradosham & Pournami Archanas',
@@ -179,7 +179,7 @@ export const YEARLY_POOJA_PACKAGES: YearlyPoojaPackage[] = [
     pooja: {
       id: 'yearly-pooja-package-ii',
       title: 'Yearly Subscription Pooja Package - II',
-      temple: 'Multi-Temple Pan-India Seva Coverage',
+      temple: 'Multi-Temple Pan-India Pooja Coverage',
       deity: 'Ganesha, Shiva, Vishnu, Devi & Navagrahas',
       category: 'Pooja Packages',
       sacredCategory: 'Pooja Packages',
