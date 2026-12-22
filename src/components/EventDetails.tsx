@@ -504,7 +504,7 @@ export default function EventDetails({ event }: EventDetailsProps) {
               <Check size={18} />
             </span>
             <div>
-              <strong>Personalized family Sankalpam</strong>
+              <strong>Personalized family prayers</strong>
               <p>Include your prayers when you place your booking.</p>
             </div>
           </div>

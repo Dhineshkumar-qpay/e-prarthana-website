@@ -120,7 +120,7 @@ export default function DailyPoojaPage() {
       },
       {
         selectedTemple: `${temple.name}, ${temple.location}`,
-        devoteeName: 'Family Sankalpam',
+        devoteeName: 'Family Devotee',
         gothram: 'To be confirmed',
         nakshatram: 'As per Devotee',
         poojaDate: selectedDateIso,

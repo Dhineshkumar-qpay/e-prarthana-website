@@ -58,7 +58,7 @@ function TemplesPageContent() {
   return (
     <>
       <section className="ep-page-banner">
-        <div className="ep-container" style={{ padding: "1rem" }}>
+        <div className="ep-container">
           <h1 className="ep-page-banner-title">
             {selectedDeity ? `${selectedDeity} Temples` : 'Sacred Temples of India'}
           </h1>

@@ -211,7 +211,7 @@ export default function OrderStatusPage() {
                 </div>
 
                 <div className="ep-order-result-sankalpam">
-                  <h4>Sankalpam Details</h4>
+                  <h4>Devotee Details</h4>
                   <div className="ep-order-result-table-wrap">
                     <table>
                       <thead>

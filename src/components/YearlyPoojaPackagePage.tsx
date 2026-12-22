@@ -23,7 +23,7 @@ export default function YearlyPoojaPackagePage({
   const handleContinueToBilling = () => {
     addBooking(packageData.pooja, {
       selectedTemple: packageData.pooja.temple,
-      devoteeName: 'Family Sankalpam',
+      devoteeName: 'Family Devotee',
       gothram: 'To be confirmed',
       nakshatram: "Don't Know",
       poojaDate:
@@ -80,7 +80,7 @@ export default function YearlyPoojaPackagePage({
               {packageData.pooja.mrp > packageData.pooja.price && (
                 <del>{formatPrice(packageData.pooja.mrp)}</del>
               )}
-              <small>Family Sankalpam included</small>
+              <small>Family prayers included</small>
               <button type="button" onClick={handleContinueToBilling}>
                 <ShoppingBag size={16} />
                 Add to Pooja Cart

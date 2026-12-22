@@ -147,7 +147,7 @@ export default function BookingModals() {
   return (
     <>
       {activePoojaForModal && (
-        <div className="ep-overlay" role="dialog" aria-modal="true" aria-label="Book Pooja Sankalpam">
+        <div className="ep-overlay" role="dialog" aria-modal="true" aria-label="Book Temple Pooja">
           <div className="ep-modal">
             <div className="ep-modal-header">
               <h2 className="ep-modal-title">{activePoojaForModal.title}</h2>
@@ -180,7 +180,7 @@ export default function BookingModals() {
               <div className="ep-form-grid">
                 <div className="ep-form-field">
                   <label htmlFor="ep-devotee-name" className="ep-label">
-                    Devotee Name (for Sankalpam)
+                    Devotee Name
                   </label>
                   <input
                     id="ep-devotee-name"
@@ -250,7 +250,7 @@ export default function BookingModals() {
               </div>
 
               <button type="submit" className="ep-btn ep-btn-primary ep-btn-full">
-                Add Sankalpam Booking • ₹{activePoojaForModal.price.toLocaleString('en-IN')}
+                Add Pooja Booking • ₹{activePoojaForModal.price.toLocaleString('en-IN')}
               </button>
             </form>
           </div>
@@ -277,7 +277,7 @@ export default function BookingModals() {
             <div className="ep-drawer-body">
               {cartItems.length === 0 ? (
                 <p className="ep-pooja-desc">
-                  Your booking list is currently empty. Select a Pooja or Temple Seva to add your Sankalpam details.
+                  Your booking list is currently empty. Select a Pooja or Temple Seva to add your booking details.
                 </p>
               ) : (
                 cartItems.map((item) => (

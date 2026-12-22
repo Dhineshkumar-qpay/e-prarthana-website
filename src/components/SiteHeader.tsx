@@ -38,7 +38,7 @@ interface NavItem {
 const POOJAS_SUBMENUS: NavItem[] = [
   { href: '/pooja-packages', label: 'Pooja Packages', subtitle: 'Multi-temple archana bundles' },
   { href: '/specific-purpose', label: 'Specific Pooja', subtitle: 'Wealth, health & dosham relief' },
-  { href: '/temples', label: 'Monthly Pooja', subtitle: 'Recurring sankalpam sevas' },
+  { href: '/temples', label: 'Monthly Pooja', subtitle: 'Recurring monthly sevas' },
   { href: '/daily-pooja', label: 'Daily Pooja', subtitle: 'Calendar-based nitya archanas' },
   { href: '/freebies/festivals', label: 'Fasting Days', subtitle: 'Ekadashi, Pradosham & Sashti' },
   { href: '/temples?deity=Amman', label: 'Amman', subtitle: 'Devi & Shakti peetha sevas' },
@@ -55,7 +55,7 @@ const POOJAS_SUBMENUS: NavItem[] = [
 const SHOPPING_SUBMENUS: NavItem[] = [
   { href: '/shopping/solar-lamps', label: 'Solar Lamps', subtitle: 'Eco-friendly temple deepams' },
   { href: '/temples', label: 'Famous Temples', subtitle: 'Ancient shrines & booking directory' },
-  { href: '/shopping/how-to-order-poojas', label: 'How to Order Poojas', subtitle: 'Step-by-step sankalpam guide' },
+  { href: '/shopping/how-to-order-poojas', label: 'How to Order Poojas', subtitle: 'Step-by-step booking guide' },
   { href: '/shopping/site-map-services', label: 'Site Map & Services', subtitle: 'Complete portal service index' },
 ];
 
@@ -283,7 +283,7 @@ export default function SiteHeader() {
           <div className="ep-container ep-announcement-inner">
             <span className="ep-announcement-badge">Shubha Muhurat</span>
             <span>
-              Book Authentic Temple Poojas &amp; Homams with Family Sankalpam + Pan-India Prasadam Delivery
+              Book Authentic Temple Poojas &amp; Homams with Family Devotee Details + Pan-India Prasadam Delivery
               <Link href="/temples" className="ep-announcement-link">
                 Explore Temples
               </Link>
@@ -582,7 +582,7 @@ export default function SiteHeader() {
           </span>
           <span className="ep-marquee-item">
             <Sparkles size={14} className="ep-marquee-dot" />
-            <span>Verified Vedic Priests • Live Gothram &amp; Nakshatram Sankalpam</span>
+            <span>Verified Vedic Priests • Live Gothram &amp; Nakshatram Archana</span>
           </span>
           <span className="ep-marquee-item">
             <Sparkles size={14} className="ep-marquee-dot" />
@@ -594,7 +594,7 @@ export default function SiteHeader() {
           </span>
           <span className="ep-marquee-item">
             <Sparkles size={14} className="ep-marquee-dot" />
-            <span>Verified Vedic Priests • Live Gothram &amp; Nakshatram Sankalpam</span>
+            <span>Verified Vedic Priests • Live Gothram &amp; Nakshatram Archana</span>
           </span>
           <span className="ep-marquee-item">
             <Sparkles size={14} className="ep-marquee-dot" />

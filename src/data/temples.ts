@@ -148,7 +148,7 @@ export const TEMPLES: Temple[] = [
     speciality: 'Ayyappan Archana and Dharmasastha Abhishekam',
     highlights: ['Daily Archana', 'Saturday Seva', 'Mandala Pooja'],
     poojaIds: ['ayyappa-abhishekam'],
-    description: 'A North-West Chennai Ayyappan temple known for Saturday Sastha Archana and family Sankalpam.',
+    description: 'A North-West Chennai Ayyappan temple known for Saturday Sastha Archana and family prayers.',
   },
   {
     id: 'ayyappan-anna-nagar',

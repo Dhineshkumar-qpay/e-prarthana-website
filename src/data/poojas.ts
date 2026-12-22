@@ -46,7 +46,7 @@ export const POOJA_CATEGORIES: PoojaCategory[] = [
 export const POOJAS: Pooja[] = [
   {
     id: 'ganapathi-homam',
-    title: 'Sri Maha Ganapathi Homam with Vedic Sankalpam',
+    title: 'Sri Maha Ganapathi Homam with Vedic Archana',
     temple: 'Karpaga Vinayagar Temple, Pillaiyarpatti',
     deity: 'Lord Ganesha',
     category: 'Ganapathi Homam',
@@ -60,7 +60,7 @@ export const POOJAS: Pooja[] = [
     reviewsCount: 342,
     theme: 'maroon',
     includes: [
-      'Personalized Gothram & Nakshatram Sankalpam',
+      'Personalized Gothram & Nakshatram Pooja',
       'Pure Cow Ghee, Modak & 21 Samagri Offerings',
       'HD Recorded Ritual Video Link',
       'Sacred Vibhuti & Kumkum Prasadam Dispatch',
@@ -86,7 +86,7 @@ export const POOJAS: Pooja[] = [
     includes: [
       'Full 5-Chapter Vratha Katha Parayanam',
       'Panchamritam & Sapada Bhakshyam Offering',
-      'Family Sankalpam for Health & Prosperity',
+      'Family Prayers for Health & Prosperity',
       'Blessed Prasadam & Raksha Thread Courier',
     ],
     description:
@@ -133,7 +133,7 @@ export const POOJAS: Pooja[] = [
     theme: 'gold',
     includes: [
       '9 Sacred Samidhu Twigs & Navadhanya Ahuti',
-      'Horoscope-Matched Nakshatra Sankalpam',
+      'Horoscope-Matched Nakshatra Archana',
       'Rahu-Ketu & Shani Parihara Mantra Japam',
       'Blessed Navagraha Raksha & Vibhuti Kit',
     ],
@@ -167,7 +167,7 @@ export const POOJAS: Pooja[] = [
   {
     id: 'gruhapravesham-vastu-homam',
     title: 'Sampoorna Gruhapravesham & Vastu Shanti Homam',
-    temple: 'Home / On-Site & Temple Sankalpam',
+    temple: 'Home / On-Site & Temple Pooja',
     deity: 'Vastu Purusha & Ganapathi',
     category: 'Gruhapravesham',
     sacredCategory: 'Pooja Packages',
@@ -205,7 +205,7 @@ export const POOJAS: Pooja[] = [
     theme: 'gold',
     includes: [
       'Divine Celestial Wedding Ritual & Mangalashtakam',
-      'Family Name Sankalpam & Tulasi Mala Offering',
+      'Family Name Archana & Tulasi Mala Offering',
       'Vedic Ashirvachanam Video Recording',
       'Laddu-Style Sweet & Akshata Prasadam',
     ],
@@ -230,7 +230,7 @@ export const POOJAS: Pooja[] = [
     includes: [
       '108 Sudarshana Gayatri & Narasimha Ahutis',
       'Drishti & Negative Energy Shielding',
-      'Sankalpam Video & Priest Blessings',
+      'Ritual Video & Priest Blessings',
       'Sacred Yantra Kumkum Prasadam',
     ],
     description:
@@ -277,7 +277,7 @@ export const POOJAS: Pooja[] = [
     theme: 'saffron',
     includes: [
       'Panchamrita Abhishekam & Vel Archana',
-      'Kuja & Sarpa Dosha Nivarana Sankalpam',
+      'Kuja & Sarpa Dosha Nivarana Archana',
       'Kanda Sashti Kavacham Parayanam',
       'Palani Panchamritam-Style & Vibhuti Prasadam',
     ],
@@ -300,7 +300,7 @@ export const POOJAS: Pooja[] = [
     reviewsCount: 0,
     theme: 'gold',
     includes: [
-      'Sarpa Dosha Parihara Sankalpam',
+      'Sarpa Dosha Parihara Archana',
       'Archana to Lord Seshapuriswarar',
       'Sacred Prasadam',
     ],
@@ -325,7 +325,7 @@ export const POOJAS: Pooja[] = [
     includes: [
       '1000 Names Lalitha Sahasranama Parayanam',
       'Jasmine Garland & Kumkum Offering',
-      'Soubhagya & Education Blessings Sankalpam',
+      'Soubhagya & Education Blessings Archana',
       'Temple Kumkum & Raksha Prasadam',
     ],
     description:
@@ -333,7 +333,7 @@ export const POOJAS: Pooja[] = [
   },
   {
     id: 'vastu-bhoomi-pooja',
-    title: 'Bhoomi Pooja & Office Opening Sankalpam Kit',
+    title: 'Bhoomi Pooja & Office Opening Ritual Kit',
     temple: 'Vedic Pandits & Samagri Service',
     deity: 'Bhoomi Devi & Ganesha',
     category: 'Gruhapravesham',
@@ -348,7 +348,7 @@ export const POOJAS: Pooja[] = [
     theme: 'gold',
     includes: [
       'Vastu Mandala Pooja & Navaratna Foundation',
-      'Ganapathi & Lakshmi Kubera Sankalpam',
+      'Ganapathi & Lakshmi Kubera Pooja',
       'Pure Copper Kalash & Samagri Bundle',
       'Panjangam Muhurat Selection Included',
     ],
@@ -372,7 +372,7 @@ export const POOJAS: Pooja[] = [
     theme: 'saffron',
     includes: [
       'Traditional Vadamala & Tulasi Garland Offering',
-      'Hanuman Chalisa & Sundara Kanda Sankalpam',
+      'Hanuman Chalisa & Sundara Kanda Parayanam',
       'Shani Dosha Relief & Strength Blessings',
       'Sindoora & Vibhuti Prasadam Dispatch',
     ],
@@ -395,7 +395,7 @@ export const POOJAS: Pooja[] = [
     reviewsCount: 315,
     theme: 'gold',
     includes: [
-      'Thursday Kakad & Madhyan Aarti Sankalpam',
+      'Thursday Kakad & Madhyan Aarti Seva',
       '108 Sai Ashtothara Namavali Archana',
       'Family Name & Prayer Intentions Offering',
       'Sacred Shirdi Udi & Vibhuti Prasadam',
@@ -420,7 +420,7 @@ export const POOJAS: Pooja[] = [
     theme: 'gold',
     includes: [
       'Swarna Akarshana Bhairavar Archana',
-      'Family Sankalpam',
+      'Family Devotee Archana',
       'Sacred Prasadam',
     ],
     description:
@@ -459,6 +459,6 @@ export const DEVOTEE_REVIEWS: DevoteeReview[] = [
     location: 'Pune, Maharashtra',
     rating: 5,
     pooja: 'Sri Satyanarayana Swamy Vratham',
-    text: 'We booked the Pournami Satyanarayana Vratham for my parents. Everything from Sankalpam to prasadam packaging felt genuinely devotional.',
+    text: 'We booked the Pournami Satyanarayana Vratham for my parents. Everything from temple prayers to prasadam packaging felt genuinely devotional.',
   },
 ];

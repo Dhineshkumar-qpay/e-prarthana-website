@@ -77,10 +77,10 @@ export const SHOPPING_PAGES: Record<string, SubmenuPageContent> = {
         actionLabel: 'Browse Temples',
       },
       {
-        title: '2. Enter Family Sankalpam Details',
+        title: '2. Enter Family Devotee Details',
         subtitle: 'Devotee Name, Gothram & Nakshatram',
         description:
-          'Click Book Sankalpam to specify your family name, Gothram, Janma Nakshatram, and preferred Muhurat date.',
+          'Click Book Pooja to specify your family name, Gothram, Janma Nakshatram, and preferred Muhurat date.',
         badge: 'Step 2',
         href: '/panjangam',
         actionLabel: 'Check Panjangam',
@@ -96,7 +96,7 @@ export const SHOPPING_PAGES: Record<string, SubmenuPageContent> = {
       },
       {
         title: '4. Track Ritual & Receive Prasadam',
-        subtitle: 'HD Sankalpam Video + Courier Dispatch',
+        subtitle: 'HD Ritual Video + Courier Dispatch',
         description:
           'Track your booking milestone under About You -> Order Status and receive sacred Prasadam at your doorstep.',
         badge: 'Step 4',
@@ -159,7 +159,7 @@ export const FREEBIES_PAGES: Record<string, SubmenuPageContent> = {
         title: 'Daily Nitya Pooja Vidhanam Guide',
         subtitle: 'Step-by-Step Morning Worship',
         description:
-          'Includes Sankalpam chant structure, Deeparadhana mantras, and lamp-lighting prayers for everyday home worship.',
+          'Includes traditional chant structure, Deeparadhana mantras, and lamp-lighting prayers for everyday home worship.',
         badge: 'Free Guide',
       },
       {
@@ -274,7 +274,7 @@ export const FREEBIES_PAGES: Record<string, SubmenuPageContent> = {
         badge: 'Archana',
       },
       {
-        title: 'Upgrade to Live Temple Sankalpam',
+        title: 'Upgrade to Live Temple Archana',
         subtitle: 'Performed by Verified Temple Priests',
         description:
           'Book an actual temple Archana in your Gothram with HD video and sacred Prasadam couriered home.',

@@ -329,10 +329,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
           })),
         statusLabel: 'Booking Confirmed',
         courierNote:
-          'Sankalpam details received by the temple desk. Tracking details will update after performance.',
+          'Devotee details received by the temple desk. Tracking details will update after performance.',
         steps: [
           { title: 'Booking Confirmed', detail: 'Order & Dakshina received', done: true },
-          { title: 'Sankalpam Scheduled', detail: 'Assigning Temple Vedamurthy', done: false },
+          { title: 'Pooja Scheduled', detail: 'Assigning Temple Vedamurthy', done: false },
           { title: 'Archana Performed', detail: `Scheduled for ${item.poojaDate}`, done: false },
           { title: 'Prasadam Shipped', detail: 'Dispatched after ritual', done: false },
         ],

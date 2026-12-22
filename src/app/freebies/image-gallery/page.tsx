@@ -91,7 +91,7 @@ const DEITY_GALLERIES: DeityGalleryCategory[] = [
       {
         id: 'krishna-10',
         title: 'Santhana Gopala Krishna',
-        caption: 'Auspicious Sankalpam alankaram for family blessings.',
+        caption: 'Auspicious alankaram for family blessings.',
         src: '/images/gallery/krishna.jpg',
       },
     ],
@@ -152,7 +152,7 @@ const DEITY_GALLERIES: DeityGalleryCategory[] = [
       {
         id: 'ganesh-9',
         title: 'Vighnaharta Ganapathi Homam',
-        caption: 'Sacred Ganapathi Homam and Sankalpam lamp arrangement.',
+        caption: 'Sacred Ganapathi Homam and deepam arrangement.',
         src: '/images/ganesha-blessing.jpg',
       },
     ],

@@ -150,7 +150,7 @@ export const YEARLY_POOJA_PACKAGES: YearlyPoojaPackage[] = [
       includes: [
         'One temple pooja each month',
         'Monthly prasadam and Archana ticket by courier',
-        'Family Sankalpam',
+        'Family Archana',
       ],
       description:
         'One temple pooja each month at 12 sacred temples, performed on the 25th of each month',
@@ -162,12 +162,12 @@ export const YEARLY_POOJA_PACKAGES: YearlyPoojaPackage[] = [
     imageSrc: '/images/packages/yearly-subscription.jpg',
     imageAlt: 'Year-round family pooja subscription package',
     shortDescription:
-      'Year-round family Sankalpam for Ekadashi, Pradosham, Pournami, and Janma Nakshatram rituals.',
+      'Year-round family prayers for Ekadashi, Pradosham, Pournami, and Janma Nakshatram rituals.',
     description:
-      'A year-round family Sankalpam covering monthly Ekadashi, Pradosham, and Pournami Archanas, an annual Janma Nakshatram Homam, and quarterly sacred prasadam courier boxes.',
+      'A year-round family pooja package covering monthly Ekadashi, Pradosham, and Pournami Archanas, an annual Janma Nakshatram Homam, and quarterly sacred prasadam courier boxes.',
     priceLabel: '₹9,999 / yr',
     mrpLabel: '₹14,400',
-    callout: 'Year-round family Sankalpam',
+    callout: 'Year-round family prayers',
     scheduleLabel: 'Annual Seva Inclusions',
     templeSchedule: [],
     includes: [
@@ -198,7 +198,7 @@ export const YEARLY_POOJA_PACKAGES: YearlyPoojaPackage[] = [
         'Priority Muhurat & Panjangam Consultation',
       ],
       description:
-        'Year-round family Sankalpam covering Ekadashi, Pradosham, Pournami, and Janma Nakshatram rituals with quarterly Prasadam delivery.',
+        'Year-round family prayers covering Ekadashi, Pradosham, Pournami, and Janma Nakshatram rituals with quarterly Prasadam delivery.',
     },
   },
 ];

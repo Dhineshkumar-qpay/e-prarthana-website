@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: "FAQ's | E-Prarthana",
   description:
-    'Frequently asked questions about booking temple poojas, Sankalpam details, Panjangam timings, and Prasadam delivery.',
+    'Frequently asked questions about booking temple poojas, devotee details, Panjangam timings, and Prasadam delivery.',
 };
 
 interface FaqEntry {
@@ -16,10 +16,10 @@ const FAQS_LIST: FaqEntry[] = [
   {
     question: 'How do I book an Archana or Homam on E-Prarthana?',
     answer:
-      'Choose a ritual from the Pooja Booking or Temples page, click "Book Sankalpam", enter Devotee Name, Gothram, Janma Nakshatram, and your preferred date, then confirm your booking from the Shopping Cart.',
+      'Choose a ritual from the Temples page, click "Book Pooja", enter Devotee Name, Gothram, Janma Nakshatram, and your preferred date, then confirm your booking from the Shopping Cart.',
   },
   {
-    question: 'What details are required for Sankalpam?',
+    question: 'What details are required for temple booking?',
     answer:
       'We typically need the devotee’s full name, family Gothram, Janma Nakshatram (birth star), and preferred temple/date. If you are unsure of your Gothram or Nakshatram, our support desk can guide you.',
   },
@@ -52,7 +52,7 @@ export default function FaqsPage() {
         <div className="ep-container">
           <h1 className="ep-page-banner-title">Frequently Asked Questions (FAQ&apos;s)</h1>
           <p className="ep-page-banner-desc">
-            Quick answers regarding online temple pooja bookings, Sankalpam details, Prasadam shipping, and Panjangam guidance.
+            Quick answers regarding online temple pooja bookings, devotee details, Prasadam shipping, and Panjangam guidance.
           </p>
         </div>
       </section>

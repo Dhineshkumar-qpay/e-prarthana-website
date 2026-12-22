@@ -762,7 +762,7 @@ export default function PanjangamWidget({ compact = false }: PanjangamWidgetProp
               <span className="ep-title-accent">Auspicious Muhurat?</span>
             </h2>
             <p className="ep-saas-cta-sub">
-              Pair today&apos;s Panchangam timings with personalized family Gothram Sankalpam across 108+ partner temples.
+              Pair today&apos;s Panchangam timings with personalized family Gothram &amp; Nakshatram rituals across 108+ partner temples.
             </p>
             <div className="ep-saas-top-cta-row">
               <Link href="/daily-pooja" className="ep-btn ep-btn-outline ep-btn-sm">

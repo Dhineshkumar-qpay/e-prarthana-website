@@ -124,7 +124,7 @@ export const MONTHLY_POOJAS: MonthlyPoojaItem[] = [
     description:
       "Ekadasi is a monthly day of special importance to Vaishnavites, dedicated to prayer and worship of Lord Vishnu.",
     details:
-      "The eleventh lunar day is observed by many devotees through fasting, prayer, and recitation in honour of Lord Vishnu. Select a temple seva to offer your family sankalpam.",
+      "The eleventh lunar day is observed by many devotees through fasting, prayer, and recitation in honour of Lord Vishnu. Select a temple seva to offer your family prayers.",
     poojaId: "satyanarayana-vratham",
     temples: [
       {

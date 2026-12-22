@@ -39,7 +39,7 @@ export default function PoojaPackagesPage() {
       },
       {
         selectedTemple: `${pkg.title} — ${pkg.templeCount} Temples`,
-        devoteeName: 'Family Sankalpam',
+        devoteeName: 'Family Devotee',
         gothram: 'To be confirmed',
         nakshatram: 'As per Devotee',
         poojaDate: 'Next Auspicious Muhurat',
@@ -62,7 +62,7 @@ export default function PoojaPackagesPage() {
         <div className="ep-container">
           <h1 className="ep-page-banner-title">Sacred Pooja Packages</h1>
           <p className="ep-page-banner-desc">
-            Book multi-temple Archana packages covering Pancha Boodha Stalams, Aaru Padai Veedu, and Navagraha shrines in one single Sankalpam order.
+            Book multi-temple Archana packages covering Pancha Boodha Stalams, Aaru Padai Veedu, and Navagraha shrines in one single order.
           </p>
         </div>
       </section>

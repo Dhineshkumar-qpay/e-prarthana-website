@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Privacy Policy | E-Prarthana',
   description:
-    'Learn how EPrarthana.com collects, uses, and protects your personal and Sankalpam information.',
+    'Learn how EPrarthana.com collects, uses, and protects your personal and devotee booking information.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
         <div className="ep-container">
           <h1 className="ep-page-banner-title">Privacy Policy</h1>
           <p className="ep-page-banner-desc">
-            How EPrarthana.com respects and safeguards your devotee details, Sankalpam records, and contact information.
+            How EPrarthana.com respects and safeguards your devotee details, booking records, and contact information.
           </p>
         </div>
       </section>
@@ -25,12 +25,12 @@ export default function PrivacyPolicyPage() {
             <div className="ep-legal-stack">
               <h2 className="ep-card-section-title">1. Information We Collect</h2>
               <p className="ep-legal-paragraph">
-                When you book a temple Archana, Homam, or spiritual service on EPrarthana.com, we collect only the details required to fulfill your Sankalpam and deliver your Prasadam—such as Devotee Name, Gothram, Janma Nakshatram, Rashi, phone number, email address, and postal shipping address.
+                When you book a temple Archana, Homam, or spiritual service on EPrarthana.com, we collect only the details required to fulfill your booking and deliver your Prasadam—such as Devotee Name, Gothram, Janma Nakshatram, Rashi, phone number, email address, and postal shipping address.
               </p>
 
               <h2 className="ep-card-section-title">2. How We Use Your Details</h2>
               <p className="ep-legal-paragraph">
-                Your Sankalpam details are shared strictly with the designated temple priest or authorized coordinator performing your ritual. Contact details are used to send booking confirmations, Muhurat notifications, HD ritual updates, and Prasadam dispatch tracking.
+                Your devotee details are shared strictly with the designated temple priest or authorized coordinator performing your ritual. Contact details are used to send booking confirmations, Muhurat notifications, HD ritual updates, and Prasadam dispatch tracking.
               </p>
 
               <h2 className="ep-card-section-title">3. Data Protection &amp; Third Parties</h2>

@@ -70,7 +70,7 @@ export const EGREETING_CATEGORIES: EGreetingCategory[] = [
       { id: 'krishna-7', title: 'Dwarkadhish - Dwarka Shrine', caption: 'Evening Mangala Aarti darshan.', src: '/images/temples/annavaram.svg' },
       { id: 'krishna-8', title: 'Banke Bihari - Vrindavan', caption: 'Festive phool bangla floral darshan.', src: '/images/gallery/krishna.jpg' },
       { id: 'krishna-9', title: 'Panduranga Vittala - Pandharpur', caption: 'Ashadhi Ekadashi Vithoba Rukmini darshan.', src: '/images/temples/tirumala.svg' },
-      { id: 'krishna-10', title: 'Santhana Gopala Krishna', caption: 'Auspicious family blessings and Sankalpam.', src: '/images/gallery/krishna.jpg' },
+      { id: 'krishna-10', title: 'Santhana Gopala Krishna', caption: 'Auspicious family blessings and prayers.', src: '/images/gallery/krishna.jpg' },
     ],
   },
   {

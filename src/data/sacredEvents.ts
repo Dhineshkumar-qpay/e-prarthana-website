@@ -30,12 +30,12 @@ export const SACRED_EVENTS: SacredEvent[] = [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEmyI_Q8IvL_GSCgWyg7p-rw8_8-eRw-QzFXj0ov-9S1vrtl5ZYUUd5vJO&s=10',
     eventdate: 'Dec 13, 2026',
     eventdescription:
-      'Invoke Lord Karpaga Vinayagar’s blessings with Sankashti Ganapathi Homam and family Gothram Sankalpam.',
+      'Invoke Lord Karpaga Vinayagar’s blessings with Sankashti Ganapathi Homam and family Gothram prayers.',
     deity: 'Lord Ganesha',
     about:
-      'Mark the auspicious Chaturthi with prayers to Lord Vinayaka. The homam and archana are offered with your family Sankalpam for wisdom, new beginnings, and the removal of obstacles.',
+      'Mark the auspicious Chaturthi with prayers to Lord Vinayaka. The homam and archana are offered with your family prayers for wisdom, new beginnings, and the removal of obstacles.',
     packageTitle: 'Sri Maha Ganapathi Homam',
-    packageDescription: 'Personalized Ganapathi Homam and family Sankalpam.',
+    packageDescription: 'Personalized Ganapathi Homam and family prayers.',
     packagePrice: 2100,
     temples: [
       {
@@ -72,7 +72,7 @@ export const SACRED_EVENTS: SacredEvent[] = [
         city: 'Srirangam (Trichy)',
         area: 'Srirangam',
         price: 300,
-        description: 'Sri Ranganatha Swamy Archana and family Sankalpam.',
+        description: 'Sri Ranganatha Swamy Archana and family prayers.',
       },
       {
         id: 'veetrirundha-perumal',
@@ -101,9 +101,9 @@ export const SACRED_EVENTS: SacredEvent[] = [
       'Full-moon Mahalakshmi & Kubera prosperity archana with Kanakadhara chanting and Prasadam dispatch.',
     deity: 'Goddess Mahalakshmi',
     about:
-      'Observe the full moon with Sri Suktam and Lakshmi Kubera prayers. This special Archana is offered with family Sankalpam for harmony, well-being, and prosperity.',
+      'Observe the full moon with Sri Suktam and Lakshmi Kubera prayers. This special Archana is offered with family prayers for harmony, well-being, and prosperity.',
     packageTitle: 'Lakshmi Kubera Archana',
-    packageDescription: 'Full-moon Archana and family Sankalpam.',
+    packageDescription: 'Full-moon Archana and family prayers.',
     packagePrice: 450,
     temples: [
       {
@@ -126,7 +126,7 @@ export const SACRED_EVENTS: SacredEvent[] = [
       'Sacred Sabarimala tradition Neyyabhishekam, Deeparadhana, and Harivarasanam blessings for devotees.',
     deity: 'Lord Ayyappa',
     about:
-      'The Mandala season is dedicated to Lord Ayyappa and the observance of the traditional vratam. Participate in Neyyabhishekam, Deeparadhana, and prayers with your family Sankalpam.',
+      'The Mandala season is dedicated to Lord Ayyappa and the observance of the traditional vratam. Participate in Neyyabhishekam, Deeparadhana, and prayers with your family intentions.',
     packageTitle: 'Sri Dharma Sastha Mandala Seva',
     packageDescription: 'Ayyappa Archana and Mandala-season seva.',
     packagePrice: 1100,

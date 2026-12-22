@@ -5,7 +5,7 @@ import type { SacredEvent } from "@/data/sacredEvents";
 export const metadata: Metadata = {
   title: "Monthly Lakshmi Kubera Pooja | E-Prarthana",
   description:
-    "Book a monthly Lakshmi Kubera Pooja with family Sankalpam and billing details.",
+    "Book a monthly Lakshmi Kubera Pooja with family prayers and billing details.",
 };
 
 const monthlyLakshmiKuberaPooja: SacredEvent = {
@@ -14,15 +14,15 @@ const monthlyLakshmiKuberaPooja: SacredEvent = {
   eventimage: "/images/packages/lakshmi-kubera-pooja.jpg",
   eventdate: "Every Amavasai",
   eventdescription:
-    "Monthly Lakshmi Kubera Pooja with family Sankalpam for prosperity and wellbeing.",
+    "Monthly Lakshmi Kubera Pooja with family prayers for prosperity and wellbeing.",
   deity: "Goddess Lakshmi & Lord Kubera",
   about:
-    "Offer your family’s prayers through a monthly Lakshmi Kubera Pooja. Include your Gothram and Nakshatram Sankalpam and receive the blessings of this sacred seva.",
+    "Offer your family’s prayers through a monthly Lakshmi Kubera Pooja. Include your Gothram and Nakshatram details and receive the blessings of this sacred seva.",
   notice:
     "This monthly seva is scheduled on Amavasai. Enter billing and recipient details below to continue.",
   packageTitle: "Monthly Lakshmi Kubera Pooja",
   packageDescription:
-    "Monthly family Sankalpam and Lakshmi Kubera Archana at the Rathnamangalam shrine.",
+    "Monthly family prayers and Lakshmi Kubera Archana at the Rathnamangalam shrine.",
   packagePrice: 1200,
   temples: [
     {

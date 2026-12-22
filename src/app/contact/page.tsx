@@ -35,7 +35,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="ep-page-banner">
+      <section className="ep-page-banner ep-contact-banner">
         <div className="ep-container">
           <h1 className="ep-page-banner-title">Contact E-Prarthana Devotee Support</h1>
           <p className="ep-page-banner-desc">
@@ -44,7 +44,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="ep-section">
+      <section className="ep-section ep-contact-section">
         <div className="ep-container ep-contact-grid">
           <div className="ep-contact-info-stack">
             <div className="ep-contact-info-card">
@@ -52,7 +52,7 @@ export default function ContactPage() {
                 <div className="ep-contact-icon-badge">
                   <MapPin size={20} />
                 </div>
-                <div>
+                <div className="ep-contact-info-content">
                   <h2 className="ep-contact-card-title">Postal Address</h2>
                   <p className="ep-contact-card-text">
                     Sun Software Solutions (P) Ltd. (EPrarthana.com)
@@ -72,10 +72,16 @@ export default function ContactPage() {
                 <div className="ep-contact-icon-badge">
                   <Phone size={20} />
                 </div>
-                <div>
+                <div className="ep-contact-info-content">
                   <h2 className="ep-contact-card-title">Tel</h2>
                   <p className="ep-contact-card-text">
-                    +91 - 98416 27874 / 99406 20016
+                    <a href="tel:+919841627874" className="ep-contact-email-link">
+                      +91 - 98416 27874
+                    </a>{' '}
+                    /{' '}
+                    <a href="tel:+919940620016" className="ep-contact-email-link">
+                      99406 20016
+                    </a>
                   </p>
                 </div>
               </div>
@@ -86,10 +92,10 @@ export default function ContactPage() {
                 <div className="ep-contact-icon-badge">
                   <Mail size={20} />
                 </div>
-                <div>
+                <div className="ep-contact-info-content">
                   <h2 className="ep-contact-card-title">Customer Support</h2>
                   <p className="ep-contact-card-text">
-                    <a href="mailto:support@eprarthana.com" className="ep-nav-link">
+                    <a href="mailto:support@eprarthana.com" className="ep-contact-email-link">
                       support@eprarthana.com
                     </a>
                   </p>
@@ -102,10 +108,10 @@ export default function ContactPage() {
                 <div className="ep-contact-icon-badge">
                   <Briefcase size={20} />
                 </div>
-                <div>
+                <div className="ep-contact-info-content">
                   <h2 className="ep-contact-card-title">Business Development</h2>
                   <p className="ep-contact-card-text">
-                    <a href="mailto:siva@eprarthana.com" className="ep-nav-link">
+                    <a href="mailto:siva@eprarthana.com" className="ep-contact-email-link">
                       siva@eprarthana.com
                     </a>
                   </p>
@@ -118,10 +124,10 @@ export default function ContactPage() {
                 <div className="ep-contact-icon-badge">
                   <Sparkles size={20} />
                 </div>
-                <div>
+                <div className="ep-contact-info-content">
                   <h2 className="ep-contact-card-title">Customized Poojas, Special Requests</h2>
                   <p className="ep-contact-card-text">
-                    <a href="mailto:eprarthana@vsnl.com" className="ep-nav-link">
+                    <a href="mailto:support@eprarthana.com" className="ep-contact-email-link">
                       support@eprarthana.com
                     </a>
                   </p>
@@ -130,13 +136,14 @@ export default function ContactPage() {
             </div>
 
             <div className="ep-contact-highlight-card">
-              <h2 className="ep-contact-card-title">
-                <Calendar size={18} /> Need Muhurat Guidance First?
+              <h2 className="ep-contact-card-title ep-contact-highlight-title">
+                <Calendar size={18} />
+                <span>Need Muhurat Guidance First?</span>
               </h2>
               <p className="ep-contact-card-text">
                 Verify today’s Tithi, Nakshatram, Rahu Kalam, and Abhijit Muhurat in our interactive Panjangam before confirming your ritual date.
               </p>
-              <div className="ep-hero-cta-row ep-section-compact">
+              <div className="ep-contact-highlight-actions">
                 <Link href="/panjangam" className="ep-btn ep-btn-maroon ep-btn-sm">
                   Open Daily Panjangam
                 </Link>
@@ -251,7 +258,7 @@ export default function ContactPage() {
 
               <div className="ep-form-field">
                 <label htmlFor="contact-message" className="ep-label">
-                  Message &amp; Sankalpam Details
+                  Message &amp; Devotee Details
                 </label>
                 <textarea
                   id="contact-message"
@@ -272,14 +279,16 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="ep-section ep-section-cream">
+      <section className="ep-section ep-section-cream ep-contact-section">
         <div className="ep-container">
           <div className="ep-section-header">
-            <span className="ep-section-eyebrow">Visit Our Office</span>
-            <h2 className="ep-section-title">Location Map</h2>
-            <p className="ep-section-subtitle">
-              Sun Software Solutions (P) Ltd. (EPrarthana.com) — Palayapalayam, Erode, Tamilnadu, India.
-            </p>
+            <div>
+              <span className="ep-section-eyebrow">Visit Our Office</span>
+              <h2 className="ep-section-title">Location Map</h2>
+              <p className="ep-section-subtitle">
+                Sun Software Solutions (P) Ltd. (EPrarthana.com) — Palayapalayam, Erode, Tamilnadu, India.
+              </p>
+            </div>
           </div>
 
           <div className="ep-contact-map-card">
@@ -288,7 +297,7 @@ export default function ContactPage() {
                 <span className="ep-contact-icon-wrap">
                   <MapPin size={18} />
                 </span>
-                <div>
+                <div className="ep-contact-info-content">
                   <h3 className="ep-contact-map-title">E-Prarthana Head Office</h3>
                   <p className="ep-contact-map-subtitle">
                     1st Floor, 26, Sathya Illam, Indira Gandhi Street, Palayapalayam, Erode - 638 011, Tamilnadu, India.
@@ -299,7 +308,7 @@ export default function ContactPage() {
                 href="https://www.google.com/maps/search/?api=1&query=26+Indira+Gandhi+Street+Palayapalayam+Erode+638011+Tamilnadu+India"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ep-btn ep-btn-maroon ep-btn-sm"
+                className="ep-btn ep-btn-maroon ep-btn-sm ep-contact-map-btn"
               >
                 Open in Google Maps
               </a>

@@ -149,7 +149,7 @@ export default function SpecificPurposeDirectory() {
       },
       {
         selectedTemple: temple,
-        devoteeName: "Family Sankalpam",
+        devoteeName: "Family Devotee",
         gothram: "To be confirmed",
         nakshatram: "Don't Know",
       },

@@ -20,7 +20,7 @@ type AccountMenuTab = 'profile' | 'orders' | 'saved';
 const ORDER_STATUS_FILTERS: string[] = [
   'All Orders',
   'Booking Confirmed',
-  'Sankalpam Scheduled',
+  'Pooja Scheduled',
   'Prasadam Dispatched',
   'Completed & Delivered',
 ];
@@ -94,7 +94,7 @@ export default function MyAccountPage() {
 
       <div className="ep-order-meta-grid">
         <div className="ep-order-meta-item">
-          <span className="ep-order-meta-label">Sankalpam Devotee</span>
+          <span className="ep-order-meta-label">Devotee Name</span>
           <span className="ep-order-meta-value">{order.sankalpamName}</span>
         </div>
         <div className="ep-order-meta-item">
@@ -310,7 +310,7 @@ export default function MyAccountPage() {
                   <p className="ep-contact-card-text">
                     {savedPoojas.length === 0
                       ? 'Click the heart icon on any Pooja or Temple card to save your favorites here.'
-                      : 'Your wishlisted temple rituals are ready for Sankalpam booking anytime.'}
+                      : 'Your wishlisted temple rituals are ready for booking anytime.'}
                   </p>
                   <div className="ep-hero-cta-row ep-section-compact">
                     <button
@@ -516,7 +516,7 @@ export default function MyAccountPage() {
                   <span className="ep-section-eyebrow">Booking History</span>
                   <h2 className="ep-section-title">My Orders</h2>
                   <p className="ep-section-subtitle">
-                    Review all your temple Pooja bookings, Sankalpam details, and Prasadam dispatch progress.
+                    Review all your temple Pooja bookings, devotee details, and Prasadam dispatch progress.
                   </p>
                 </div>
                 <Link href="/temples" className="ep-btn ep-btn-primary ep-btn-sm">
@@ -608,7 +608,7 @@ export default function MyAccountPage() {
                 <span className="ep-section-eyebrow">My Orders</span>
                 <h2 className="ep-section-title">Recent Pooja Bookings</h2>
                 <p className="ep-section-subtitle">
-                  Your recent temple Pooja orders, Sankalpam details, and Prasadam delivery milestones.
+                  Your recent temple Pooja orders, devotee details, and Prasadam delivery milestones.
                 </p>
               </div>
               <button

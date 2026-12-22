@@ -368,7 +368,7 @@ export default function CheckoutPage() {
               <span>Secure Checkout</span>
               <h1>Sender &amp; Recipient Information</h1>
               <p>
-                Confirm delivery details and devotee Sankalpam before placing
+                Confirm delivery details and devotee details before placing
                 your temple seva booking.
               </p>
             </header>

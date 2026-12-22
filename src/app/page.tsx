@@ -70,7 +70,7 @@ const SACRED_PACKAGES: SacredPackageCard[] = [
     imageAlt:
       "Lakshmi Kubera Pooja golden kalash, lotus flowers, and brass lamps",
     shortDescription:
-      "Performed every Pournami and Friday with your family Gothram Sankalpam for wealth, business prosperity, and blessed monthly Prasadam.",
+      "Performed every Pournami and Friday with your family Gothram prayers for wealth, business prosperity, and blessed monthly Prasadam.",
     priceLabel: "₹1,200 / mo",
     mrpLabel: "₹1,600",
     featured: true,
@@ -89,13 +89,13 @@ const SACRED_PACKAGES: SacredPackageCard[] = [
       reviewsCount: 426,
       theme: "saffron",
       includes: [
-        "Monthly Family Gothram & Nakshatram Sankalpam",
+        "Monthly Family Gothram & Nakshatram Pooja",
         "Sri Suktam, Kanakadhara & Kubera Mantra Archana",
         "Blessed Kubera Coin & Kumkum Prasadam Dispatch",
-        "HD Sankalpam Video Clip Sent Every Month",
+        "HD Ritual Video Clip Sent Every Month",
       ],
       description:
-        "Performed every Pournami and Friday with your family Gothram Sankalpam for wealth, business prosperity, and blessed monthly Prasadam.",
+        "Performed every Pournami and Friday with your family Gothram prayers for wealth, business prosperity, and blessed monthly Prasadam.",
     },
   },
   ...YEARLY_POOJA_PACKAGES.map((yearlyPackage) => ({
@@ -119,6 +119,10 @@ interface HomeCategoryItem {
   imageSrc?: string;
   themeClass?: string;
   bookedLabel?: string;
+  topTag?: string;
+  shrineCountText?: string;
+  ritualFocusText?: string;
+  chips?: string[];
 }
 
 const FASTING_DAYS_CATEGORIES: HomeCategoryItem[] = [
@@ -207,7 +211,7 @@ const SPECIFIC_PURPOSE_CATEGORIES: HomeCategoryItem[] = [
     id: "purpose-relief-doshams",
     title: "Get Relief from Doshams",
     subtitle:
-      "Perform Navagraha, Rahu-Ketu & Kuja Dosha Shanti rituals with authentic Vedic Sankalpam.",
+      "Perform Navagraha, Rahu-Ketu & Kuja Dosha Shanti rituals with authentic Vedic prayers.",
     badge: "Dosha Shanti",
     bookedLabel: "Booked 420+ times",
     themeClass: "ep-purpose-tile-blue",
@@ -271,7 +275,12 @@ const POOJA_PACKAGE_CATEGORIES: HomeCategoryItem[] = [
     title: "Arupadai Veedu Pooja Package",
     subtitle: "6 Sacred Abodes of Lord Murugan across Tamil Nadu shrines",
     badge: "6 Temples",
-    imageSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvgICeC-kZUxKtn7fSSS4mwo0zzEbxOBgftfnGOT0rwg&s=10",
+    topTag: "Top Circuit",
+    shrineCountText: "6 Shrines",
+    ritualFocusText: "Murugan Seva",
+    chips: ["Agama Priests", "Prasadam", "Tamil Nadu"],
+    imageSrc:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvgICeC-kZUxKtn7fSSS4mwo0zzEbxOBgftfnGOT0rwg&s=10",
     href: "/pooja-packages",
   },
   {
@@ -279,15 +288,25 @@ const POOJA_PACKAGE_CATEGORIES: HomeCategoryItem[] = [
     title: "Pancha Boodha Stala Pooja",
     subtitle: "5 Elemental Shiva Temples (Air, Earth, Fire, Sky, Water)",
     badge: "5 Temples",
-    imageSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzABil71T72UzgShORc5wi1tfKhefRH54n_XWovXDEPUi4mX7SDjh88Z4&s=10",
+    topTag: "Most Booked",
+    shrineCountText: "5 Shrines",
+    ritualFocusText: "Elemental Shiva",
+    chips: ["5 Elements", "Prasadam", "Sacred Circuit"],
+    imageSrc:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzABil71T72UzgShORc5wi1tfKhefRH54n_XWovXDEPUi4mX7SDjh88Z4&s=10",
     href: "/pooja-packages",
   },
   {
     id: "home-pkg-navagraha",
     title: "Navagraha Stala Pooja Package",
-    subtitle: "9 Planetary Shrines Parihara Circuit",
+    subtitle: "9 Planetary Shrines Parihara Circuit for Peace & Prosperity",
     badge: "9 Temples",
-    imageSrc: "https://astropuja.com/media/catalog/product/cache/daa4c7cd3f8ba46b20b58f6eb1a66701/n/a/navagraha_pooja_-_creatives_2024_-_600_600px_2.jpg",
+    topTag: "Parihara Pick",
+    shrineCountText: "9 Shrines",
+    ritualFocusText: "Graha Shanti",
+    chips: ["9 Planets", "Dosha Relief", "Prasadam"],
+    imageSrc:
+      "https://astropuja.com/media/catalog/product/cache/daa4c7cd3f8ba46b20b58f6eb1a66701/n/a/navagraha_pooja_-_creatives_2024_-_600_600px_2.jpg",
     href: "/pooja-packages",
   },
   {
@@ -295,7 +314,11 @@ const POOJA_PACKAGE_CATEGORIES: HomeCategoryItem[] = [
     title: "Shakthi Pooja Package I",
     subtitle: "Madurai Meenakshi, Kamakshi & Abirami Shrines",
     badge: "Shakti Suite I",
-    imageSrc: "https://pujaabhishekam-crm.s3.ap-south-1.amazonaws.com/assets/01J826TC7SN54VEGY9YS1FRGFK.jpg",
+    topTag: "Featured Suite",
+    shrineCountText: "3 Shrines",
+    ritualFocusText: "Devi Archana",
+    imageSrc:
+      "https://pujaabhishekam-crm.s3.ap-south-1.amazonaws.com/assets/01J826TC7SN54VEGY9YS1FRGFK.jpg",
     href: "/pooja-packages",
   },
   {
@@ -303,6 +326,9 @@ const POOJA_PACKAGE_CATEGORIES: HomeCategoryItem[] = [
     title: "Shakthi Pooja Package II",
     subtitle: "Karpagambal, Akilandeswari & Mookambika Sevas",
     badge: "Shakti Suite II",
+    topTag: "Sacred Choice",
+    shrineCountText: "3 Shrines",
+    ritualFocusText: "Shakti Seva",
     imageSrc: "https://sonicnyc.com/wp-content/uploads/2018/01/download-29.jpg",
     href: "/pooja-packages",
   },
@@ -350,7 +376,7 @@ export default function HomePage() {
             </h1>
 
             <p className="ep-hero-desc">
-              Perform personalized Gothram &amp; Nakshatram Sankalpam across
+              Perform personalized Gothram &amp; Nakshatram prayers across
               India’s revered shrines with HD ritual video &amp; blessed
               Prasadam delivered home.
             </p>
@@ -632,13 +658,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="ep-section">
+      <section className="ep-section ep-pkgcat-section">
         <div className="ep-container">
           <div className="ep-section-header">
             <div>
+              <span className="ep-section-eyebrow">Sacred Temple Circuits</span>
               <h2 className="ep-section-title">
-                Pooja {" "}
-                <span className="ep-title-accent">Package</span>{" "}
+                Pooja <span className="ep-title-accent">Package</span>
               </h2>
               <p className="ep-section-subtitle">
                 Explore curated multi-shrine archana circuits across South and
@@ -649,41 +675,76 @@ export default function HomePage() {
               href="/pooja-packages"
               className="ep-btn ep-btn-maroon ep-btn-sm"
             >
-              View All Packages
+              <span>View All Packages</span>
+              <ArrowRight size={14} />
             </Link>
           </div>
 
           <div className="ep-pkgcat-grid">
-            {POOJA_PACKAGE_CATEGORIES.map((item, idx) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                className={`ep-pkgcat-card ${idx === 0 ? 'ep-pkgcat-card-featured' : ''}`}
-              >
-                <div className="ep-pkgcat-media">
-                  {item.imageSrc && (
-                    <img
-                      src={item.imageSrc}
-                      alt={item.title}
-                      className="ep-pkgcat-media-img"
-                      loading="lazy"
-                    />
-                  )}
-                  <span className="ep-pkgcat-count">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="ep-pkgcat-media-tag">{item.badge}</span>
-                </div>
-                <div className="ep-pkgcat-card-body">
-                  <h3 className="ep-pkgcat-card-title">{item.title}</h3>
-                  <p className="ep-pkgcat-card-sub">{item.subtitle}</p>
-                  <span className="ep-pkgcat-card-link">
-                    View Package
-                    <ArrowRight size={14} />
-                  </span>
-                </div>
-              </Link>
-            ))}
+            {POOJA_PACKAGE_CATEGORIES.map((item, idx) => {
+              const isImmersive = idx >= 3;
+
+              if (isImmersive) {
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="ep-pkgcat-card ep-pkgcat-card-immersive"
+                  >
+                    {item.imageSrc && (
+                      <img
+                        src={item.imageSrc}
+                        alt={item.title}
+                        className="ep-pkgcat-immersive-img"
+                        loading="lazy"
+                      />
+                    )}
+                    <div className="ep-pkgcat-immersive-scrim" />
+
+                    <div className="ep-pkgcat-immersive-body">
+                      <h3 className="ep-pkgcat-immersive-title">
+                        {item.title}
+                      </h3>
+                      <span className="ep-pkgcat-white-cta">
+                        <span>View Package Details</span>
+                        <ArrowRight size={14} />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className="ep-pkgcat-card ep-pkgcat-card-editorial"
+                >
+                  <div className="ep-pkgcat-editorial-media-wrap">
+                    <div className="ep-pkgcat-media">
+                      {item.imageSrc && (
+                        <img
+                          src={item.imageSrc}
+                          alt={item.title}
+                          className="ep-pkgcat-media-img"
+                          loading="lazy"
+                        />
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="ep-pkgcat-card-body">
+                    <h3 className="ep-pkgcat-card-title">{item.title}</h3>
+                    <div className="ep-pkgcat-card-foot">
+                      <span className="ep-pkgcat-pill-cta">
+                        <span>View Package Details</span>
+                        <ArrowRight size={14} />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -740,7 +801,7 @@ export default function HomePage() {
             </h2>
             <p className="ep-section-subtitle">
               Discover guided temple yatra journeys, monthly Lakshmi Kubera
-              Poojas, and exclusive year-round family Sankalpam packages.
+              Poojas, and exclusive year-round family pooja packages.
             </p>
           </div>
 
@@ -915,8 +976,8 @@ export default function HomePage() {
               </div>
               <h3 className="ep-trust-title">Verified Vedic Pandits</h3>
               <p className="ep-trust-desc">
-                Agama &amp; Veda-trained temple priests performing rituals with
-                pure sankalpam.
+                Agama &amp; Veda-trained temple priests performing authentic
+                temple rituals.
               </p>
             </div>
 
@@ -924,7 +985,7 @@ export default function HomePage() {
               <div className="ep-trust-icon ep-trust-icon-blue">
                 <Video size={20} />
               </div>
-              <h3 className="ep-trust-title">HD Sankalpam Video</h3>
+              <h3 className="ep-trust-title">HD Ritual Video</h3>
               <p className="ep-trust-desc">
                 Receive personalized video clips chanting your family Gothram
                 &amp; Nakshatram.
@@ -964,7 +1025,7 @@ export default function HomePage() {
               What Our <span className="ep-title-accent">Devotees</span> Say
             </h2>
             <p className="ep-section-subtitle">
-              Hear from families across India and worldwide performing Sankalpam
+              Hear from families across India and worldwide booking temple
               rituals with E-Prarthana.
             </p>
           </div>

@@ -73,7 +73,7 @@ export default function PoojaCard({ pooja }: PoojaCardProps) {
             className="ep-btn ep-btn-primary ep-btn-sm ep-btn-full"
             onClick={() => setActivePoojaForModal(pooja)}
           >
-            Book Sankalpam
+            Book Pooja
           </button>
           <button
             type="button"

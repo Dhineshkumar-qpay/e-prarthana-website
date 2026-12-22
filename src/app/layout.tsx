@@ -5,11 +5,12 @@ import { BookingProvider } from '@/context/BookingContext';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import BookingModals from '@/components/BookingModals';
+import PageMainWrapper from '@/components/PageMainWrapper';
 
 export const metadata: Metadata = {
   title: 'E-Prarthana | Online Pooja Booking, Sacred Temples & Daily Panjangam',
   description:
-    'Book authentic temple poojas, and vrathams online with family Sankalpam, explore Indian temples, and check daily Panjangam & Rahu Kalam timings.',
+    'Book authentic temple poojas and vrathams online with devotee details, explore Indian temples, and check daily Panjangam & Rahu Kalam timings.',
   icons: {
     icon: '/images/e-prarthana-logo.png',
   },
@@ -29,7 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="ep-body">
         <BookingProvider>
           <SiteHeader />
-          <main>{children}</main>
+          <PageMainWrapper>{children}</PageMainWrapper>
           <SiteFooter />
           <BookingModals />
         </BookingProvider>

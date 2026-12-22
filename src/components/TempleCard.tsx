@@ -3,11 +3,10 @@
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  ArrowRight,
   Clock,
   Heart,
   MapPin,
-  Navigation,
+  MoreVertical,
   ShoppingBag,
   Sparkles,
   X,
@@ -61,7 +60,7 @@ export default function TempleCard({
     e.preventDefault();
     addBooking(templePoojaItem, {
       selectedTemple: `${temple.name}, ${temple.location}`,
-      devoteeName: devoteeName.trim() || 'Family Sankalpam',
+      devoteeName: devoteeName.trim() || 'Family Devotee',
       gothram: gothram.trim() || 'Kashyapa',
       nakshatram,
       poojaDate,
@@ -73,76 +72,139 @@ export default function TempleCard({
     router.push('/cart');
   };
 
-  if (variant === 'detailed') {
-    return (
-      <>
-        <article className="ep-temple-card">
-          <button
-            type="button"
-            className={`ep-temple-card-wish ${
-              isWishlisted ? 'ep-temple-card-wish-active' : ''
-            }`}
-            onClick={() => toggleWishlist(temple.id)}
-            aria-label={`Save ${temple.name}`}
-          >
-            <Heart size={15} fill={isWishlisted ? 'currentColor' : 'none'} />
-          </button>
+  const isDetailed = variant === 'detailed';
+  const cardThumb = temple.imageSrc;
+  const dialogHeroImg = temple.detailImageSrc || temple.imageSrc;
 
-          <div className="ep-temple-feature-visual">
+  return (
+    <>
+      <article className="ep-temple-card">
+        <div className="ep-temple-ref-head">
+          <div className="ep-temple-ref-icon-box">
             <img
-              src={temple.detailImageSrc || temple.imageSrc}
-              alt={`${temple.name} detail`}
-              className="ep-temple-feature-img"
+              src={cardThumb}
+              alt={temple.name}
+              className="ep-temple-ref-icon-img"
             />
           </div>
 
-          <h2 className="ep-temple-name">{temple.name}</h2>
-          <div className="ep-temple-feature-kicker">
-            {temple.state} • {temple.tradition}
+          <div className="ep-temple-ref-head-copy">
+            <span className="ep-temple-ref-kicker">
+              {temple.state} • {temple.tradition}
+            </span>
+            {isDetailed ? (
+              <h2 className="ep-temple-name">{temple.name}</h2>
+            ) : (
+              <h3 className="ep-temple-name">{temple.name}</h3>
+            )}
           </div>
 
-          <p className="ep-temple-feature-desc">{temple.description}</p>
+          <button
+            type="button"
+            className="ep-temple-ref-more-btn"
+            onClick={() => setShowDetailsModal(true)}
+            aria-label={`More details about ${temple.name}`}
+          >
+            <MoreVertical size={17} />
+          </button>
+        </div>
 
-          <div className="ep-temple-feature-specs">
-            <span className="ep-temple-feature-spec-pill">
-              <Sparkles size={12} /> {temple.deity}
-            </span>
-            <span className="ep-temple-feature-spec-pill">
-              <Clock size={12} /> {temple.leadTime}
-            </span>
-            <span className="ep-temple-feature-spec-pill">
-              <Navigation size={12} /> {temple.nearestTown}, {temple.district}
-            </span>
+        <div className="ep-temple-ref-deity-strip">
+          <div className="ep-temple-ref-deity-left">
+            <div className="ep-temple-ref-avatars" aria-hidden="true">
+              <img
+                src={cardThumb}
+                alt=""
+                className="ep-temple-ref-avatar ep-temple-ref-avatar-1"
+              />
+              <span className="ep-temple-ref-avatar ep-temple-ref-avatar-2">
+                <Sparkles size={12} />
+              </span>
+              <span className="ep-temple-ref-avatar ep-temple-ref-avatar-3">
+                <MapPin size={12} />
+              </span>
+            </div>
+            <div className="ep-temple-ref-deity-copy">
+              <strong>{temple.deity}</strong>
+              <span>
+                {temple.location}, {temple.district}
+              </span>
+            </div>
           </div>
 
-          <div className="ep-temple-feature-meta">
-            <MapPin size={13} />
-            <span>{temple.location}</span>
-            <span>•</span>
-            <span>₹{temple.price.toLocaleString('en-IN')}</span>
-          </div>
+          <button
+            type="button"
+            className={`ep-temple-ref-add-pill ${
+              isWishlisted ? 'ep-temple-ref-add-pill-active' : ''
+            }`}
+            onClick={() => toggleWishlist(temple.id)}
+          >
+            {isWishlisted ? 'Saved' : '+ Save'}
+          </button>
+        </div>
 
-          <div className="ep-temple-feature-actions">
+        <div className="ep-temple-ref-slots-section">
+          <span className="ep-temple-ref-slots-label">Temple &amp; Seva Highlights</span>
+          <div className="ep-temple-ref-slots-grid">
+            <div className="ep-temple-ref-slot">
+              <span className="ep-temple-ref-slot-sub">
+                <Clock size={10} /> Lead Time
+              </span>
+              <strong className="ep-temple-ref-slot-val">{temple.leadTime}</strong>
+            </div>
+
+            <div className="ep-temple-ref-slot ep-temple-ref-slot-active">
+              <span className="ep-temple-ref-slot-sub">Archana Cost</span>
+              <strong className="ep-temple-ref-slot-val">
+                ₹{temple.price.toLocaleString('en-IN')}
+              </strong>
+            </div>
+
+            <div className="ep-temple-ref-slot">
+              <span className="ep-temple-ref-slot-sub">Nearest Town</span>
+              <strong className="ep-temple-ref-slot-val">{temple.nearestTown}</strong>
+            </div>
+          </div>
+        </div>
+
+        <p className="ep-temple-feature-desc">{temple.description}</p>
+
+        <div className="ep-temple-ref-actions-stack">
+          <button
+            type="button"
+            className="ep-temple-ref-secondary-btn"
+            onClick={() => setShowDetailsModal(true)}
+          >
+            <Sparkles size={14} />
+            <span>View Details</span>
+          </button>
+
+          <div className="ep-temple-ref-bottom-row">
             <button
               type="button"
-              className="ep-btn ep-btn-outline ep-btn-sm"
-              onClick={() => setShowDetailsModal(true)}
+              className={`ep-temple-ref-wish-btn ${
+                isWishlisted ? 'ep-temple-ref-wish-btn-active' : ''
+              }`}
+              onClick={() => toggleWishlist(temple.id)}
+              aria-label={`Wishlist ${temple.name}`}
             >
-              <span>View Details</span>
-              <ArrowRight size={14} />
+              <Heart size={16} fill={isWishlisted ? 'currentColor' : 'none'} />
+              {isWishlisted && <span className="ep-temple-ref-wish-dot" aria-hidden="true" />}
             </button>
+
             <button
               type="button"
-              className="ep-btn ep-btn-primary ep-btn-sm"
+              className="ep-temple-ref-primary-btn"
               onClick={handleBookSeva}
             >
-              Add To Cart
+              <ShoppingBag size={15} />
+              <span>Add To Cart • ₹{temple.price.toLocaleString('en-IN')}</span>
             </button>
           </div>
+        </div>
+      </article>
 
-        </article>
-
-        {showDetailsModal && (
+      {showDetailsModal && (
           <div
             className="ep-overlay"
             role="dialog"
@@ -168,7 +230,7 @@ export default function TempleCard({
               <form className="ep-modal-body" onSubmit={handleAddToCartFromDialog}>
                 <div className="ep-temple-dialog-hero">
                   <img
-                    src={temple.detailImageSrc || temple.imageSrc}
+                    src={dialogHeroImg}
                     alt={`${temple.name} detail`}
                     className="ep-temple-dialog-img"
                   />
@@ -215,7 +277,7 @@ export default function TempleCard({
                 </div>
 
                 <div className="ep-temple-details-section-heading">
-                  <span>Sankalpam Details</span>
+                  <span>Devotee Details</span>
                   <span>Required for Archana</span>
                 </div>
                 <div className="ep-form-grid ep-temple-modal-form-grid">
@@ -291,43 +353,7 @@ export default function TempleCard({
               </form>
             </div>
           </div>
-        )}
-      </>
-    );
-  }
-
-  return (
-    <article className="ep-temple-card">
-      <div className="ep-temple-feature-visual">
-        <img
-          src={temple.imageSrc}
-          alt={temple.name}
-          className="ep-temple-feature-img"
-        />
-      </div>
-
-      <h3 className="ep-temple-name">{temple.name}</h3>
-      <div className="ep-temple-feature-kicker">
-        {temple.state} • {temple.tradition}
-      </div>
-
-      <p className="ep-temple-feature-desc">{temple.description}</p>
-
-      <div className="ep-temple-feature-meta">
-        <span>{temple.location}</span>
-        <span>•</span>
-        <span>₹{temple.price.toLocaleString('en-IN')}</span>
-      </div>
-
-      <div className="ep-temple-feature-actions">
-        <button
-          type="button"
-          className="ep-btn ep-btn-outline ep-btn-sm"
-          onClick={handleBookSeva}
-        >
-          Add To Cart
-        </button>
-      </div>
-    </article>
+      )}
+    </>
   );
 }

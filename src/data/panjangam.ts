@@ -197,7 +197,7 @@ export const UPCOMING_FESTIVALS: UpcomingFestival[] = [
   {
     date: 'Dec 13, 2026',
     name: 'Vinayaka Chaturthi (Shukla Chaturthi)',
-    significance: 'Auspicious day for Lord Ganesha Sankalpam & new beginnings',
+    significance: 'Auspicious day for Lord Ganesha Archana & new beginnings',
     recommendedPoojaId: 'ganapathi-homam',
     recommendedPoojaName: 'Sri Maha Ganapathi Homam',
   },
